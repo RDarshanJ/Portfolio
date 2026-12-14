@@ -1,0 +1,123 @@
+# Design rules
+
+This file is the source of truth for how darshanrabadiya.com looks and reads. Read it before changing anything on the site. When a new decision is made, add it here in the same change.
+
+Tokens live in `src/styles/global.css`. If a value here and a value there disagree, fix one of them so they match.
+
+## The idea
+
+Classic Apple. Neutral, calm, big images, lots of air. The fun comes only from the character illustrations. Everything else stays quiet so the work and the characters stand out.
+
+## Color
+
+| Token | Value | Use |
+|---|---|---|
+| `--text` | `#1d1d1f` | Headings, body text |
+| `--muted` | `#6e6e73` | Secondary text, labels |
+| `--gray` | `#f5f5f7` | Page background, pills |
+| white | `#ffffff` | Tiles, cards, sections |
+| `--blue` | `#0071e3` | Buttons, the cursor, focus ring |
+| `--link` | `#0066cc` | Text links |
+| `--tag` | `#b64400` | Small category labels only, rarely |
+| dark tile | `#1d1d1f` | Impact tiles and big numbers |
+| on dark | `#d2d2d7`, `#86868b` | Text on dark tiles |
+| hairline | `#d2d2d7` | Dividers |
+
+- No other accent colors. No gradients, no colored backgrounds for sections.
+- Product colors appear only inside screenshots and prototypes.
+- Green `#30d158` is used only for the "live" dot.
+
+## Type
+
+System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `-0.011em` on body.
+
+| Role | Size | Weight | Notes |
+|---|---|---|---|
+| Hero title | `clamp(44px, 6.2vw, 84px)` | 600 | line-height 1.02, tracking -0.035em, max 11ch |
+| Page title (case study) | `clamp(40px, 5vw, 72px)` | 600 | line-height 1.05, tracking -0.03em |
+| Section title | `clamp(28px, 2.7vw, 36px)` | 600 | line-height 1.1, tracking -0.02em |
+| Big number | `clamp(68px, 6.4vw, 92px)` | 600 | line-height 0.9, tracking -0.05em |
+| Lead | `clamp(18px, 1.8vw, 22px)` | 400 | muted, max 28ch on the hero |
+| Body | `17px` | 400 | line-height 1.5, max about 62ch |
+| Label | `12–13px` | 500 | muted |
+
+- Sentence case for every heading. No title case.
+- Bold only for numbers and real emphasis, never as decoration.
+
+## Layout and spacing
+
+- Content width `--max: 1180px`, side padding `22px`.
+- Tiles: white, radius `30px`, no borders, no shadows.
+- Gaps between tiles: `16–20px`. Space between big sections: `80–120px`.
+- Bento layouts alternate sides from one case study to the next.
+- Stack to one column under `960px`.
+
+## Components
+
+Reuse these before making anything new. A new component gets a line here.
+
+- `Nav`: frosted sticky bar. Logo, Work, About, blue Contact pill.
+- `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
+- `CaseBento`: three tiles for a case study on the homepage: live phone, overview, impact.
+- `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
+- `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
+- `.pill`: gray, 28px tall, fully round. Used for categories.
+- `.btn`: 44px tall, fully round, 17px text.
+
+## Mockups and images
+
+- Phone screens always go inside the silver `Phone` frame. Never a black frame, never a double frame.
+- Never show the iOS status bar (time, wifi, signal, battery) on any screen.
+- Screens are flat images or live prototypes, never tilted at random. Any angle must have a reason.
+- Images as `.webp`, sized for 2x displays, under about 300 KB each.
+- Character illustrations have transparent backgrounds. They are the only playful element.
+
+## Things we never do
+
+- Left-border-only accent stripes on cards, quotes or callouts.
+- Fun colors, gradients or glowing effects.
+- Emoji in headings or labels.
+- Stock-photo people.
+- Text inside images when it could be real text.
+
+## Motion
+
+- Easing `cubic-bezier(.25, .1, .25, 1)`. Durations 200–600ms.
+- Motion explains something or brings a screen to life. No decorative bouncing.
+- The live prototype pauses when it is off screen and stops its demo when someone touches it.
+- Everything respects `prefers-reduced-motion`.
+
+## Writing
+
+- Simple, human, short. Write like you are telling a friend what happened.
+- Lead with the result, then how you got there.
+- Real numbers only, and only ones you can stand behind. Say who they apply to.
+- Every headline says what you did ("Rebuilt how families find home care."), not a slogan.
+- Run all copy through the humanizer before it ships: no "not X but Y", no one-line dramatic closers, no "seamless", "robust", "delve", "pivotal", no dashes as connectors.
+- Role is "Product Designer".
+
+## Case study pages
+
+Each case study is one file in `src/content/work/<name>.md` with images in `public/work/<name>/`. The page follows this order. Skip a section if there is nothing real to say.
+
+1. **Cover**: client, one-line title, pills, role, platform, year, hero screen.
+2. **The result**: the main number and one sentence on what changed.
+3. **The problem**: what was broken and for whom. One screen of the old version if available.
+4. **What I found**: research, two or three findings at most.
+5. **Decisions**: each one is a short title, a sentence or two, and the screen that shows it.
+6. **Before and after**: side by side in matching frames.
+7. **Try it**: the live prototype, if there is one.
+8. **What I'd do next**: honest and short.
+9. **Next case study**: link to the next one.
+
+## Working on the site
+
+- Every case study or big change gets its own branch. Vercel gives it a preview link.
+- Merge to `main` only when it looks right on desktop and phone. `main` is the live site.
+- If something breaks, roll back in Vercel or revert the commit.
+
+## Change log
+
+Add a dated line whenever a rule above changes.
+
+- 2026-12-13: First version. Homepage with hero and CareAsOne Family bento.
