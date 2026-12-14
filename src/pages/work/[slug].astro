@@ -1,0 +1,52 @@
+---
+// A case study page on this site, for any case study file without a `caseStudyUrl`.
+// Lives at /work/<file-name>/.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work', ({ data }) => !data.draft && !data.caseStudyUrl);
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={`${d.client} · Darshan Rabadiya`} description={d.title}>
+  <article class="case">
+    <header class="head">
+      <ul class="tags">{d.tags.map((t) => <li class="pill">{t}</li>)}</ul>
+      <p class="client">{d.client}</p>
+      <h1>{d.title}</h1>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>{d.role}</dd></div>
+        <div><dt>Platform</dt><dd>{d.platform}</dd></div>
+        <div><dt>Year</dt><dd>{d.year}</dd></div>
+        <div><dt>Impact</dt><dd>{d.impact.value} {d.impact.label}</dd></div>
+      </dl>
+    </header>
+    {(d.prototype || d.screen) && (
+      <div class="phone"><Phone prototype={d.prototype} screen={d.screen} alt={`${d.client} app screen`} /></div>
+    )}
+    <div class="body"><Content /></div>
+    <p class="back"><a href="/#work">← All work</a></p>
+  </article>
+</Base>
+
+<style>
+  .case { max-width: 760px; margin: 0 auto; padding: 56px 22px 0; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .client { margin: 22px 0 6px; font-size: 17px; font-weight: 600; color: var(--muted); }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; margin: 0; font-weight: 600; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid #d2d2d7; }
+  .meta dt { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .meta dd { margin: 0; font-size: 15px; font-weight: 600; }
+  .phone { display: flex; justify-content: center; margin: 40px 0; }
+  .body { font-size: 18px; line-height: 1.6; }
+  .body :global(h2) { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 56px 0 12px; }
+  .body :global(img) { border-radius: 18px; }
+  .back { margin-top: 56px; }
+  .back a { color: var(--link); }
+</style>

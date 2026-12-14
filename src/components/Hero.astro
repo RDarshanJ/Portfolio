@@ -1,0 +1,37 @@
+---
+import { site } from '../site';
+---
+<section class="hero">
+  <div class="copy">
+    <p class="kicker">Product Designer</p>
+    <h1>Design for the moments AI isn't sure.</h1>
+    <p class="lead">I studied engineering, then fell for design. Now I make products people can trust.</p>
+    <div class="cta">
+      <a class="btn fill" href="#work">See my work</a>
+      <a class="btn outline" href={`mailto:${site.email}`}>Get in touch</a>
+    </div>
+  </div>
+  <div class="stage">
+    <img class="me" src="/images/hero-char.webp" alt="Illustration of Darshan jumping toward you with one hand out" width="1044" height="1100" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    max-width: var(--max); margin: 0 auto; padding: 28px 22px 8px;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 8px;
+    min-height: min(calc(100vh - 48px), 680px);
+  }
+  .kicker { font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 1.02; font-weight: 600; letter-spacing: -.035em; margin: 0; max-width: 11ch; }
+  .lead { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; color: var(--muted); margin: 18px 0 0; max-width: 28ch; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+  .stage { display: flex; justify-content: center; align-items: center; }
+  .me { width: 100%; max-width: 560px; height: auto; animation: float 6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 24px; gap: 0; }
+    .stage { order: -1; }
+    .me { max-width: 320px; }
+  }
+</style>

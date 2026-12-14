@@ -1,0 +1,129 @@
+---
+// One case study on the homepage: the phone tile, the overview tile and the impact tile.
+// Every field comes from a file in src/content/work/.
+import type { CollectionEntry } from 'astro:content';
+import Phone from './Phone.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  flip?: boolean;  // put the phone on the right
+}
+const { entry, flip = false } = Astro.props;
+const d = entry.data;
+const href = d.caseStudyUrl ?? `/work/${entry.id}/`;
+const external = Boolean(d.caseStudyUrl);
+const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<article class:list={['bento', { flip }]} id={entry.id} aria-label={d.client}>
+  <div class="tile t-phone">
+    <a class="tile-link go" href={href} {...linkAttrs} aria-label={`Read the ${d.client} case study`}></a>
+    {d.prototype && (
+      <div class="phone-top">
+        <span class="pill"><span class="live" aria-hidden="true"></span>Live prototype</span>
+        <p class="status" aria-live="polite"><span class="status-text">Playing a demo. Tap the phone to try it.</span><button type="button" class="replay" hidden>Replay demo</button></p>
+      </div>
+    )}
+    <Phone prototype={d.prototype} screen={d.screen} alt={`${d.client} app screen`} />
+  </div>
+
+  <a class="tile t-over go" href={href} {...linkAttrs}>
+    <ul class="tags" aria-label="Category">
+      {d.tags.map((t) => <li class="pill">{t}</li>)}
+    </ul>
+    <h3>{d.title}</h3>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>{d.role}</dd></div>
+      <div><dt>Platform</dt><dd>{d.platform}</dd></div>
+      <div><dt>Year</dt><dd>{d.year}</dd></div>
+    </dl>
+  </a>
+
+  <a class="tile t-impact go" href={href} {...linkAttrs} aria-label={`Impact: ${d.impact.value} ${d.impact.label}. Read the ${d.client} case study`}>
+    <div class="headline"><b>{d.impact.value}</b><span>{d.impact.label}</span></div>
+    {d.before && d.after && (
+      <div class="delta">
+        <div class="nums">
+          <div><small>Before</small><b>{d.before.value}</b><em>{d.before.label}</em></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div><small>After</small><b>{d.after.value}</b><em>{d.after.label}</em></div>
+        </div>
+        {d.note && <span class="note">{d.note}</span>}
+      </div>
+    )}
+  </a>
+</article>
+
+<style>
+  .bento {
+    max-width: var(--max); margin: 40px auto 0; padding: 0 22px;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px;
+  }
+  .tile { position: relative; border-radius: 30px; overflow: hidden; background: #fff; isolation: isolate; }
+  .tile-link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+  a.tile { transition: transform .4s var(--ease); }
+  a.tile:hover { transform: scale(1.008); }
+
+  /* Phone tile */
+  .t-phone { grid-column: 1 / 8; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 20px; min-height: 760px; }
+  .t-phone > *:not(.tile-link) { position: relative; z-index: 1; }
+  .phone-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; pointer-events: none; }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .25); }
+  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin: 0; }
+  .replay { all: unset; pointer-events: auto; cursor: pointer; color: var(--link); font-weight: 500; min-height: 32px; display: inline-flex; align-items: center; }
+  .replay[hidden] { display: none; }
+  .replay:hover { text-decoration: underline; }
+
+  /* Overview tile */
+  .t-over { grid-column: 8 / -1; grid-row: 1; padding: 30px 32px; display: flex; flex-direction: column; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  h3 { font-size: clamp(28px, 2.7vw, 36px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 24px; }
+  .meta { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: 16px; margin: auto 0 0; padding-top: 22px; border-top: 1px solid #e8e8ed; }
+  .meta dt { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+  .meta dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+
+  /* Impact tile */
+  .t-impact { grid-column: 8 / -1; grid-row: 2; padding: 30px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #000; color: #f5f5f7; }
+  .headline b { display: block; font-size: clamp(68px, 6.4vw, 92px); line-height: .9; font-weight: 600; letter-spacing: -.05em; margin-top: 12px; }
+  .headline span { display: block; font-size: 17px; color: #d2d2d7; margin-top: 10px; }
+  .delta { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .nums { display: flex; align-items: flex-end; gap: 22px; }
+  .nums small { display: block; font-size: 12px; color: #86868b; margin-bottom: 4px; }
+  .nums b { display: block; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+  .nums div:first-child b { color: #6e6e73; }
+  .nums em { display: block; font-style: normal; font-size: 14px; color: #d2d2d7; margin-top: 6px; }
+  .arrow { font-size: 24px; color: #6e6e73; padding-bottom: 30px; }
+  .note { display: block; font-size: 15px; color: #86868b; margin-top: 18px; }
+
+  /* Mirrored layout for every other case study */
+  .flip .t-phone { grid-column: 6 / -1; }
+  .flip .t-over, .flip .t-impact { grid-column: 1 / 6; }
+
+  @media (max-width: 960px) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .tile, .flip .tile { grid-column: 1 !important; grid-row: auto !important; }
+    .t-over { order: -1; }
+    .t-phone { min-height: 0; }
+  }
+</style>
+
+<script>
+  // Live prototype status line: "Playing a demo" until someone touches the phone.
+  addEventListener('message', (e) => {
+    const d = (e.data || {}) as { demo?: boolean };
+    if (typeof d.demo !== 'boolean') return;
+    document.querySelectorAll<HTMLIFrameElement>('iframe.proto').forEach((frame) => {
+      if (e.source !== frame.contentWindow) return;
+      const tile = frame.closest('.t-phone');
+      const text = tile?.querySelector('.status-text');
+      const replay = tile?.querySelector<HTMLButtonElement>('.replay');
+      if (!text || !replay) return;
+      text.textContent = d.demo ? 'Playing a demo. Tap the phone to try it.' : 'Your turn. Tap through it.';
+      replay.hidden = d.demo;
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.replay').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.closest('.t-phone')?.querySelector<HTMLIFrameElement>('iframe.proto')?.contentWindow?.location.reload();
+    });
+  });
+</script>

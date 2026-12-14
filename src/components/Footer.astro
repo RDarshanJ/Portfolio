@@ -1,0 +1,21 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+<footer id="about">
+  <span>© {year} {site.name}. Designed and built by me.</span>
+  <span class="links">
+    <a href={`mailto:${site.email}`}>Email</a>
+    <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+  </span>
+</footer>
+
+<style>
+  footer {
+    max-width: var(--max); margin: 64px auto 0; padding: 20px 22px 40px;
+    border-top: 1px solid #d2d2d7; color: var(--muted); font-size: 12px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .links { display: flex; gap: 18px; }
+  .links a:hover { color: var(--text); }
+</style>

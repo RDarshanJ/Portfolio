@@ -1,0 +1,51 @@
+---
+// Round arrow cursor shown over anything with the class "go" (mouse only).
+// It appears where the mouse enters and fades out right where it leaves.
+---
+<div class="go-cursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+</div>
+
+<style is:global>
+  @media (hover: hover) and (pointer: fine) { .go { cursor: none; } }
+</style>
+<style>
+  .go-cursor {
+    position: fixed; left: 0; top: 0; z-index: 70; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+    border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; pointer-events: none;
+    transform: translate3d(-200px, -200px, 0); opacity: 0; scale: .5;
+    transition: scale .4s var(--ease), opacity .3s ease; box-shadow: 0 10px 30px rgba(0, 113, 227, .35);
+  }
+  .go-cursor:global(.on) { scale: 1; opacity: 1; }
+  svg { width: 26px; height: 26px; transition: transform .35s var(--ease); }
+  .go-cursor:global(.on) svg { transform: rotate(-45deg); }
+</style>
+
+<script>
+  const gc = document.querySelector<HTMLElement>('.go-cursor');
+  if (gc && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    const place = () => { gc.style.transform = `translate3d(${cx}px,${cy}px,0)`; };
+    const loop = () => {
+      cx += (x - cx) * 0.4; cy += (y - cy) * 0.4; place();
+      raf = on && Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
+    };
+    document.querySelectorAll<HTMLElement>('.go').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        x = e.clientX; y = e.clientY;
+        if (!on) { cx = x; cy = y; place(); }
+        on = true; gc.classList.add('on');
+      });
+      el.addEventListener('pointerleave', () => {
+        on = false;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        gc.classList.remove('on');
+      });
+    });
+    addEventListener('pointermove', (e) => {
+      if (!on) return;
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,44 @@
+---
+// Silver iPhone frame. Shows either a live prototype (an HTML page in /public/prototypes)
+// or a still screen image. The prototype page is drawn at 368 x 795 and scaled to fit.
+interface Props {
+  prototype?: { src: string; title: string };
+  screen?: string;
+  alt?: string;
+}
+const { prototype, screen, alt = '' } = Astro.props;
+---
+<div class="device">
+  <div class="hole">
+    {prototype && (
+      <iframe class="proto" src={prototype.src} title={prototype.title} loading="lazy"></iframe>
+    )}
+    {!prototype && screen && <img class="still" src={screen} alt={alt} loading="lazy" />}
+  </div>
+  <img class="frame" src="/images/frame.webp" alt="" aria-hidden="true" width="1000" height="2065" />
+</div>
+
+<style>
+  .device { position: relative; height: 640px; aspect-ratio: 1000 / 2065; margin: 18px 0 0; flex: none; }
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+  .hole {
+    position: absolute; left: 4.72%; right: 4.72%; top: 1.84%; bottom: 3.49%;
+    border-radius: 13.6% / 6.3%; overflow: hidden; background: #f6f3ee; z-index: 1;
+  }
+  .proto { position: absolute; left: 0; top: 0; width: 368px; height: 795px; border: 0; transform-origin: 0 0; background: #f6f3ee; }
+  .still { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  @media (max-width: 960px) { .device { height: min(600px, 150vw); } }
+</style>
+
+<script>
+  // Fit each prototype into its frame, and pause it while it is off screen.
+  document.querySelectorAll<HTMLIFrameElement>('iframe.proto').forEach((frame) => {
+    const hole = frame.parentElement!;
+    const fit = () => { frame.style.transform = `scale(${hole.clientWidth / 368})`; };
+    new ResizeObserver(fit).observe(hole);
+    fit();
+    new IntersectionObserver((entries) => {
+      try { frame.contentWindow?.postMessage({ c1: entries[0].isIntersecting ? 'play' : 'pause' }, '*'); } catch {}
+    }, { threshold: 0.2 }).observe(frame);
+  });
+</script>
