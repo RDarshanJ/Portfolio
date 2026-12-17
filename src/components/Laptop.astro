@@ -1,0 +1,93 @@
+---
+// A simple silver laptop drawn in CSS. Screens play in order as a guided flow;
+// with steps, each screen gets a numbered label you can click, and a bar fills while it shows.
+interface Props { screens: string[]; steps?: string[]; alt?: string }
+const { screens, steps, alt = '' } = Astro.props;
+---
+<div class="laptop" data-ms="3600">
+  <div class="lid">
+    <span class="cam" aria-hidden="true"></span>
+    <div class="screen">
+      {screens.map((src, i) => (
+        <img class:list={['slide', { on: i === 0 }]} src={src} alt={steps?.[i] ? `${alt}: ${steps[i]}` : i === 0 ? alt : ''} loading="lazy" width="1440" height="900" />
+      ))}
+    </div>
+  </div>
+  <div class="base" aria-hidden="true"><span></span></div>
+  {steps && (
+    <ol class="steps" aria-label="Walkthrough">
+      {steps.map((s, i) => (
+        <li><button type="button" class:list={['step', { on: i === 0 }]} data-i={i} aria-current={i === 0 ? 'step' : undefined}>
+          <span class="bar" aria-hidden="true"><i></i></span>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="lbl">{s}</span>
+        </button></li>
+      ))}
+    </ol>
+  )}
+</div>
+
+<style>
+  .laptop { width: 100%; max-width: 640px; margin: auto 0; }
+  .lid, .base { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .2)); }
+  .lid { position: relative; background: #1d1d1f; border-radius: 18px 18px 4px 4px; padding: 3.2% 3% 3.4%; box-shadow: inset 0 0 0 1.5px #4a4a4d; }
+  .cam { position: absolute; top: 1.3%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #3a3a3c; }
+  .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 3px; overflow: hidden; background: #fff; }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.02); transition: opacity .9s var(--ease), transform 1.6s var(--ease); }
+  .slide.on { opacity: 1; transform: none; }
+  .base { position: relative; height: 15px; margin: 0 -7%; border-radius: 2px 2px 14px 14px; background: linear-gradient(#e8e8ea, #c4c5c8 70%, #a9aaad); }
+  .base span { position: absolute; left: 50%; top: 0; width: 16%; height: 6px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #b4b5b8; }
+
+  /* Guided steps: numbered, one bar fills while its screen shows */
+  .steps { list-style: none; margin: 30px -7% 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 10px; position: relative; z-index: 2; }
+  .step { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 12px 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .3s var(--ease); text-align: left; }
+  .step:hover { background: rgba(255, 255, 255, .8); }
+  .step.on { background: #fff; }
+  .step:focus-visible { outline: 2px solid var(--blue, #0071e3); outline-offset: 2px; }
+  .bar { height: 3px; border-radius: 3px; background: rgba(29, 29, 31, .12); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #1d1d1f; }
+  .step.done .bar i { width: 100%; }
+  .step.on .bar i { animation: fill var(--ms, 3600ms) linear forwards; }
+  .step.on.paused .bar i { animation: none; width: 100%; }
+  @keyframes fill { to { width: 100%; } }
+  .n { font-size: 12px; font-weight: 600; color: #6e6e73; font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 14px; line-height: 1.25; font-weight: 600; color: #1d1d1f; }
+  .step:not(.on) .lbl { color: #424245; }
+  @media (max-width: 960px) {
+    .steps { margin: 20px 0 0; grid-template-columns: 1fr; gap: 6px; }
+    .step { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+    .bar { width: 28px; flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .step.on .bar i { animation: none; width: 100%; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.laptop').forEach((lap) => {
+    const slides = [...lap.querySelectorAll<HTMLElement>('.slide')];
+    const steps = [...lap.querySelectorAll<HTMLButtonElement>('.step')];
+    const ms = Number(lap.dataset.ms) || 3600;
+    lap.style.setProperty('--ms', `${ms}ms`);
+    lap.querySelector<HTMLElement>('.steps')?.style.setProperty('--n', String(steps.length));
+    if (slides.length < 2) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = 0, visible = false, paused = false;
+    const show = (k: number) => {
+      i = k;
+      slides.forEach((s, j) => s.classList.toggle('on', j === k));
+      steps.forEach((s, j) => {
+        s.classList.toggle('on', j === k); s.classList.toggle('done', j < k);
+        s.classList.remove('paused'); if (j === k) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+        // restart the fill animation on the active bar
+        const bar = s.querySelector<HTMLElement>('.bar i'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+      if (paused) steps[k]?.classList.add('paused');
+    };
+    const loop = () => { clearTimeout(timer); if (visible && !paused && !reduce) timer = window.setTimeout(() => { show((i + 1) % slides.length); loop(); }, ms); };
+    // Clicking a step jumps there and stops the tour, so the viewer stays in control
+    steps.forEach((b, k) => b.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); paused = true; clearTimeout(timer); show(k); }));
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !paused) { show(i); loop(); } else clearTimeout(timer);
+    }, { threshold: 0.35 }).observe(lap);
+  });
+</script>

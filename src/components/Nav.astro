@@ -1,34 +1,42 @@
 ---
 import { site } from '../site';
 ---
+<!-- Duna-style bar: no box, sits on the painting; turns into frosted glass once you scroll -->
 <nav class="nav" aria-label="Main">
-  <div class="nav-in">
-    <a class="logo" href="/" aria-label="Home">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1d1d1f" />
-        <path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#86868b" />
-      </svg>
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b" /><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45" /></svg>
     </a>
-    <ul>
-      <li><a href="/#work">Work</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a class="contact" href={`mailto:${site.email}`}>Contact</a></li>
+    <ul class="links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
+    <a class="btn dark sm pill" href={`mailto:${site.email}`}>Get in touch</a>
   </div>
 </nav>
 
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav');
+  const onScroll = () => nav?.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+
 <style>
-  .nav {
-    position: sticky; top: 0; z-index: 50; height: 48px;
-    background: rgba(245, 245, 247, .8);
-    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  .nav { position: fixed; z-index: 60; top: 0; left: 0; right: 0; transition: background .3s var(--ease), box-shadow .3s var(--ease), backdrop-filter .3s; }
+  .nav.scrolled {
+    background: rgba(255, 255, 255, .62);
+    backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: 0 1px 0 rgba(28, 29, 27, .06);
   }
-  .nav-in { max-width: var(--max); margin: 0 auto; height: 100%; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; min-height: 44px; }
-  .logo svg { width: 24px; height: 24px; }
-  ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; align-items: center; }
-  ul a { font-size: 13px; color: rgba(0, 0, 0, .8); display: inline-flex; align-items: center; min-height: 44px; }
-  ul a:hover { color: #000; }
-  ul a.contact { background: var(--blue); color: #fff; border-radius: 980px; padding: 0 14px; min-height: 28px; font-size: 12px; }
-  @media (max-width: 400px) { ul { gap: 18px; } }
+  .in { max-width: var(--max); margin: 0 auto; padding: 0 22px; height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+  .logo svg { width: 26px; height: 26px; }
+  .links { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .links a { font-size: 14px; color: var(--text); display: inline-flex; min-height: 44px; align-items: center; opacity: .8; transition: opacity .2s; }
+  .links a:hover { opacity: 1; }
+  .nav .btn { justify-self: end; }
+  @media (max-width: 680px) {
+    .links { display: none; }
+    .in { grid-template-columns: 1fr auto; }
+  }
 </style>

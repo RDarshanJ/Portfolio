@@ -1,21 +1,103 @@
 ---
+import { getCollection } from 'astro:content';
 import { site } from '../site';
 const year = new Date().getFullYear();
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
+<section class="talk wrap">
+  <h2>Got a product people need to trust? <span class="soft">Let's talk.</span></h2>
+  <div class="cta">
+    <a class="btn outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn fill" href={`mailto:${site.email}`}>Email me</a>
+    <button class="btn outline copy" type="button" data-email={site.email}><span>Copy email</span></button>
+  </div>
+</section>
+
 <footer id="about">
-  <span>© {year} {site.name}. Designed and built by me.</span>
-  <span class="links">
-    <a href={`mailto:${site.email}`}>Email</a>
-    <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-  </span>
+  <div class="grid">
+    <div class="cell brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1a1714" /><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45" /></svg>
+      <b>{site.name}</b>
+      <span>Product Designer</span>
+      <figure class="tz">
+        <svg class="aclock" viewBox="0 0 200 200" role="img" aria-label="Current time in Arizona">
+        <circle cx="100" cy="100" r="97" fill="#1d1d1b" />
+        <circle cx="100" cy="100" r="87" fill="#fff" />
+        <g class="ticks" stroke="#1d1d1b" stroke-linecap="round"><line x1="100.0" y1="17.0" x2="100.0" y2="26.0" stroke-width="2.6" /><line x1="108.7" y1="17.5" x2="108.2" y2="22.4" stroke-width="1.1" /><line x1="117.3" y1="18.8" x2="116.2" y2="23.7" stroke-width="1.1" /><line x1="125.6" y1="21.1" x2="124.1" y2="25.8" stroke-width="1.1" /><line x1="133.8" y1="24.2" x2="131.7" y2="28.7" stroke-width="1.1" /><line x1="141.5" y1="28.1" x2="137.0" y2="35.9" stroke-width="2.6" /><line x1="148.8" y1="32.9" x2="145.8" y2="36.9" stroke-width="1.1" /><line x1="155.5" y1="38.3" x2="152.2" y2="42.0" stroke-width="1.1" /><line x1="161.7" y1="44.5" x2="158.0" y2="47.8" stroke-width="1.1" /><line x1="167.1" y1="51.2" x2="163.1" y2="54.2" stroke-width="1.1" /><line x1="171.9" y1="58.5" x2="164.1" y2="63.0" stroke-width="2.6" /><line x1="175.8" y1="66.2" x2="171.3" y2="68.3" stroke-width="1.1" /><line x1="178.9" y1="74.4" x2="174.2" y2="75.9" stroke-width="1.1" /><line x1="181.2" y1="82.7" x2="176.3" y2="83.8" stroke-width="1.1" /><line x1="182.5" y1="91.3" x2="177.6" y2="91.8" stroke-width="1.1" /><line x1="183.0" y1="100.0" x2="174.0" y2="100.0" stroke-width="2.6" /><line x1="182.5" y1="108.7" x2="177.6" y2="108.2" stroke-width="1.1" /><line x1="181.2" y1="117.3" x2="176.3" y2="116.2" stroke-width="1.1" /><line x1="178.9" y1="125.6" x2="174.2" y2="124.1" stroke-width="1.1" /><line x1="175.8" y1="133.8" x2="171.3" y2="131.7" stroke-width="1.1" /><line x1="171.9" y1="141.5" x2="164.1" y2="137.0" stroke-width="2.6" /><line x1="167.1" y1="148.8" x2="163.1" y2="145.8" stroke-width="1.1" /><line x1="161.7" y1="155.5" x2="158.0" y2="152.2" stroke-width="1.1" /><line x1="155.5" y1="161.7" x2="152.2" y2="158.0" stroke-width="1.1" /><line x1="148.8" y1="167.1" x2="145.8" y2="163.1" stroke-width="1.1" /><line x1="141.5" y1="171.9" x2="137.0" y2="164.1" stroke-width="2.6" /><line x1="133.8" y1="175.8" x2="131.7" y2="171.3" stroke-width="1.1" /><line x1="125.6" y1="178.9" x2="124.1" y2="174.2" stroke-width="1.1" /><line x1="117.3" y1="181.2" x2="116.2" y2="176.3" stroke-width="1.1" /><line x1="108.7" y1="182.5" x2="108.2" y2="177.6" stroke-width="1.1" /><line x1="100.0" y1="183.0" x2="100.0" y2="174.0" stroke-width="2.6" /><line x1="91.3" y1="182.5" x2="91.8" y2="177.6" stroke-width="1.1" /><line x1="82.7" y1="181.2" x2="83.8" y2="176.3" stroke-width="1.1" /><line x1="74.4" y1="178.9" x2="75.9" y2="174.2" stroke-width="1.1" /><line x1="66.2" y1="175.8" x2="68.3" y2="171.3" stroke-width="1.1" /><line x1="58.5" y1="171.9" x2="63.0" y2="164.1" stroke-width="2.6" /><line x1="51.2" y1="167.1" x2="54.2" y2="163.1" stroke-width="1.1" /><line x1="44.5" y1="161.7" x2="47.8" y2="158.0" stroke-width="1.1" /><line x1="38.3" y1="155.5" x2="42.0" y2="152.2" stroke-width="1.1" /><line x1="32.9" y1="148.8" x2="36.9" y2="145.8" stroke-width="1.1" /><line x1="28.1" y1="141.5" x2="35.9" y2="137.0" stroke-width="2.6" /><line x1="24.2" y1="133.8" x2="28.7" y2="131.7" stroke-width="1.1" /><line x1="21.1" y1="125.6" x2="25.8" y2="124.1" stroke-width="1.1" /><line x1="18.8" y1="117.3" x2="23.7" y2="116.2" stroke-width="1.1" /><line x1="17.5" y1="108.7" x2="22.4" y2="108.2" stroke-width="1.1" /><line x1="17.0" y1="100.0" x2="26.0" y2="100.0" stroke-width="2.6" /><line x1="17.5" y1="91.3" x2="22.4" y2="91.8" stroke-width="1.1" /><line x1="18.8" y1="82.7" x2="23.7" y2="83.8" stroke-width="1.1" /><line x1="21.1" y1="74.4" x2="25.8" y2="75.9" stroke-width="1.1" /><line x1="24.2" y1="66.2" x2="28.7" y2="68.3" stroke-width="1.1" /><line x1="28.1" y1="58.5" x2="35.9" y2="63.0" stroke-width="2.6" /><line x1="32.9" y1="51.2" x2="36.9" y2="54.2" stroke-width="1.1" /><line x1="38.3" y1="44.5" x2="42.0" y2="47.8" stroke-width="1.1" /><line x1="44.5" y1="38.3" x2="47.8" y2="42.0" stroke-width="1.1" /><line x1="51.2" y1="32.9" x2="54.2" y2="36.9" stroke-width="1.1" /><line x1="58.5" y1="28.1" x2="63.0" y2="35.9" stroke-width="2.6" /><line x1="66.2" y1="24.2" x2="68.3" y2="28.7" stroke-width="1.1" /><line x1="74.4" y1="21.1" x2="75.9" y2="25.8" stroke-width="1.1" /><line x1="82.7" y1="18.8" x2="83.8" y2="23.7" stroke-width="1.1" /><line x1="91.3" y1="17.5" x2="91.8" y2="22.4" stroke-width="1.1" /></g>
+        <g class="nums"><text x="131.0" y="46.3">1</text><text x="153.7" y="69.0">2</text><text x="162.0" y="100.0">3</text><text x="153.7" y="131.0">4</text><text x="131.0" y="153.7">5</text><text x="100.0" y="162.0">6</text><text x="69.0" y="153.7">7</text><text x="46.3" y="131.0">8</text><text x="38.0" y="100.0">9</text><text x="46.3" y="69.0">10</text><text x="69.0" y="46.3">11</text><text x="100.0" y="38.0">12</text></g>
+        <path class="h-hour" d="M100 112 L97.2 100 L100 52 L102.8 100 Z" fill="#1d1d1b" />
+        <path class="h-min" d="M100 114 L97.6 100 L100 26 L102.4 100 Z" fill="#1d1d1b" />
+        <g class="h-sec"><line x1="100" y1="122" x2="100" y2="22" stroke="#e0352b" stroke-width="1.6" stroke-linecap="round" /></g>
+        <circle cx="100" cy="100" r="5" fill="#1d1d1b" /><circle cx="100" cy="100" r="2.2" fill="#e0352b" />
+      </svg>
+        <figcaption>Arizona time</figcaption>
+      </figure>
+    </div>
+    <div class="cell"><p class="k">Work</p>{work.map((w) => <a href={w.data.caseStudyUrl ?? `/work/${w.id}`}>{w.data.client}</a>)}</div>
+    <div class="cell"><p class="k">Elsewhere</p><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${site.email}`}>Email</a></div>
+    <div class="cell"><p class="k">Based in</p><span>Phoenix, Arizona</span><span class="muted"><time class="clock">&nbsp;</time></span></div>
+  </div>
+  <p class="row"><span>© {year} {site.name}. Designed and built by me.</span><a href="#top">Back to top ↑</a></p>
+  <img class="scene" src="/images/studio/footer-paint.webp" alt="" width="1536" height="1024" loading="lazy" />
 </footer>
 
-<style>
-  footer {
-    max-width: var(--max); margin: 64px auto 0; padding: 20px 22px 40px;
-    border-top: 1px solid #d2d2d7; color: var(--muted); font-size: 12px;
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+<script>
+  const tick = () => document.querySelectorAll<HTMLElement>('.clock').forEach((el) => {
+    el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' }).format(new Date()) + ' local time';
+  });
+  tick(); setInterval(tick, 30000);
+  // Analog clock on Arizona time (no daylight saving). The second hand sweeps smoothly.
+  const clocks = [...document.querySelectorAll<SVGSVGElement>('.aclock')];
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const draw = () => {
+      const now = new Date();
+      const p = Object.fromEntries(fmt.formatToParts(now).map((x) => [x.type, Number(x.value)]));
+      const s = p.second + (smooth ? now.getMilliseconds() / 1000 : 0), m = p.minute + s / 60, h = (p.hour % 12) + m / 60;
+      clocks.forEach((c) => {
+        c.querySelector('.h-hour')!.setAttribute('transform', `rotate(${h * 30} 100 100)`);
+        c.querySelector('.h-min')!.setAttribute('transform', `rotate(${m * 6} 100 100)`);
+        c.querySelector('.h-sec')!.setAttribute('transform', `rotate(${s * 6} 100 100)`);
+      });
+      if (smooth) requestAnimationFrame(draw); else setTimeout(draw, 1000 - (now.getMilliseconds()));
+    };
+    draw();
   }
-  .links { display: flex; gap: 18px; }
-  .links a:hover { color: var(--text); }
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => {
+    const l = b.querySelector('span')!;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.email!); l.textContent = 'Copied'; } catch { l.textContent = b.dataset.email!; }
+      setTimeout(() => (l.textContent = 'Copy email'), 2000);
+    });
+  });
+</script>
+
+<style>
+  .talk { margin-top: 150px; text-align: center; }
+  .talk h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; max-width: 20ch; margin: 0 auto; }
+  .cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+
+  footer { margin-top: 110px; border-top: 1px solid var(--line); position: relative; isolation: isolate; overflow: hidden; }
+  .grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; border-inline: 1px solid var(--line); }
+  .cell { padding: 34px 26px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; border-right: 1px solid var(--line); }
+  .cell:last-child { border-right: 0; }
+  .brand { position: relative; }
+  .tz { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tz figcaption { font-size: 12px; color: var(--muted); }
+  .brand .aclock { width: 100px; height: 100px; margin: 0; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .14)); }
+  @media (max-width: 520px) { .brand .aclock { width: 84px; height: 84px; } .tz { right: 22px; } }
+  .aclock .nums text { font-family: var(--sans); font-size: 21px; font-weight: 600; fill: #1d1d1b; text-anchor: middle; dominant-baseline: central; }
+  .cell a:hover { color: var(--orange); }
+  .brand svg { width: 40px; height: 40px; margin-bottom: 6px; }
+  .brand b { font-size: 16px; font-weight: 600; }
+  .brand span, .muted { color: var(--muted); }
+  .k { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--text); }
+  .row { max-width: var(--max); margin: 0 auto; padding: 16px 26px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); border-inline: 1px solid var(--line); }
+  .scene { display: block; width: 100%; height: min(54vw, 820px); object-fit: cover; object-position: 50% 100%; margin-top: calc(-1 * clamp(30px, 10vw, 160px)); position: relative; z-index: -1; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .cell.brand { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
+    .cell { border-right: 0; }
+  }
 </style>

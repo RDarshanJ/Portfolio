@@ -13,3 +13,11 @@ const work = (await getCollection('work', ({ data }) => !data.draft))
     {work.map((entry, i) => <CaseBento entry={entry} flip={i % 2 === 1} />)}
   </section>
 </Base>
+
+<style>
+  .work-head { max-width: 1200px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .work-head h2 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; }
+  .work-head p { margin: 0; color: var(--muted); font-size: 17px; max-width: 36ch; }
+  /* Live-site grey ground so the white bento tiles read cleanly */
+  #work { background: #f5f5f7; margin-top: 110px; padding: 70px 0 110px; }
+</style>
