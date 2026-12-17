@@ -22,7 +22,7 @@ const work = defineCollection({
     platform: z.string(),
     year: z.string(),
     // Where the tiles link. Leave empty to use this site's own page at /work/<file-name>.
-    caseStudyUrl: z.string().url().optional(),
+    caseStudyUrl: z.string().optional(),  // a page on this site (/work/...) or an outside link
     impact: stat.optional(),
     // Or a few points that matter most for this project, shown instead of one big number.
     points: z.array(stat).max(4).optional(),

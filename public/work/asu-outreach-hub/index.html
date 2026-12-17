@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASU Outreach Hub Case Study</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="One front door: ASU Outreach Hub case study">
+<meta property="og:description" content="A concept website for the ASU Outreach Hub by Darshan Rabadiya.">
+<meta property="og:image" content="/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Darshan Rabadiya’s case study: an audience-first concept website for the ASU Outreach Hub.">
+<style>
+:root {
+  /* Apple-style product story: alternating white and black chapters, huge centered type, one gold accent from ASU. */
+  --paper: #ffffff;
+  --mist: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --night: #000000;
+  --night-2: #161617;
+  --night-muted: #a1a1a6;
+  --gold: #ffc627;
+  --maroon: #8c1d40;
+  --link: #8c1d40;
+  --display: Geist, Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --body: Geist, Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --wide: 1180px;
+  --read: 680px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.47; letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; font-weight: 600; }
+p { margin: 0; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 16px; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 22px; }
+.read { max-width: var(--read); margin: 0 auto; padding: 0 22px; }
+.center { text-align: center; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.08); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 16px; }
+.nav b { font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.nav ul a { color: var(--ink); text-decoration: none; opacity: .8; }
+.nav ul a:hover { opacity: 1; }
+.nav .go { font-size: 12px; background: var(--ink); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 980px; white-space: nowrap; }
+@media (max-width: 860px) { .nav ul { display: none; } }
+
+/* Type scale */
+.eyebrow { font-size: 21px; font-weight: 600; color: var(--maroon); letter-spacing: .004em; margin-bottom: 8px; }
+.night .eyebrow { color: var(--gold); }
+.mega { font-size: clamp(48px, 9vw, 96px); line-height: 1.05; letter-spacing: -0.015em; }
+.h1 { font-size: clamp(40px, 6.4vw, 80px); line-height: 1.05; letter-spacing: -0.015em; }
+.h2 { font-size: clamp(32px, 4.8vw, 56px); line-height: 1.07; letter-spacing: -0.005em; }
+.h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.125; letter-spacing: .004em; }
+.lead { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: var(--muted); font-weight: 500; letter-spacing: .009em; }
+.night .lead { color: var(--night-muted); }
+.lead strong { color: var(--ink); font-weight: 600; }
+.night .lead strong { color: #f5f5f7; }
+.small { font-size: 14px; color: var(--muted); line-height: 1.43; }
+
+/* Chapters */
+.chapter { padding: 120px 0; }
+.mist { background: var(--mist); }
+.night { background: var(--night); color: #f5f5f7; }
+.night-2 { background: var(--night-2); color: #f5f5f7; }
+.night a { color: var(--gold); }
+@media (max-width: 734px) { .chapter { padding: 80px 0; } }
+.stack-lg > * + * { margin-top: 24px; }
+
+/* Buttons */
+.ctas { display: flex; gap: 16px 28px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+.pill { display: inline-block; background: var(--gold); color: #1d1d1f; font-size: 17px; font-weight: 500; text-decoration: none; padding: 12px 22px; border-radius: 980px; }
+.pill:hover { background: #ffd35c; }
+.more { font-size: 19px; text-decoration: none; color: var(--link); }
+.more:hover { text-decoration: underline; }
+.more::after { content: " ›"; }
+.night .more { color: var(--gold); }
+
+/* Hero */
+.hero { padding: 72px 0 0; text-align: center; overflow: hidden; }
+.hero .mega { margin-top: 4px; }
+.hero .lead { max-width: 760px; margin: 20px auto 0; }
+.hero-shot { margin: 64px auto 0; max-width: 1080px; padding: 0 22px; }
+.device { border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); }
+.device .bar { height: 30px; background: #e8e8ed; display: flex; align-items: center; gap: 6px; padding: 0 14px; }
+.device .bar span { width: 11px; height: 11px; border-radius: 50%; background: #c7c7cc; }
+.device .bar span:nth-child(1) { background: #ff5f57; } .device .bar span:nth-child(2) { background: #febc2e; } .device .bar span:nth-child(3) { background: #28c840; }
+.device .bar em { font-style: normal; font-size: 11px; color: var(--muted); margin: 0 auto; background: #fff; padding: 2px 40px; border-radius: 6px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 980px; margin: 64px auto 0; padding: 32px 22px 0; border-top: 1px solid #d2d2d7; text-align: left; }
+.facts dt { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.facts dd { margin: 0; font-size: 14px; line-height: 1.43; }
+@media (max-width: 734px) { .facts { grid-template-columns: 1fr 1fr; } }
+.disclaimer { max-width: 980px; margin: 32px auto 0; padding: 0 22px 96px; font-size: 12px; color: var(--muted); line-height: 1.5; text-align: left; }
+
+/* Statement */
+.statement { font-size: clamp(32px, 5.2vw, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; font-family: var(--display); }
+.statement .dim { color: #6e6e73; }
+.night .statement .dim { color: #424245; }
+
+/* Grids */
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 72px; text-align: left; }
+.cols3 h3 { font-size: 21px; margin-bottom: 8px; }
+.cols3 p { color: var(--muted); }
+.night .cols3 p { color: var(--night-muted); }
+@media (max-width: 734px) { .cols3 { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Findings */
+.findings { list-style: none; padding: 0; margin: 72px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: f; }
+.findings li { counter-increment: f; background: #fff; border-radius: 28px; padding: 32px 26px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.findings li::before { content: counter(f); font-family: var(--display); font-size: 44px; font-weight: 600; line-height: 1; color: var(--gold); -webkit-text-stroke: 0; }
+.findings h3 { font-size: 19px; line-height: 1.2; }
+.findings p { font-size: 14px; color: var(--muted); }
+.findings .so { margin-top: auto; padding-top: 14px; border-top: 1px solid #e8e8ed; color: var(--ink); font-weight: 600; }
+@media (max-width: 1068px) { .findings { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .findings { grid-template-columns: 1fr; } }
+
+/* IA */
+.ia { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; margin-top: 72px; }
+.ia > div { border-radius: 28px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ia .before { background: var(--night-2); }
+.ia .after { background: #fff; color: var(--ink); }
+.ia .tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--night-muted); }
+.ia .after .tag { color: var(--maroon); }
+.node { font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 14px; background: #2c2c2e; }
+.after .node { background: var(--mist); }
+.node.bad { background: transparent; border: 1px dashed #ff6961; color: #ff6961; }
+.node.good { background: var(--gold); color: #1d1d1f; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chips span { font-size: 13px; padding: 6px 12px; border-radius: 980px; background: #2c2c2e; color: #d2d2d7; }
+.after .chips span { background: var(--ink); color: #fff; }
+.down { color: #6e6e73; font-size: 20px; line-height: 1; }
+@media (max-width: 860px) { .ia { grid-template-columns: 1fr; } }
+
+/* Feature (sticky text + big shot) */
+.feature { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+.feature + .feature { margin-top: 140px; }
+.feature .copy { position: sticky; top: 110px; }
+.feature .copy .h2 { margin: 6px 0 20px; }
+.feature .copy p { color: var(--muted); font-size: 19px; line-height: 1.42; }
+.night .feature .copy p { color: var(--night-muted); }
+.feature .shots { display: grid; gap: 28px; }
+.considered { margin-top: 24px; padding-top: 18px; border-top: 1px solid #d2d2d7; font-size: 14px !important; }
+.night .considered { border-color: #424245; }
+.considered b { color: var(--ink); }
+.night .considered b { color: #f5f5f7; }
+@media (max-width: 960px) { .feature { grid-template-columns: 1fr; gap: 32px; } .feature .copy { position: static; } .feature + .feature { margin-top: 96px; } }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 72px; }
+.tile { background: #fff; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; text-align: left; }
+.tile .t { padding: 32px 32px 24px; }
+.tile .t p:first-child { font-size: 14px; font-weight: 600; color: var(--maroon); margin-bottom: 6px; }
+.tile h3 { font-size: 24px; line-height: 1.17; }
+.tile .t p + h3 + p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.tile .img { margin-top: auto; padding: 0 0 0 32px; }
+.tile .img img { border-radius: 14px 0 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.span4 { grid-column: span 4; } .span2 { grid-column: span 2; } .span3 { grid-column: span 3; } .span6 { grid-column: span 6; }
+.tile.dark { background: var(--night); color: #f5f5f7; }
+.tile.dark .t p:first-child { color: var(--gold); }
+.tile.dark .t p + h3 + p { color: var(--night-muted); }
+.tile.gold { background: var(--gold); color: #1d1d1f; justify-content: center; }
+.tile.gold .t p:first-child { color: #1d1d1f; }
+.big-num { font-family: var(--display); font-size: clamp(64px, 9vw, 120px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; padding: 0 32px 32px; font-variant-numeric: tabular-nums; }
+@media (max-width: 1068px) { .bento { grid-template-columns: repeat(2, 1fr); } .span4, .span2, .span3, .span6 { grid-column: span 2; } }
+@media (max-width: 600px) { .tile .img { padding-left: 20px; } .tile .t { padding: 26px 22px 20px; } }
+
+/* Numbers */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 80px; text-align: center; }
+.numbers strong { display: block; font-family: var(--display); font-size: clamp(56px, 7vw, 96px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; background: linear-gradient(180deg, #fff 30%, #ffc627 140%); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.numbers span { display: block; margin-top: 12px; color: var(--night-muted); font-size: 15px; }
+@media (max-width: 734px) { .numbers { grid-template-columns: 1fr 1fr; gap: 48px 24px; } }
+.checks { list-style: none; padding: 0; margin: 72px auto 0; max-width: 880px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; text-align: left; }
+.checks li { position: relative; padding-left: 28px; color: #d2d2d7; }
+.checks li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 12px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(45deg); }
+@media (max-width: 734px) { .checks { grid-template-columns: 1fr; } }
+
+
+/* System */
+.swatches { display: flex; justify-content: center; gap: clamp(16px, 4vw, 48px); flex-wrap: wrap; margin-top: 72px; }
+.sw { text-align: center; }
+.sw i { display: block; width: clamp(88px, 12vw, 140px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 16px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.sw b { display: block; font-size: 17px; }
+.sw span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.specimen { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; max-width: 980px; margin: 96px auto 0; text-align: left; }
+.specimen .aa { font-family: Arial, Helvetica, sans-serif; font-size: clamp(120px, 18vw, 220px); font-weight: 700; line-height: .9; letter-spacing: -0.04em; }
+.specimen dl { margin: 0; display: grid; gap: 0; }
+.specimen dl div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d2d2d7; font-size: 15px; }
+.specimen dt { font-weight: 600; }
+.specimen dd { margin: 0; color: var(--muted); }
+@media (max-width: 734px) { .specimen { grid-template-columns: 1fr; gap: 24px; } .specimen dl div { grid-template-columns: 1fr; gap: 2px; } }
+.components { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 56px auto 0; max-width: 900px; padding: 0; list-style: none; }
+.components li { font-size: 14px; padding: 8px 16px; border-radius: 980px; background: #fff; box-shadow: 0 0 0 1px #d2d2d7; }
+
+/* Process */
+.dirs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 72px; text-align: left; }
+.dir { background: var(--mist); border-radius: 28px; padding: 36px; }
+.dir p.k { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+.dir ol { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dir ol li { font-size: 14px; padding: 6px 12px; border-radius: 980px; background: #fff; color: var(--muted); text-decoration: line-through; text-decoration-color: #c7c7cc; }
+.dir ol li.pick { background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+.dir h3 { font-size: 21px; margin-bottom: 6px; }
+.dir p { color: var(--muted); font-size: 15px; }
+@media (max-width: 734px) { .dirs { grid-template-columns: 1fr; } }
+.fixed { max-width: 880px; margin: 80px auto 0; text-align: left; }
+.fixed h3 { font-size: 24px; margin-bottom: 20px; text-align: center; }
+.fixed ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.fixed li { background: #fff; border-radius: 18px; padding: 20px 24px; box-shadow: 0 0 0 1px #e8e8ed; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; font-size: 15px; }
+.fixed li b { font-size: 12px; font-weight: 600; color: #fff; background: var(--maroon); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+
+/* Role */
+.role { max-width: 980px; margin: 72px auto 0; display: grid; gap: 0; text-align: left; }
+.role div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 22px 0; border-bottom: 1px solid #424245; }
+.role dt { font-weight: 600; font-size: 17px; }
+.role dd { margin: 0; color: var(--night-muted); font-size: 17px; }
+@media (max-width: 734px) { .role div { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Closing */
+.closing { padding: 140px 0 120px; text-align: center; }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-top: 28px; font-size: 17px; }
+.foot { border-top: 1px solid #d2d2d7; padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
+.foot .wrap { display: grid; gap: 8px; }
+
+
+/* iPhone mockup: titanium edge, black bezel, Dynamic Island, side buttons, status bar */
+.iphone { --w: 300px; font-size: calc(var(--w) / 354); width: var(--w); flex: none; position: relative; padding: 12em; border-radius: 58em; background: #0b0b0d;
+  box-shadow: 0 0 0 1.5em #55585f, 0 0 0 3.5em #2b2d32, 0 0 0 4.5em #6b6e75, 0 50em 90em -30em rgba(0,0,0,.45), 0 20em 40em -20em rgba(0,0,0,.3); }
+.iphone::before, .iphone::after, .iphone .vol, .iphone .vol::after { content: ""; position: absolute; width: 4em; border-radius: 2em; background: linear-gradient(90deg, #3a3c41, #6b6e75); }
+.iphone::before { left: -8em; top: 118em; height: 30em; }
+.iphone .vol { left: -8em; top: 172em; height: 56em; }
+.iphone .vol::after { left: 0; top: 70em; height: 56em; }
+.iphone::after { right: -8em; top: 196em; height: 92em; background: linear-gradient(270deg, #3a3c41, #6b6e75); }
+.iphone .scr { width: 330em; height: 714em; border-radius: 46em; overflow: hidden; background: #fff; position: relative; isolation: isolate; }
+.iphone .sb { height: 45em; display: flex; align-items: center; justify-content: space-between; padding: 2em 25em 0 38em; background: #fff; color: #000; position: relative; }
+.iphone .time { font-size: 15em; font-weight: 600; letter-spacing: -0.01em; font-family: var(--display); }
+.iphone .sb svg { width: 66em; height: 12em; fill: currentColor; }
+.iphone .island { position: absolute; top: 10em; left: 50%; width: 100em; height: 29em; margin-left: -50em; border-radius: 20em; background: #000; }
+.iphone .scr img { width: 100%; height: 669em; object-fit: cover; object-position: top; border-radius: 0; box-shadow: none; }
+.iphone .scr::after { content: ""; position: absolute; left: 50%; bottom: 7em; width: 120em; height: 4.5em; margin-left: -60em; border-radius: 3em; background: rgba(0,0,0,.85); }
+
+/* Hero composite: phone in front of the browser */
+.hero-shot { position: relative; }
+.hero-phone { position: absolute; right: -8px; bottom: -48px; --w: 230px; z-index: 2; transform: rotate(4deg); }
+@media (max-width: 1100px) { .hero-phone { --w: 180px; right: 6px; } }
+@media (max-width: 734px) { .hero-phone { --w: 120px; bottom: -28px; } .hero-shot { margin-bottom: 28px; } }
+
+/* Phone lineup */
+.lineup { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 2vw, 32px); margin-top: 88px; padding: 30px 22px 70px; }
+.lineup .iphone:nth-child(1), .lineup .iphone:nth-child(5) { --w: 214px; transform: translateY(70px); }
+.lineup .iphone:nth-child(2), .lineup .iphone:nth-child(4) { --w: 262px; transform: translateY(24px); }
+.lineup .iphone:nth-child(3) { --w: 300px; }
+@media (max-width: 1240px) { .lineup .iphone:nth-child(1), .lineup .iphone:nth-child(5) { display: none; } }
+@media (max-width: 860px) {
+  .lineup { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 40px 70px; margin-top: 56px; }
+  .lineup .iphone, .lineup .iphone:nth-child(n) { --w: 240px; display: block; transform: none; scroll-snap-align: center; }
+}
+.lineup-caps { display: flex; justify-content: center; gap: 12px 28px; flex-wrap: wrap; font-size: 14px; color: var(--muted); padding: 0 22px; }
+.lineup-caps b { color: var(--ink); font-weight: 600; }
+
+/* Phone inside a bento tile */
+.tile .phone-stage { margin-top: auto; display: flex; justify-content: center; padding: 8px 0 0; height: 360px; overflow: hidden; }
+.tile .phone-stage .iphone { --w: 250px; }
+
+/* Motion: a gentle settle on scroll, from a fully visible resting state */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { transform: translateY(40px) scale(.98); } to { transform: none; } }
+  }
+}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="pnav-css">
+/* Shared portfolio bar: same on the homepage and every case study */
+html{scroll-padding-top:84px}
+.pnav{position:sticky;top:0;z-index:100;font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.008em;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:0 1px 0 rgba(28,29,27,.07)}
+.pnav .pnav-in{max-width:1200px;margin:0 auto;padding:0 22px;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.pnav a{color:#1c1d1b;text-decoration:none}
+.pnav .plogo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;letter-spacing:-.02em;justify-self:start}
+.pnav .plogo svg{width:26px;height:26px}
+.pnav .psec{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.pnav .psec a{font-size:14px;opacity:.72;display:inline-flex;align-items:center;min-height:44px;transition:opacity .2s}
+.pnav .psec a:hover,.pnav .psec a[aria-current]{opacity:1}
+.pnav .pright{justify-self:end;display:flex;align-items:center;gap:18px}
+.pnav .pback{font-size:14px;opacity:.72;display:inline-flex;align-items:center;min-height:44px}
+.pnav .pback:hover{opacity:1}
+.pnav .pbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:#1c1d1b;color:#fff!important;font-size:14px;font-weight:500;box-shadow:0 3px 0 #000,0 8px 18px -10px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.pnav .pbtn:active{transform:translateY(3px);box-shadow:0 0 0 #000}
+.pnav a:focus-visible{outline:3px solid #1f4842;outline-offset:3px;border-radius:8px}
+@media(max-width:1000px){.pnav .psec{display:none}.pnav .pnav-in{grid-template-columns:1fr auto}}
+@media(max-width:480px){.pnav .plogo span{display:none}}
+/* Next project strip */
+.pnext{font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;max-width:1200px;margin:120px auto 0;padding:0 22px;letter-spacing:-.01em}
+.pnext a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;border-radius:28px;background:#f1efea;color:#1c1d1b;text-decoration:none;transition:background .25s}
+.pnext a:hover{background:#e9e6df}
+.pnext small{display:block;font-size:14px;color:#74726c;margin-bottom:8px}
+.pnext b{display:block;font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.pnext .arr{flex:none;width:56px;height:56px;border-radius:50%;background:#1c1d1b;color:#fff;display:grid;place-items:center;font-size:22px}
+.pnext .all{display:inline-block;margin-top:16px;font-size:15px;color:#1c1d1b;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+
+<header class="pnav"><div class="pnav-in">
+  <a class="plogo" href="/" aria-label="Darshan Rabadiya, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b"/><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45"/></svg><span>Darshan Rabadiya</span></a>
+  <ul class="psec" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#idea">Idea</a></li><li><a href="#design">Design</a></li><li><a href="#craft">Craft</a></li><li><a href="#role">The role</a></li></ul>
+  <div class="pright"><a class="pback" href="/#work">All work</a><a class="pbtn" href="mailto:rabadiyadarshan07@gmail.com">Get in touch</a></div>
+</div></header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Case study · Darshan Rabadiya</p>
+    <h1 class="mega">One front door.</h1>
+    <p class="lead">A concept website for the <strong>ASU Outreach Hub</strong>, the team behind ASU’s paid media, alumni engagement and donor outreach. Organized around who you need to reach, built on ASU’s own design system.</p>
+    <div class="ctas">
+      <a class="pill" href="https://asu-outreach-hub-concept.vercel.app/">Visit the live concept</a>
+      <a class="more" href="https://asu-outreach-hub-concept.vercel.app/start/">Try the request flow</a>
+    </div>
+  </div>
+  <div class="hero-shot rise">
+    <div class="device">
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>asu-outreach-hub-concept.vercel.app</em></div>
+      <img src="img/home-hero.webp" width="1600" height="1000" alt="The concept homepage: the headline ‘Outreach that turns into outcomes’ beside a photo of ASU’s Tempe campus">
+    </div>
+    <div class="iphone hero-phone"><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-home.webp" width="786" height="1596" alt="The same homepage on an iPhone"></div></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Research, information architecture, UI, copy and front-end build</dd></div>
+    <div><dt>Made for</dt><dd>ASU Outreach Hub, with my Web Designer application (R1526)</dd></div>
+    <div><dt>Timeline</dt><dd>November 2026</dd></div>
+    <div><dt>Tools</dt><dd>ASU Unity Design System, Next.js, Claude Code, Magnific, axe-core, Lighthouse</dd></div>
+  </dl>
+  <p class="disclaimer"><strong>About this project.</strong> A self-initiated concept I designed and built as a proposal for the ASU Outreach Hub. It is not an official ASU website and is not affiliated with or endorsed by Arizona State University or ASU Enterprise Partners. ASU names and logos are trademarks of the Arizona Board of Regents. Case studies and metrics on the site are illustrative.</p>
+</section>
+
+<!-- Problem -->
+<section class="chapter night" id="problem">
+  <div class="wrap center">
+    <p class="eyebrow">The problem</p>
+    <p class="statement">The Hub serves the whole university. <span class="dim">But to use it, you had to know how it’s organized.</span></p>
+    <div class="cols3">
+      <div><h3>Buried</h3><p>The Hub lives as one page inside the ASU Brand Guide, with no front door of its own.</p></div>
+      <div><h3>Organized by team</h3><p>Media Strategy and Performance, Media Services, Alumni Engagement, Marketing Solutions. Names a unit marketer has to learn first.</p></div>
+      <div><h3>Rules scattered</h3><p>Six weeks of lead time, media plans of up to 30 days, written finance approval, Wrike uploads, 4–5 day brand review. All on different pages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter night-2">
+  <div class="wrap center">
+    <p class="statement">People don’t need “Media Services.” <span style="color:var(--gold)">They need alumni in the room by October.</span></p>
+    <div class="cols3">
+      <div><h3>College marketing coordinator</h3><p>Has an event, a budget and a deadline. Doesn’t know which team to email, or that six weeks is the minimum.</p></div>
+      <div><h3>Athletics or Foundation marketer</h3><p>Runs recurring campaigns. Needs specs, timing and change requests without hunting.</p></div>
+      <div><h3>Hub strategist</h3><p>Wants requests that arrive early, complete and already approved by finance.</p></div>
+    </div>
+    <p class="small" style="margin-top:48px;color:#86868b">People I designed for, based on the job posting and the Brand Guide. These are the first thing I’d validate with the team.</p>
+  </div>
+</section>
+
+<!-- Research -->
+<section class="chapter mist" id="research">
+  <div class="wrap center">
+    <p class="eyebrow">Research</p>
+    <h2 class="h1">Every rule on the site<br>comes from an ASU source.</h2>
+    <p class="lead" style="max-width:760px;margin:20px auto 0">The Brand Guide, the source code of ASU’s Unity Design System, alumni.asu.edu, Sun Devil Rewards, ASU News on Changing Futures and the Web Designer posting itself. Five findings shaped everything.</p>
+    <ol class="findings">
+      <li><h3>Six weeks breaks most requests</h3><p>Paid media needs at least six weeks from request to launch.</p><p class="so">The lead time became a visual, and the form warns you.</p></li>
+      <li><h3>Two approvals gate every campaign</h3><p>Nothing runs without written sign-off on the plan and the spend.</p><p class="so">The form asks about finance approval up front.</p></li>
+      <li><h3>Teams by skill. Needs by audience.</h3><p>Seven audiences map onto four internal teams.</p><p class="so">Navigation starts with “Who do you need to reach?”</p></li>
+      <li><h3>The proof is buried</h3><p>About 1M alumni, 170+ chapters, ASU’s first brand tracker, $1M+ on Giving Day 2026.</p><p class="so">Real numbers sit high, each with its source.</p></li>
+      <li><h3>ASU already has a system</h3><p>Unity defines type, spacing, buttons, header and footer.</p><p class="so">I used it exactly, and put the creativity into content.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Idea -->
+<section class="chapter night" id="idea">
+  <div class="wrap center">
+    <p class="eyebrow">The idea</p>
+    <h2 class="h1">Start with who.<br><span style="color:#86868b">Not with the org chart.</span></h2>
+    <div class="ia">
+      <div class="before">
+        <p class="tag">Before</p>
+        <span class="node">Brand Guide › Outreach Hub</span>
+        <span class="down" aria-hidden="true">↓</span>
+        <div class="chips"><span>Media Strategy and Performance</span><span>Media Services</span><span>Alumni Engagement</span><span>Marketing Solutions</span></div>
+        <span class="down" aria-hidden="true">↓</span>
+        <span class="node bad">“Which one do I email?”</span>
+      </div>
+      <div class="after">
+        <p class="tag">After</p>
+        <span class="node">Who do you need to reach?</span>
+        <span class="down" aria-hidden="true">↓</span>
+        <div class="chips"><span>Prospective students</span><span>Online learners</span><span>Alumni</span><span>Donors</span><span>Fans</span><span>Lifelong learners</span><span>Corporate partners</span></div>
+        <span class="down" aria-hidden="true">↓</span>
+        <span class="node">What we do · Who owns it · A typical result</span>
+        <span class="down" aria-hidden="true">↓</span>
+        <span class="node good">Start a request, already filled in</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Design: features -->
+<section class="chapter" id="design">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:96px">
+      <p class="eyebrow">Design</p>
+      <h2 class="h1">Six decisions<br>carry the whole site.</h2>
+    </div>
+
+    <article class="feature">
+      <div class="copy">
+        <p class="eyebrow">01 · Audience selector</p>
+        <h3 class="h2">Pick a person. Get a plan.</h3>
+        <p>Seven audience tabs with arrow-key support and a link you can share. Each one shows what the Hub does, the channels, the team that owns it, a typical result and a button that pre-fills the request.</p>
+        <p class="considered"><b>Turned down:</b> a photo-tile grid that pushed content below the fold, and a sentence builder that was clever but slower to scan.</p>
+      </div>
+      <div class="shots rise"><div class="device"><div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>Home</em></div><img src="img/audience.webp" width="1600" height="1268" loading="lazy" alt="Audience selector with Alumni selected: services, channels and a dark card naming the Alumni Engagement team with a 41% open rate"></div></div>
+    </article>
+
+    <article class="feature">
+      <div class="copy">
+        <p class="eyebrow">02 · Request flow</p>
+        <h3 class="h2">Four questions.<br>A finished brief.</h3>
+        <p>It warns you when a paid launch is under six weeks away and suggests owned alumni channels instead. It asks about finance approval and explains why, checks for an ASU email, saves your progress and ends with an editable brief the Hub can act on.</p>
+        <p class="considered"><b>Turned down:</b> one long form (intimidating) and email only (no structure for the Hub).</p>
+      </div>
+      <div class="shots rise">
+        <div class="device"><div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>Start a request · Step 3</em></div><img src="img/req-3.webp" width="1600" height="1286" loading="lazy" alt="Step 3 of the request form warning that the launch date is about three weeks away, with a note that finance approval is needed before paid media goes live"></div>
+        <div class="device"><div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>Start a request · Brief</em></div><img src="img/req-brief.webp" width="1600" height="1208" loading="lazy" alt="The generated, editable brief listing unit, contact, audience, outcome, channels, launch date, budget, approval and notes"></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="copy">
+        <p class="eyebrow">03 · Six-week runway</p>
+        <h3 class="h2">The rule became the picture.</h3>
+        <p>The most important fact on the site was a sentence in a paragraph. Now the five steps sit on a week-by-week ruler with a launch line, so the six-week minimum explains itself. On phones it turns into a simple numbered list.</p>
+        <p class="considered"><b>Turned down:</b> plain numbered steps (my first version) and a vertical timeline that hid the overlap.</p>
+      </div>
+      <div class="shots rise"><div class="device"><div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>Home</em></div><img src="img/runway.webp" width="1600" height="1625" loading="lazy" alt="Gantt-style runway: request in week 1, plan up to 30 days, creative review 4–5 business days, launch at week 6 and monthly reporting after the live line"></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- Bento -->
+<section class="chapter mist">
+  <div class="wrap center">
+    <p class="eyebrow">And more</p>
+    <h2 class="h1">Small ideas that teach.</h2>
+    <div class="bento">
+      <div class="tile span4 rise">
+        <div class="t"><p>04 · Partners</p><h3>“One front door,” drawn.</h3><p>Six partner units, one Hub in the middle. The coordination story told without a slogan.</p></div>
+        <div class="img"><img src="img/hub.webp" width="1600" height="691" loading="lazy" alt="Hub-and-spoke diagram linking six partner units through the ASU Outreach Hub"></div>
+      </div>
+      <div class="tile gold span2 rise">
+        <div class="t"><p>Partner units</p><h3>connected through one Hub contact</h3></div>
+        <p class="big-num">6</p>
+      </div>
+      <div class="tile dark span3 rise">
+        <div class="t"><p>05 · Creative review</p><h3>Name files so reviewers don’t have to ask.</h3><p>Each part of a good file name, labelled. Next to a bad one.</p></div>
+        <div class="img"><img src="img/anatomy.webp" width="1600" height="817" loading="lazy" alt="A file name split into labelled parts: what it’s for, version, where it runs, size and format"></div>
+      </div>
+      <div class="tile span3 rise">
+        <div class="t"><p>06 · Results</p><h3>Empty seats. Then a waitlist.</h3><p>A before-and-after slider you can drag or use with arrow keys.</p></div>
+        <div class="img"><img src="img/slider.webp" width="1600" height="925" loading="lazy" alt="Before-and-after slider showing an empty lecture hall and a full one beside a case study card"></div>
+      </div>
+      <div class="tile span3 rise">
+        <div class="t"><p>Agency or in-house</p><h3>Two ways to buy media. One promise.</h3></div>
+        <div class="img"><img src="img/split.webp" width="1600" height="816" loading="lazy" alt="Agency and in-house campaigns compared in two cards above an ‘Either way’ bar"></div>
+      </div>
+      <div class="tile span3 rise">
+        <div class="t"><p>Fundraising</p><h3>The donor journey is a loop, not a funnel.</h3></div>
+        <div class="img"><img src="img/cycle.webp" width="1600" height="825" loading="lazy" alt="Four donor journey stages, Find, Welcome, Keep and Serve, with a note that Serve loops back to Keep"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile -->
+<section class="chapter" style="overflow:hidden">
+  <div class="wrap center">
+    <p class="eyebrow">Responsive</p>
+    <h2 class="h1">Designed for the phone<br>in every marketer’s hand.</h2>
+    <p class="lead" style="max-width:700px;margin:20px auto 0">Every page works from 390 to 1440 pixels with no sideways scroll. Big tap targets. Steps that become lists. Tabs that scroll.</p>
+  </div>
+  <div class="lineup">
+    <div class="iphone "><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-anatomy.webp" width="786" height="1596" loading="lazy" alt="Creative review on iPhone: the file-name anatomy"></div></div>
+    <div class="iphone "><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-aud-card.webp" width="786" height="1596" loading="lazy" alt="Alumni audience on iPhone: the Alumni Engagement team card with a 41% open rate"></div></div>
+    <div class="iphone "><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-home.webp" width="786" height="1596" loading="lazy" alt="Homepage on iPhone: headline, call to action and campus photo"></div></div>
+    <div class="iphone "><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-warn.webp" width="786" height="1596" loading="lazy" alt="Request form on iPhone: a warning that the launch date is about three weeks away"></div></div>
+    <div class="iphone "><span class="vol" aria-hidden="true"></span><div class="scr"><div class="sb" aria-hidden="true"><span class="island"></span></div><img src="img/ph-process.webp" width="786" height="1596" loading="lazy" alt="Home on iPhone: the request steps as a numbered list with time chips"></div></div>
+  </div>
+  <p class="lineup-caps"><span><b>Creative review.</b> Anatomy stacks.</span><span><b>Audiences.</b> The team card follows.</span><span><b>Home.</b> Headline and action first.</span><span><b>Request.</b> Warnings stay readable.</span><span><b>Runway.</b> Becomes a list.</span></p>
+</div>
+</section>
+
+<!-- Accessibility -->
+<section class="chapter night" id="craft">
+  <div class="wrap center">
+    <p class="eyebrow">Accessibility</p>
+    <h2 class="h1">Checked.<br><span style="color:#86868b">Not assumed.</span></h2>
+    <div class="numbers">
+      <div><strong>0</strong><span>axe-core violations, WCAG 2.1 AA, on every page</span></div>
+      <div><strong>100</strong><span>Lighthouse accessibility and best practices</span></div>
+      <div><strong>96+</strong><span>Lighthouse performance, with responsive WebP images</span></div>
+      <div><strong>AA</strong><span>contrast on every color pair, checked on each build</span></div>
+    </div>
+    <ul class="checks">
+      <li>Tabs, slider and form all work with a keyboard alone</li>
+      <li>The error summary takes focus and links to each field</li>
+      <li>Motion stops when a visitor asks for reduced motion</li>
+      <li>Tap targets of at least 24 pixels</li>
+      <li>Alt text written for every photo</li>
+      <li>Search engines blocked, because it’s a concept</li>
+    </ul>
+  </div>
+</section>
+
+<!-- System -->
+<section class="chapter mist">
+  <div class="wrap center">
+    <p class="eyebrow">Design system</p>
+    <h2 class="h1">Built on Unity.<br><span style="color:#86868b">Not inspired by it.</span></h2>
+    <p class="lead" style="max-width:740px;margin:20px auto 0">Values pulled from the source code of ASU’s Unity Design System, kept in one tokens file a developer can lift straight into a CMS theme. No new colors. No new fonts.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#8c1d40"></i><b>Maroon</b><span>#8C1D40 · links</span></div>
+      <div class="sw"><i style="background:#ffc627"></i><b>Gold</b><span>#FFC627 · one action per view</span></div>
+      <div class="sw"><i style="background:#191919"></i><b>Near black</b><span>#191919 · text</span></div>
+      <div class="sw"><i style="background:#fafafa"></i><b>Off-white</b><span>#FAFAFA · sections</span></div>
+    </div>
+    <div class="specimen">
+      <p class="aa" aria-hidden="true">Aa</p>
+      <dl>
+        <div><dt>Typeface</dt><dd>Arial, everywhere</dd></div>
+        <div><dt>Heading 1</dt><dd>64/72 px, −0.14rem tracking; 36/40 on mobile</dd></div>
+        <div><dt>Spacing</dt><dd>Multiples of 8 px in a 1224 px container</dd></div>
+        <div><dt>Buttons</dt><dd>Pills that scale to 1.05 on hover at 992 px and up</dd></div>
+        <div><dt>Header</dt><dd>72 px logo, 64 px when scrolled, breaks at 1260 px</dd></div>
+      </dl>
+    </div>
+    <ul class="components" aria-label="Components I designed within the system">
+      <li>Audience selector</li><li>Four-step request flow</li><li>Six-week runway</li><li>Hub-and-spoke diagram</li><li>Agency vs in-house</li><li>Before/after slider</li><li>Creative checklist</li><li>File-name anatomy</li><li>Donor cycle</li><li>Phased process</li><li>FAQ with contact route</li><li>Live open/closed status</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="chapter">
+  <div class="wrap center">
+    <p class="eyebrow">How I decided</p>
+    <h2 class="h1">Three directions.<br>One choice.</h2>
+    <p class="lead" style="max-width:720px;margin:20px auto 0">I sketched three directions for every section and kept the one that taught the most with the least. 54 decisions, each logged with its reason, so the team can see why and push back.</p>
+    <div class="dirs">
+      <div class="dir"><p class="k">Home hero</p><ol><li>Full-bleed photo</li><li>Rotating word</li><li class="pick">Split with campus photo</li></ol><h3>Lead with the promise.</h3><p>A rotating word is a gimmick and hard on screen readers. A full-bleed photo buries the headline.</p></div>
+      <div class="dir"><p class="k">Request process</p><ol><li>Numbered steps</li><li>Vertical timeline</li><li class="pick">Six-week runway</li></ol><h3>Make the rule the visual.</h3><p>The lead time explains itself when you can see it.</p></div>
+      <div class="dir"><p class="k">Partners</p><ol><li>Text list</li><li>Logo wall</li><li class="pick">Hub and spoke</li></ol><h3>Draw “one front door.”</h3><p>Partner logos aren’t mine to use, and a list says nothing.</p></div>
+      <div class="dir"><p class="k">Donor journey</p><ol><li>List</li><li>Funnel</li><li class="pick">Cycle</li></ol><h3>Fundraising loops.</h3><p>A funnel would say the opposite of what the Foundation wants.</p></div>
+    </div>
+    <div class="fixed">
+      <h3>Mistakes I caught, and fixed.</h3>
+      <ul>
+        <li><b>Accuracy</b><span>An early draft promised a “two business day” reply. ASU publishes no such number, so I replaced it with the Hub’s real timings.</span></li>
+        <li><b>Consistency</b><span>A case study on the site claimed a three-week launch, which contradicted the Hub’s own six-week rule. It now says six weeks.</span></li>
+        <li><b>Imagery</b><span>A stock “full room” photo was staged against a blue backdrop. I swapped it for a real lecture hall that matches the “before” shot.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Role -->
+<section class="chapter night" id="role">
+  <div class="wrap center">
+    <p class="eyebrow">The role</p>
+    <h2 class="h1">What the posting asks for.<br><span style="color:#86868b">Where it shows.</span></h2>
+    <dl class="role">
+      <div><dt>Responsive layouts and high-fidelity design</dt><dd>14 working pages from 390 to 1440 px, three directions per section</dd></div>
+      <div><dt>Reusable components within brand standards</dt><dd>12 components on Unity tokens, with no new colors or fonts</dd></div>
+      <div><dt>Production-ready specs for developers</dt><dd>A static Next.js build, tokens in one file and a decision log</dd></div>
+      <div><dt>Page hierarchy, user flows and navigation</dt><dd>Audience-first IA, and a request flow that writes the brief</dd></div>
+      <div><dt>WCAG and inclusive design</dt><dd>0 axe violations, AA contrast, keyboard and reduced-motion support</dd></div>
+      <div><dt>Motion design</dt><dd>Highlight sweep and count-up, both off for reduced motion</dd></div>
+      <div><dt>Experiences with AI-powered tools</dt><dd>Built with Claude Code as a pair, with every claim checked against an ASU source</dd></div>
+      <div><dt>Wrike and marketing workflows</dt><dd>The creative review page mirrors the Hub’s Wrike upload and approval steps</dd></div>
+      <div><dt>Donor, alumni and higher-ed audiences</dt><dd>Pages for alumni channels, Changing Futures fundraising and seven audiences</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Next -->
+<section class="chapter mist">
+  <div class="wrap center">
+    <p class="eyebrow">What’s next</p>
+    <h2 class="h1">Then I’d test it with you.</h2>
+    <div class="cols3">
+      <div><h3>Test</h3><p>Five unit marketers, one task: “You need alumni at an event in October. Get help.” Time to the right team, and whether they finish.</p></div>
+      <div><h3>Measure</h3><p>The share of requests that arrive six or more weeks out, the share with finance approval at intake, and emails per request before a plan.</p></div>
+      <div><h3>Ask</h3><p>What does the current Wrike intake capture? Which audiences drive the most requests? Who owns intake today?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="read">
+    <p class="eyebrow">Thanks for reading</p>
+    <h2 class="h1">Let’s talk.</h2>
+    <p class="lead" style="margin-top:20px">I’m Darshan Rabadiya, a UX and product designer with an M.S. in Human-Computer Interaction from ASU. I’d love to walk your team through this, and hear what I got wrong.</p>
+    <div class="ctas">
+      <a class="pill" href="https://asu-outreach-hub-concept.vercel.app/">Explore the live concept</a>
+    </div>
+    <div class="contact">
+      <a class="more" href="mailto:rabadiyadarshan07@gmail.com">rabadiyadarshan07@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="pnext" aria-label="Next project"><a href="/work/careasone/"><span><small>Next project</small><b>Rebuilt how families find home care</b></span><span class="arr" aria-hidden="true">→</span></a><a class="all" href="/#work">Back to all work</a></nav>
+<footer class="foot">
+  <div class="wrap">
+    <p>Self-initiated concept by Darshan Rabadiya. Not an official ASU website. Not affiliated with or endorsed by Arizona State University or ASU Enterprise Partners. ASU names and logos are trademarks of the Arizona Board of Regents.</p>
+    <p>Stock photography licensed through Magnific. Screens captured from the live concept, November 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

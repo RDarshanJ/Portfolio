@@ -12,7 +12,7 @@ interface Props {
 const { entry, flip = false } = Astro.props;
 const d = entry.data;
 const href = d.caseStudyUrl ?? `/work/${entry.id}/`;
-const external = Boolean(d.caseStudyUrl);
+const external = Boolean(d.caseStudyUrl && /^https?:/.test(d.caseStudyUrl));
 const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <article class:list={['bento', { flip, wide: d.device === 'laptop' }]} id={entry.id} aria-label={d.client}>

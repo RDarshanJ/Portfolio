@@ -7,7 +7,7 @@ tags: [Self-initiated concept, Information architecture, Design system]
 role: Design and front-end build
 platform: Web
 year: "2026"
-caseStudyUrl: https://asu-outreach-hub-case-study.vercel.app
+caseStudyUrl: /work/asu-outreach-hub/
 live:
   label: Visit the live site
   href: https://asu-outreach-hub-concept.vercel.app
