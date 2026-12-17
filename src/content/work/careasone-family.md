@@ -9,7 +9,7 @@ year: "2025"
 caseStudyUrl: /work/careasone/
 impact:
   value: 24%
-  label: more families finished onboarding
+  label: more families finished sign-up
 before:
   value: "6"
   label: fields on one screen
@@ -18,7 +18,7 @@ after:
   label: question per screen
 note: No account or phone number needed to see agencies.
 prototype:
-  src: /prototypes/careasone-family/
+  src: /work/careasone/prototype/app.html
   title: CareAsOne Family working prototype
 ---
 

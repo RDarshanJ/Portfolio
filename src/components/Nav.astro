@@ -4,11 +4,11 @@ import { site } from '../site';
 <!-- Duna-style bar: no box, sits on the painting; turns into frosted glass once you scroll -->
 <nav class="nav" aria-label="Main">
   <div class="in">
-    <a class="logo" href="#top" aria-label="Home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b" /><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45" /></svg>
+    <a class="logo" href="/" aria-label="Darshan Rabadiya, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b" /><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45" /></svg><span>Darshan Rabadiya</span>
     </a>
     <ul class="links">
-      <li><a href="#work">Work</a></li>
+      <li><a href="/#work">Work</a></li>
       <li><a href="#about">About</a></li>
     </ul>
     <a class="btn dark sm pill" href={`mailto:${site.email}`}>Get in touch</a>
@@ -35,6 +35,7 @@ import { site } from '../site';
   .links a { font-size: 14px; color: var(--text); display: inline-flex; min-height: 44px; align-items: center; opacity: .8; transition: opacity .2s; }
   .links a:hover { opacity: 1; }
   .nav .btn { justify-self: end; }
+  @media (max-width: 480px) { .logo span { display: none; } }
   @media (max-width: 680px) {
     .links { display: none; }
     .in { grid-template-columns: 1fr auto; }

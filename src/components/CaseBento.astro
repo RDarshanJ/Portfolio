@@ -74,10 +74,10 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
 </article>
 
 <style>
-  /* Same look as the live site; only addition is the blurred colourful painting behind the phone */
+  /* Same layout as before, in the site's own type and colours */
   .bento {
-    --muted: #6e6e73; --link: #0066cc; --text: #1d1d1f;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.011em; color: var(--text);
+    --muted: #74726c; --link: #2f6b5c; --text: #1c1d1b;
+    font-family: var(--sans); letter-spacing: -.011em; color: var(--text);
     max-width: 1200px; margin: 40px auto 0; padding: 0 22px;
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px;
   }
@@ -107,7 +107,7 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
   /* Overview tile */
   .t-over { grid-column: 8 / -1; grid-row: 1; padding: 30px 32px; display: flex; flex-direction: column; }
   .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  h3 { font-family: inherit; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 24px; }
+  h3 { font-family: inherit; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.1; font-weight: 500; letter-spacing: -.035em; margin: 18px 0 24px; }
   .sum { margin: -8px 0 24px; font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 44ch; }
   .meta { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: 16px; margin: auto 0 0; padding-top: 22px; border-top: 1px solid #e8e8ed; }
   .meta dt { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
