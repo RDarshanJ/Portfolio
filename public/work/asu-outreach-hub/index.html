@@ -306,8 +306,61 @@ html{scroll-padding-top:84px}
 .pnext small{display:block;font-size:14px;color:#74726c;margin-bottom:8px}
 .pnext b{display:block;font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .pnext .arr{flex:none;width:56px;height:56px;border-radius:50%;background:#1c1d1b;color:#fff;display:grid;place-items:center;font-size:22px}
-.pnext .all{display:inline-block;margin-top:16px;font-size:15px;color:#1c1d1b;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.pnext .all{background:none!important;box-shadow:none!important;border-radius:0!important;display:inline-block;margin-top:16px;font-size:15px;color:#1c1d1b;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 </style>
+<style id="site-theme">
+/* Site design system, shared with the homepage: white page, ink #1c1d1b, stone panels, deep green actions, Geist, pressable pills */
+:root{--s-text:#1c1d1b;--s-muted:#74726c;--s-soft:#8b8880;--s-panel:#f1efea;--s-line:#e6e2da;--s-teal:#1f4842;--s-teal-edge:#122d29;--s-mint:#9fd2c2}
+em,i,cite,address{font-style:normal}
+.sbtn{--edge:#d8d3c9;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px/1 Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;border:0;cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--edge),0 10px 18px -10px rgba(20,30,28,.45);transition:transform .12s ease,box-shadow .12s ease,background .2s}
+.sbtn:hover{transform:translateY(-1px)}
+.sbtn:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+.sbtn.fill{--edge:var(--s-teal-edge);background:linear-gradient(#2a5c55,var(--s-teal));color:#f4f8f6}
+.sbtn.dark{--edge:#000;background:linear-gradient(#3a3a37,#1c1d1b);color:#fff}
+.sbtn.outline{--edge:#d8d3c9;background:linear-gradient(#fff,#f7f5f1);color:var(--s-text);box-shadow:inset 0 0 0 1px var(--s-line),0 3px 0 var(--edge),0 10px 18px -12px rgba(20,30,28,.3)}
+.sbtn.outline:active{box-shadow:inset 0 0 0 1px var(--s-line),0 0 0 var(--edge)}
+/* Shared footer, same as the homepage */
+.stalk{margin:150px auto 0;padding:0 22px;text-align:center;font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.stalk h2{font-family:inherit;font-size:clamp(36px,4.6vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.035em;max-width:20ch;margin:0 auto;color:var(--s-text)}
+.stalk h2 span{color:var(--s-soft)}
+.stalk .scta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.sfoot{margin-top:110px;border-top:1px solid var(--s-line);position:relative;isolation:isolate;overflow:hidden;background:#fff;color:var(--s-text);font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.008em;text-align:left;padding:0}
+.sfoot a{color:inherit;text-decoration:none}
+.sfoot .sgrid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border-inline:1px solid var(--s-line)}
+.sfoot .scell{padding:34px 26px;display:flex;flex-direction:column;gap:10px;font-size:14px;border-right:1px solid var(--s-line)}
+.sfoot .scell:last-child{border-right:0}
+.sfoot .scell a:hover{color:#4f8a77}
+.sfoot .sbrand{position:relative}
+.sfoot .sbrand>svg{width:40px;height:40px;margin-bottom:6px}
+.sfoot .sbrand b{font-size:16px;font-weight:600}
+.sfoot .sbrand>span,.sfoot .smuted{color:var(--s-muted)}
+.sfoot .sk{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--s-text)}
+.sfoot .tz{position:absolute;right:30px;top:50%;transform:translateY(-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sfoot .tz figcaption{font-size:12px;color:var(--s-muted)}
+.sfoot .aclock{width:100px;height:100px;margin:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.14))}
+.sfoot .aclock .nums text{font-family:Geist,Inter,sans-serif;font-size:21px;font-weight:600;fill:#1d1d1b;text-anchor:middle;dominant-baseline:central}
+.sfoot .srow{max-width:1180px;margin:0 auto;padding:16px 26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--s-muted);border-top:1px solid var(--s-line);border-inline:1px solid var(--s-line)}
+.sfoot .snote{max-width:1180px;margin:0 auto;padding:14px 26px;font-size:12px;line-height:1.5;color:var(--s-muted);border-top:1px solid var(--s-line);border-inline:1px solid var(--s-line)}
+.sfoot .scene{display:block;width:100%;max-width:none;height:min(54vw,820px);object-fit:cover;object-position:50% 100%;margin-top:calc(-1 * clamp(30px,10vw,160px));position:relative;z-index:-1}
+@media(max-width:860px){.sfoot .sgrid{grid-template-columns:1fr 1fr}.sfoot .sbrand{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--s-line)}.sfoot .scell{border-right:0}}
+@media(max-width:520px){.sfoot .aclock{width:84px;height:84px}.sfoot .tz{right:22px}}
+</style>
+<style id="site-theme-asu">
+/* Site palette replaces the Apple black and the ASU chrome. ASU maroon and gold stay only inside the screenshots and the colour swatches. */
+:root{--paper:#fff;--mist:#f1efea;--ink:#1c1d1b;--muted:#74726c;--night:#1c1d1b;--night-2:#262724;--night-muted:#a7a59f;--gold:#9fd2c2;--maroon:#2f6b5c;--link:#2f6b5c}
+h1,h2,h3,.h1,.statement,.big-num{font-weight:500!important;letter-spacing:-.035em!important}
+.eyebrow{font-size:15px!important;letter-spacing:0!important}
+.nav,.foot{display:none}
+.pill{--edge:#122d29;display:inline-flex!important;align-items:center;min-height:46px;padding:0 22px!important;border-radius:999px!important;background:linear-gradient(#2a5c55,#1f4842)!important;color:#f4f8f6!important;font-size:15px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--edge),0 10px 18px -10px rgba(20,30,28,.45);transition:transform .12s ease,box-shadow .12s ease}
+.pill:hover{transform:translateY(-1px)}
+.pill:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+.night .pill{--edge:#d8d3c9;background:linear-gradient(#fff,#f7f5f1)!important;color:#1c1d1b!important}
+.more{font-size:17px!important}
+.numbers strong{background:linear-gradient(180deg,#fff 30%,#9fd2c2 140%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.tile.gold{background:#dcece6!important}
+.findings li::before{color:#2f6b5c!important}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
@@ -634,11 +687,55 @@ html{scroll-padding-top:84px}
 </main>
 
 <nav class="pnext" aria-label="Next project"><a href="/work/careasone/"><span><small>Next project</small><b>Rebuilt how families find home care</b></span><span class="arr" aria-hidden="true">→</span></a><a class="all" href="/#work">Back to all work</a></nav>
-<footer class="foot">
-  <div class="wrap">
-    <p>Self-initiated concept by Darshan Rabadiya. Not an official ASU website. Not affiliated with or endorsed by Arizona State University or ASU Enterprise Partners. ASU names and logos are trademarks of the Arizona Board of Regents.</p>
-    <p>Stock photography licensed through Magnific. Screens captured from the live concept, November 2026.</p>
+<footer class="sfoot" id="about">
+  <div class="sgrid">
+    <div class="scell sbrand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1a1714"/><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45"/></svg><b>Darshan Rabadiya</b><span>Product Designer</span><figure class="tz"><svg class="aclock" viewBox="0 0 200 200" role="img" aria-label="Current time in Arizona">
+        <circle cx="100" cy="100" r="97" fill="#1d1d1b" />
+        <circle cx="100" cy="100" r="87" fill="#fff" />
+        <g class="ticks" stroke="#1d1d1b" stroke-linecap="round"><line x1="100.0" y1="17.0" x2="100.0" y2="26.0" stroke-width="2.6" /><line x1="108.7" y1="17.5" x2="108.2" y2="22.4" stroke-width="1.1" /><line x1="117.3" y1="18.8" x2="116.2" y2="23.7" stroke-width="1.1" /><line x1="125.6" y1="21.1" x2="124.1" y2="25.8" stroke-width="1.1" /><line x1="133.8" y1="24.2" x2="131.7" y2="28.7" stroke-width="1.1" /><line x1="141.5" y1="28.1" x2="137.0" y2="35.9" stroke-width="2.6" /><line x1="148.8" y1="32.9" x2="145.8" y2="36.9" stroke-width="1.1" /><line x1="155.5" y1="38.3" x2="152.2" y2="42.0" stroke-width="1.1" /><line x1="161.7" y1="44.5" x2="158.0" y2="47.8" stroke-width="1.1" /><line x1="167.1" y1="51.2" x2="163.1" y2="54.2" stroke-width="1.1" /><line x1="171.9" y1="58.5" x2="164.1" y2="63.0" stroke-width="2.6" /><line x1="175.8" y1="66.2" x2="171.3" y2="68.3" stroke-width="1.1" /><line x1="178.9" y1="74.4" x2="174.2" y2="75.9" stroke-width="1.1" /><line x1="181.2" y1="82.7" x2="176.3" y2="83.8" stroke-width="1.1" /><line x1="182.5" y1="91.3" x2="177.6" y2="91.8" stroke-width="1.1" /><line x1="183.0" y1="100.0" x2="174.0" y2="100.0" stroke-width="2.6" /><line x1="182.5" y1="108.7" x2="177.6" y2="108.2" stroke-width="1.1" /><line x1="181.2" y1="117.3" x2="176.3" y2="116.2" stroke-width="1.1" /><line x1="178.9" y1="125.6" x2="174.2" y2="124.1" stroke-width="1.1" /><line x1="175.8" y1="133.8" x2="171.3" y2="131.7" stroke-width="1.1" /><line x1="171.9" y1="141.5" x2="164.1" y2="137.0" stroke-width="2.6" /><line x1="167.1" y1="148.8" x2="163.1" y2="145.8" stroke-width="1.1" /><line x1="161.7" y1="155.5" x2="158.0" y2="152.2" stroke-width="1.1" /><line x1="155.5" y1="161.7" x2="152.2" y2="158.0" stroke-width="1.1" /><line x1="148.8" y1="167.1" x2="145.8" y2="163.1" stroke-width="1.1" /><line x1="141.5" y1="171.9" x2="137.0" y2="164.1" stroke-width="2.6" /><line x1="133.8" y1="175.8" x2="131.7" y2="171.3" stroke-width="1.1" /><line x1="125.6" y1="178.9" x2="124.1" y2="174.2" stroke-width="1.1" /><line x1="117.3" y1="181.2" x2="116.2" y2="176.3" stroke-width="1.1" /><line x1="108.7" y1="182.5" x2="108.2" y2="177.6" stroke-width="1.1" /><line x1="100.0" y1="183.0" x2="100.0" y2="174.0" stroke-width="2.6" /><line x1="91.3" y1="182.5" x2="91.8" y2="177.6" stroke-width="1.1" /><line x1="82.7" y1="181.2" x2="83.8" y2="176.3" stroke-width="1.1" /><line x1="74.4" y1="178.9" x2="75.9" y2="174.2" stroke-width="1.1" /><line x1="66.2" y1="175.8" x2="68.3" y2="171.3" stroke-width="1.1" /><line x1="58.5" y1="171.9" x2="63.0" y2="164.1" stroke-width="2.6" /><line x1="51.2" y1="167.1" x2="54.2" y2="163.1" stroke-width="1.1" /><line x1="44.5" y1="161.7" x2="47.8" y2="158.0" stroke-width="1.1" /><line x1="38.3" y1="155.5" x2="42.0" y2="152.2" stroke-width="1.1" /><line x1="32.9" y1="148.8" x2="36.9" y2="145.8" stroke-width="1.1" /><line x1="28.1" y1="141.5" x2="35.9" y2="137.0" stroke-width="2.6" /><line x1="24.2" y1="133.8" x2="28.7" y2="131.7" stroke-width="1.1" /><line x1="21.1" y1="125.6" x2="25.8" y2="124.1" stroke-width="1.1" /><line x1="18.8" y1="117.3" x2="23.7" y2="116.2" stroke-width="1.1" /><line x1="17.5" y1="108.7" x2="22.4" y2="108.2" stroke-width="1.1" /><line x1="17.0" y1="100.0" x2="26.0" y2="100.0" stroke-width="2.6" /><line x1="17.5" y1="91.3" x2="22.4" y2="91.8" stroke-width="1.1" /><line x1="18.8" y1="82.7" x2="23.7" y2="83.8" stroke-width="1.1" /><line x1="21.1" y1="74.4" x2="25.8" y2="75.9" stroke-width="1.1" /><line x1="24.2" y1="66.2" x2="28.7" y2="68.3" stroke-width="1.1" /><line x1="28.1" y1="58.5" x2="35.9" y2="63.0" stroke-width="2.6" /><line x1="32.9" y1="51.2" x2="36.9" y2="54.2" stroke-width="1.1" /><line x1="38.3" y1="44.5" x2="42.0" y2="47.8" stroke-width="1.1" /><line x1="44.5" y1="38.3" x2="47.8" y2="42.0" stroke-width="1.1" /><line x1="51.2" y1="32.9" x2="54.2" y2="36.9" stroke-width="1.1" /><line x1="58.5" y1="28.1" x2="63.0" y2="35.9" stroke-width="2.6" /><line x1="66.2" y1="24.2" x2="68.3" y2="28.7" stroke-width="1.1" /><line x1="74.4" y1="21.1" x2="75.9" y2="25.8" stroke-width="1.1" /><line x1="82.7" y1="18.8" x2="83.8" y2="23.7" stroke-width="1.1" /><line x1="91.3" y1="17.5" x2="91.8" y2="22.4" stroke-width="1.1" /></g>
+        <g class="nums"><text x="131.0" y="46.3">1</text><text x="153.7" y="69.0">2</text><text x="162.0" y="100.0">3</text><text x="153.7" y="131.0">4</text><text x="131.0" y="153.7">5</text><text x="100.0" y="162.0">6</text><text x="69.0" y="153.7">7</text><text x="46.3" y="131.0">8</text><text x="38.0" y="100.0">9</text><text x="46.3" y="69.0">10</text><text x="69.0" y="46.3">11</text><text x="100.0" y="38.0">12</text></g>
+        <path class="h-hour" d="M100 112 L97.2 100 L100 52 L102.8 100 Z" fill="#1d1d1b" />
+        <path class="h-min" d="M100 114 L97.6 100 L100 26 L102.4 100 Z" fill="#1d1d1b" />
+        <g class="h-sec"><line x1="100" y1="122" x2="100" y2="22" stroke="#e0352b" stroke-width="1.6" stroke-linecap="round" /></g>
+        <circle cx="100" cy="100" r="5" fill="#1d1d1b" /><circle cx="100" cy="100" r="2.2" fill="#e0352b" />
+      </svg><figcaption>Arizona time</figcaption></figure></div>
+    <div class="scell"><p class="sk">Work</p><a href="/work/careasone/">CareAsOne Family</a><a href="/work/asu-outreach-hub/">ASU Outreach Hub</a></div>
+    <div class="scell"><p class="sk">Elsewhere</p><a href="https://www.linkedin.com/in/darshan-rabadiya/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:rabadiyadarshan07@gmail.com">Email</a></div>
+    <div class="scell"><p class="sk">Based in</p><span>Phoenix, Arizona</span><span class="smuted"><time class="sclock">&nbsp;</time></span></div>
   </div>
+  <p class="snote">Self-initiated concept by Darshan Rabadiya. Not an official ASU website. Not affiliated with or endorsed by Arizona State University or ASU Enterprise Partners. ASU names and logos are trademarks of the Arizona Board of Regents. Stock photography licensed through Magnific. Screens captured from the live concept, November 2026.</p>
+  <p class="srow"><span>© 2026 Darshan Rabadiya. Designed and built by me.</span><a href="#top">Back to top ↑</a></p>
+  <img class="scene" src="/images/studio/footer-paint.webp" alt="" width="1536" height="1024" loading="lazy">
 </footer>
+<script>
+(function(){
+  var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'});
+  var t=function(){document.querySelectorAll('.sclock').forEach(function(e){e.textContent=f.format(new Date())+' local time'})};
+  t(); setInterval(t,30000);
+  document.querySelectorAll('.scopy').forEach(function(b){
+    var l=b.querySelector('span');
+    b.addEventListener('click',function(){
+      navigator.clipboard.writeText(b.dataset.email).then(function(){l.textContent='Copied'},function(){l.textContent=b.dataset.email});
+      setTimeout(function(){l.textContent='Copy email'},2000);
+    });
+  });
+  // Analog clock on Arizona time; the second hand sweeps unless reduced motion is on
+  var cs=[].slice.call(document.querySelectorAll('.sfoot .aclock')); if(!cs.length) return;
+  var fm=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+  var smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var draw=function(){
+    var now=new Date(), p={};
+    fm.formatToParts(now).forEach(function(x){p[x.type]=Number(x.value)});
+    var s=p.second+(smooth?now.getMilliseconds()/1000:0), m=p.minute+s/60, h=(p.hour%12)+m/60;
+    cs.forEach(function(c){
+      c.querySelector('.h-hour').setAttribute('transform','rotate('+h*30+' 100 100)');
+      c.querySelector('.h-min').setAttribute('transform','rotate('+m*6+' 100 100)');
+      c.querySelector('.h-sec').setAttribute('transform','rotate('+s*6+' 100 100)');
+    });
+    if(smooth) requestAnimationFrame(draw); else setTimeout(draw,1000-now.getMilliseconds());
+  };
+  draw();
+})();
+</script>
 </body>
 </html>
