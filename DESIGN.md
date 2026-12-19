@@ -95,6 +95,7 @@ Reuse these before making anything new. A new component gets a line here.
 - Every headline says what you did ("Rebuilt how families find home care."), not a slogan.
 - Run all copy through the humanizer before it ships: no "not X but Y", no one-line dramatic closers, no "seamless", "robust", "delve", "pivotal", no dashes as connectors.
 - Role is "Product Designer".
+- Contact email everywhere is darshanrabadia18@gmail.com.
 
 ## Case study pages
 
