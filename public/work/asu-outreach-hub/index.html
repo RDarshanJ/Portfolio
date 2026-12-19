@@ -724,6 +724,47 @@ button,input,select,textarea{font-family:inherit}
 html.lock .ptop{display:none}
 @media (prefers-reduced-motion:reduce){.ptop,.pnav .pback svg{transition:none}}
 </style>
+<style id="asu-components">
+.cmpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cc{margin:0;background:var(--bg2);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.cc figcaption{padding:0 8px 6px;display:flex;flex-direction:column;gap:3px}
+.cc figcaption b{font-size:15px;font-weight:600}.cc figcaption span{font-size:13px;color:var(--mut);line-height:1.4}
+.spec{background:#fff;border-radius:14px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-family:Arial,Helvetica,sans-serif;color:#191919;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.u-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.u-btn{font:700 13px/1 Arial,sans-serif;border:0;border-radius:400px;padding:10px 14px;cursor:pointer;transition:transform .15s}
+.u-btn:hover{transform:scale(1.05)}
+.u-btn.gold{background:#FFC627;color:#191919}.u-btn.maroon{background:#8C1D40;color:#fff}.u-btn.ghost{background:none;color:#8C1D40;text-decoration:underline;padding:10px 4px}
+.u-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.u-tabs button{flex:none;font:700 12px Arial,sans-serif;border:1px solid #d0d0d0;background:#fff;color:#191919;border-radius:400px;padding:8px 12px;cursor:pointer}
+.u-tabs button[aria-selected="true"]{background:#191919;color:#fff;border-color:#191919}
+.u-tabout{margin:0;font-size:13px;line-height:1.45;color:#484848}
+.u-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.u-steps span{height:5px;border-radius:5px;background:#e8e8e8}.u-steps .on{background:#8C1D40}
+.u-sm{margin:0;font-size:12px;font-weight:700;color:#484848}
+.u-warn{display:flex;flex-direction:column;gap:4px;background:#fff6e0;border:1px solid #f2c94c;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.4}
+.u-warn b{font-size:13px}
+.u-run{position:relative;display:grid;gap:5px;padding-top:2px}
+.u-wk{display:grid;grid-template-columns:repeat(6,1fr);font-size:10px;font-weight:700;color:#747474}
+.u-r{display:grid;grid-template-columns:84px 1fr;gap:6px;align-items:center;font-size:11px;font-weight:700}.u-tr{position:relative;height:14px}.u-bar{position:absolute;top:0;bottom:0;left:calc(var(--s)/6*100%);width:calc((var(--e) - var(--s))/6*100%);background:#191919;border-radius:4px}
+.u-bar.live{background:#FFC627;color:#191919}
+.u-line{position:absolute;top:0;bottom:0;left:calc(90px + (100% - 90px)*5/6);width:2px;background:#8C1D40}
+.u-card{background:#191919;color:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.u-card small{font-size:11px;color:#bfbfbf}.u-card b{font-size:15px}.u-card strong{font-size:34px;color:#FFC627;line-height:1.1;margin-top:6px}.u-card span{font-size:11px;color:#d0d0d0}
+.u-file{display:flex;flex-wrap:wrap;font:700 12px/1.6 ui-monospace,Menlo,monospace;background:#191919;color:#fff;border-radius:8px;padding:8px 10px}
+.u-lab{display:flex;flex-wrap:wrap;gap:4px;font-size:10px;font-weight:700}
+.u-lab span{border-radius:400px;padding:3px 7px}
+.u-file .a,.u-lab .a{color:#FFC627}.u-lab .a{background:#fff6d6;color:#7a5a00}
+.u-file .b{color:#9fd2c2}.u-lab .b{background:#e6f4ef;color:#1f4842}
+.u-file .c{color:#f2a2bd}.u-lab .c{background:#fbe8ef;color:#8C1D40}
+.u-file .d{color:#a9c4ff}.u-lab .d{background:#e8eefc;color:#22408a}
+.u-file .e{color:#d0d0d0}.u-lab .e{background:#eee;color:#484848}
+.u-faq{border-bottom:1px solid #e8e8e8;font-size:13px}.u-faq summary{cursor:pointer;font-weight:700;padding:6px 0;list-style:none}.u-faq summary::-webkit-details-marker{display:none}.u-faq summary::after{content:"+";float:right;color:#8C1D40}.u-faq[open] summary::after{content:"−"}
+.u-faq p{margin:0 0 8px;font-size:12px;color:#484848;line-height:1.45}
+.u-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#f1f1f1;border-radius:400px;padding:6px 10px}.u-status i{width:8px;height:8px;border-radius:50%;background:#78BE20}
+.u-pill{font-size:12px;font-weight:700;border:1px solid #d0d0d0;border-radius:400px;padding:6px 10px}.u-pill.sel{background:#FFC627;border-color:#FFC627}
+@media(max-width:1100px){.cmpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cmpg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.u-btn{transition:none}}
+</style>
 </head>
 <body>
 <header class="pnav" id="top"><div class="pnav-in">
@@ -859,7 +900,21 @@ html.lock .ptop{display:none}
     <div class="dsl"><span class="k">From Unity's source code</span><h3>Built on Unity, not inspired by it</h3><p>Values pulled from the source code of ASU's Unity Design System, kept in one tokens file a developer can lift into a CMS theme. No new colors. No new fonts.</p></div>
     <div class="sw"><div><i style="background:#8C1D40"></i><b>Maroon</b><span>#8C1D40 · links</span></div><div><i style="background:#FFC627"></i><b>Gold</b><span>#FFC627 · one action per view</span></div><div><i style="background:#191919"></i><b>Near black</b><span>#191919 · text</span></div><div><i style="background:#FAFAFA;box-shadow:inset 0 0 0 1px #e5e5ea"></i><b>Off-white</b><span>#FAFAFA · sections</span></div></div>
   </div>
-  <ul class="checks"><li>Arial, everywhere</li><li>Headings 64/72 px, 36/40 on mobile</li><li>8 px spacing in a 1224 px container</li><li>Pill buttons</li><li>12 reusable components</li></ul>
+  <h3 class="outh">Components I built on Unity tokens</h3>
+  <div class="cmpg" aria-label="Live component specimens">
+    <figure class="cc"><div class="spec"><div class="u-row"><button type="button" class="u-btn gold">Start a request</button><button type="button" class="u-btn maroon">Find your audience</button><button type="button" class="u-btn ghost">See everything we do</button></div></div><figcaption><b>Buttons</b><span>Gold for the one main action per view, maroon for the rest</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-tabs" role="tablist" aria-label="Audience">
+      <button type="button" role="tab" aria-selected="false">Prospective students</button><button type="button" role="tab" aria-selected="true">Alumni</button><button type="button" role="tab" aria-selected="false">Donors</button><button type="button" role="tab" aria-selected="false">Fans</button></div>
+      <p class="u-tabout" id="u-tabout">Works with the ASU Alumni Association: owned alumni channels, chapters and programs.</p></div><figcaption><b>Audience selector</b><span>Tap a tab. Arrow keys work too.</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-steps"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><p class="u-sm">Step 3 of 4 · Timing and budget</p><div class="u-warn"><b>Your launch is about 3 weeks away.</b><span>Paid media needs at least six weeks. Owned alumni channels can still make it.</span></div></div><figcaption><b>Request step and warning</b><span>The form tells you before you hit the wall</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-run"><div class="u-r u-hd"><span></span><div class="u-wk"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div></div><div class="u-r"><span>Request</span><div class="u-tr"><i class="u-bar" style="--s:0;--e:1"></i></div></div><div class="u-r"><span>Plan and approve</span><div class="u-tr"><i class="u-bar" style="--s:1;--e:4.6"></i></div></div><div class="u-r"><span>Brand review</span><div class="u-tr"><i class="u-bar" style="--s:4.2;--e:5"></i></div></div><div class="u-r"><span>Launch</span><div class="u-tr"><i class="u-bar live" style="--s:5;--e:6"></i></div></div><i class="u-line"></i></div></div><figcaption><b>Six-week runway</b><span>The lead time as a picture, with a launch line</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-card"><small>Your Hub team</small><b>Alumni Engagement</b><strong>41%</strong><span>open rate on a segmented alumni invitation</span></div></div><figcaption><b>Team card</b><span>Who owns it, plus a typical result (illustrative)</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-file"><span class="a">fall-info-session</span><span class="b">_v2</span><span class="c">_meta-feed</span><span class="d">-1080x1350</span><span class="e">.png</span></div><div class="u-lab"><span class="a">What it's for</span><span class="b">Version</span><span class="c">Where it runs</span><span class="d">Size</span><span class="e">Format</span></div></div><figcaption><b>File-name anatomy</b><span>Each part labelled, next to a bad one on the site</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><details class="u-faq" open><summary>How early should we ask?</summary><p>At least six weeks before a paid launch. Owned channels can move faster.</p></details><details class="u-faq"><summary>Who approves the spend?</summary><p>Your unit's finance contact, in writing, before anything goes live.</p></details></div><figcaption><b>FAQ with contact route</b><span>Answers first, then who to ask</span></figcaption></figure>
+    <figure class="cc"><div class="spec"><div class="u-row"><span class="u-status"><i></i>Open now</span><span class="u-pill">Alumni</span><span class="u-pill">Donors</span><span class="u-pill sel">Fans</span></div></div><figcaption><b>Status and pills</b><span>Live open or closed status, and filter pills</span></figcaption></figure>
+  </div>
+  <ul class="checks"><li>Hub-and-spoke diagram</li><li>Agency vs in-house</li><li>Before and after slider</li><li>Creative checklist</li><li>Donor cycle</li><li>Phased process</li></ul>
+  <ul class="checks" style="margin-top:8px"><li>Arial, everywhere</li><li>Headings 64/72 px, 36/40 on mobile</li><li>8 px spacing in a 1224 px container</li><li>Pill buttons</li><li>12 reusable components</li></ul>
 </section>
 
 <section class="w sec" id="decided" style="padding-top:0">
@@ -1015,6 +1070,13 @@ if(chips.length){const ids=chips.map(a=>a.getAttribute('href').slice(1));
  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
  ids.forEach(id=>{const el=document.getElementById(id);if(el)ob.observe(el)})}
 }
+</script>
+<script>
+{const tabs=[...document.querySelectorAll('.u-tabs [role=tab]')],out=document.getElementById('u-tabout');
+const info={'Prospective students':'Works with colleges and schools: recruitment, program launches, events and admissions.','Alumni':'Works with the ASU Alumni Association: owned alumni channels, chapters and programs.','Donors':'Works with the ASU Foundation: Changing Futures marketing and donor journeys.','Fans':'Works with Sun Devil Athletics: ticket sales, fan experiences and Sun Devil pride.'};
+const pick=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});if(out)out.textContent=info[b.textContent]||''};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];pick(n);n.focus()}})});
+const sel=tabs.find(t=>t.getAttribute('aria-selected')==='true');if(sel)pick(sel);}
 </script>
 </body>
 </html>
