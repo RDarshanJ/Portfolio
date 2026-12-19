@@ -986,7 +986,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
 /* Section chips follow along on small screens */
 const chips=[...document.querySelectorAll('.pchips-in a')];
 if(chips.length){const ids=chips.map(a=>a.getAttribute('href').slice(1));
- const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+ const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');{const c=a.closest('.pchips-in');if(c)c.scrollLeft=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2}}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
  ids.forEach(id=>{const el=document.getElementById(id);if(el)ob.observe(el)})}
 }
 </script>

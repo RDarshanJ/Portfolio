@@ -695,7 +695,7 @@ button,input,select,textarea{font-family:inherit}
 .pwin{position:relative;width:100%;height:min(78vh,860px);background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .pwin iframe{flex:1;width:100%;border:0;background:#fff}
 .pwin .pmload{top:30px}
-@media(max-width:900px){.prob3,.next3{grid-template-columns:1fr}.ba2c,.dec,.dsys{grid-template-columns:1fr}.dec.flip .dtx{order:0}.ideas{grid-template-columns:1fr}.r4{grid-template-columns:1fr 1fr!important}}
+@media(max-width:900px){.prob3,.next3{grid-template-columns:1fr}.ba2c,.dec,.dec.flip,.dsys{grid-template-columns:1fr}.dec.flip .dtx{order:0}.ideas{grid-template-columns:1fr}.r4{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){.shot.two{grid-template-columns:1fr}.shot.two img+img{border-left:0;border-top:1px solid var(--line)}.sw{grid-template-columns:1fr}.pwin{height:76vh}.pmnew{display:none}}
 </style>
 <style id="nav-ux">
@@ -765,6 +765,42 @@ html.lock .ptop{display:none}
 @media(max-width:560px){.cmpg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.u-btn{transition:none}}
 </style>
+<style id="asu-pair">
+.pair{background:#f5f5f7 url(/images/asu/backdrop.webp) center/cover;border-radius:28px;padding:clamp(18px,3vw,36px) clamp(16px,3vw,40px) clamp(22px,3vw,36px)}
+.ptabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:clamp(18px,3vw,32px)}
+.ptabs button{font:500 14px/1 Geist,Inter,sans-serif;border:0;border-radius:999px;padding:0 16px;min-height:40px;background:rgba(255,255,255,.75);color:#1c1d1b;cursor:pointer;transition:background .2s}
+.ptabs button:hover{background:#fff}
+.ptabs button[aria-selected="true"]{background:#1c1d1b;color:#fff}
+.pview{position:relative;max-width:900px;margin:0 auto;padding-right:clamp(40px,12%,120px)}
+.pdesk{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:100%!important;translate:none!important}
+.pmob{position:absolute!important;right:0;bottom:-4%;height:min(78%,440px);filter:drop-shadow(0 24px 36px rgba(0,0,0,.28))}
+.pview img{transition:opacity .25s}
+.pview.swap img{opacity:0}
+.pcap{text-align:center;margin:clamp(16px,2.4vw,26px) 0 0;font-size:15px;color:#3e4643}
+.pcap b{color:#1c1d1b;font-weight:600;margin-right:6px}
+@media(max-width:600px){.pview{padding-right:0;padding-bottom:28%}.pmob{height:auto;width:30%;bottom:0;right:2%}}
+@media (prefers-reduced-motion:reduce){.pview img,.ptabs button{transition:none}}
+</style>
+<style id="asu-hero2">
+.scr.hs{position:relative}
+.scr.hs .sl{position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform 1.4s cubic-bezier(.25,.1,.25,1)}
+.scr.hs .sl.on{opacity:1;transform:none}
+.hsteps{list-style:none;padding:0;margin:16px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left}
+.hsteps button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px 12px;border-radius:14px;background:#f5f5f7;font:500 14px/1.2 Geist,Inter,sans-serif;color:#424245}
+.hsteps button:hover{background:#ebebef}
+.hsteps button[aria-current]{background:#fff;color:#1c1d1b;box-shadow:0 0 0 1px #e5e5ea,0 8px 18px -12px rgba(0,0,0,.3)}
+.hsteps button:focus-visible{outline:3px solid #1f4842;outline-offset:2px}
+.hsteps .bar{flex-basis:100%;height:3px;border-radius:3px;background:rgba(29,29,31,.1);overflow:hidden}
+.hsteps .bar i{display:block;height:100%;width:0;background:#1c1d1b}
+.hsteps .done .bar i{width:100%}
+.hsteps button[aria-current] .bar i{animation:hsfill var(--ms,3400ms) linear forwards}
+.hsteps.paused button[aria-current] .bar i{animation:none;width:100%}
+@keyframes hsfill{to{width:100%}}
+.hsteps .n{font-size:12px;font-weight:600;color:#86868b}
+.hero .kpis{margin-top:16px!important}
+@media(max-width:760px){.hsteps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;padding:0 2px}.hsteps::-webkit-scrollbar{display:none}.hsteps button{flex-wrap:nowrap}.hsteps .bar{flex-basis:22px;flex-shrink:0}}
+@media (prefers-reduced-motion:reduce){.scr.hs .sl{transition:none}.hsteps button[aria-current] .bar i{animation:none;width:100%}}
+</style>
 </head>
 <body>
 <header class="pnav" id="top"><div class="pnav-in">
@@ -786,10 +822,11 @@ html.lock .ptop{display:none}
   <div class="stage2 asu" role="group" aria-label="The concept homepage on a laptop, with two phone screens">
     <div class="fan">
       <div class="phone pl"><div class="hole"><img src="img/ph-aud-card.webp" alt="Alumni audience on iPhone: the Alumni Engagement team card"></div><img class="frame" src="/images/frame.webp" alt=""></div>
-      <div class="lap pc2"><div class="lid"><span class="cam" aria-hidden="true"></span><div class="scr"><img src="img/home-hero.webp" alt="The concept homepage: Outreach that turns into outcomes, beside a photo of ASU's Tempe campus"></div></div><div class="base" aria-hidden="true"><span></span></div></div>
+      <div class="lap pc2"><div class="lid"><span class="cam" aria-hidden="true"></span><div class="scr hs"><img class="sl on" src="/images/asu/lp-home.webp" alt="The concept homepage: Outreach that turns into outcomes" data-alt="The concept homepage: Outreach that turns into outcomes"><img class="sl" src="/images/asu/lp-audience.webp" alt="" data-alt="Audience selector: who do you need to reach"><img class="sl" src="/images/asu/lp-request.webp" alt="" data-alt="The request form warning about the six-week lead time"><img class="sl" src="/images/asu/lp-brief.webp" alt="" data-alt="The finished brief the Hub can act on"><img class="sl" src="/images/asu/lp-runway.webp" alt="" data-alt="The six-week runway with a launch line"></div></div><div class="base" aria-hidden="true"><span></span></div></div>
       <div class="phone pr"><div class="hole"><img src="img/ph-warn.webp" alt="Request form on iPhone: a warning that the launch date is about three weeks away"></div><img class="frame" src="/images/frame.webp" alt=""></div>
     </div>
   </div>
+  <ol class="hsteps" aria-label="Walk through the concept"><li><button type="button" data-i="0" aria-current="step"><span class="bar"><i></i></span><span class="n">1</span>Front door</button></li><li><button type="button" data-i="1"><span class="bar"><i></i></span><span class="n">2</span>Pick who</button></li><li><button type="button" data-i="2"><span class="bar"><i></i></span><span class="n">3</span>Four questions</button></li><li><button type="button" data-i="3"><span class="bar"><i></i></span><span class="n">4</span>The brief</button></li><li><button type="button" data-i="4"><span class="bar"><i></i></span><span class="n">5</span>Six-week runway</button></li></ol>
   <div class="kpis tiles">
     <div class="tile"><div class="v"><b class="num">7</b></div><p>Audiences, one menu</p><small>Instead of four team names</small></div>
     <div class="tile"><div class="v"><b class="num">2 min</b></div><p>From question to brief</p><small>Four short questions</small></div>
@@ -883,14 +920,15 @@ html.lock .ptop{display:none}
   </div>
 </section>
 
-<section class="w sec" id="phones" style="padding-top:0">
-  <div class="hd"><span class="ey">Responsive</span><h2>Designed for the phone in every marketer's hand</h2><p>Every page works from 390 to 1440 pixels with no sideways scroll.</p></div>
-  <div class="prow">
-    <figure><div class="phone"><div class="hole"><img src="img/ph-home.webp" alt="Homepage on iPhone" loading="lazy"></div><img class="frame" src="/images/frame.webp" alt=""></div><figcaption><b>Home</b>Headline and action first</figcaption></figure>
-    <figure><div class="phone"><div class="hole"><img src="img/ph-aud-card.webp" alt="Alumni audience on iPhone" loading="lazy"></div><img class="frame" src="/images/frame.webp" alt=""></div><figcaption><b>Audiences</b>The team card follows</figcaption></figure>
-    <figure><div class="phone"><div class="hole"><img src="img/ph-warn.webp" alt="Request warning on iPhone" loading="lazy"></div><img class="frame" src="/images/frame.webp" alt=""></div><figcaption><b>Request</b>Warnings stay readable</figcaption></figure>
-    <figure><div class="phone"><div class="hole"><img src="img/ph-process.webp" alt="Request steps as a numbered list on iPhone" loading="lazy"></div><img class="frame" src="/images/frame.webp" alt=""></div><figcaption><b>Runway</b>Becomes a list</figcaption></figure>
-    <figure><div class="phone"><div class="hole"><img src="img/ph-anatomy.webp" alt="File-name anatomy on iPhone" loading="lazy"></div><img class="frame" src="/images/frame.webp" alt=""></div><figcaption><b>Creative review</b>Anatomy stacks</figcaption></figure>
+<section class="w sec" id="screens" style="padding-top:0">
+  <div class="hd"><span class="ey">Desktop and phone</span><h2>Every page, on every screen</h2><p>14 pages that work from 390 to 1440 pixels with no sideways scroll. Pick a page to see both.</p></div>
+  <div class="pair">
+    <div class="ptabs" role="tablist" aria-label="Pick a page"><button type="button" role="tab" aria-selected="true" tabindex="0" data-i="0">Home</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="1">Audiences</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="2">Request</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="3">Runway</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="4">Creative review</button></div>
+    <div class="pview">
+      <div class="lap pdesk"><div class="lid"><span class="cam" aria-hidden="true"></span><div class="scr"><img id="pv-d" src="/images/asu/lp-home.webp" alt="The concept homepage on desktop"></div></div><div class="base" aria-hidden="true"><span></span></div></div>
+      <div class="phone pmob"><div class="hole"><img id="pv-m" src="img/ph-home.webp" alt="Homepage on iPhone"></div><img class="frame" src="/images/frame.webp" alt=""></div>
+    </div>
+    <p class="pcap" id="pv-c" aria-live="polite"><b>Home</b> Headline and action first</p>
   </div>
 </section>
 
@@ -1067,7 +1105,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
 /* Section chips follow along on small screens */
 const chips=[...document.querySelectorAll('.pchips-in a')];
 if(chips.length){const ids=chips.map(a=>a.getAttribute('href').slice(1));
- const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+ const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');{const c=a.closest('.pchips-in');if(c)c.scrollLeft=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2}}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
  ids.forEach(id=>{const el=document.getElementById(id);if(el)ob.observe(el)})}
 }
 </script>
@@ -1077,6 +1115,22 @@ const info={'Prospective students':'Works with colleges and schools: recruitment
 const pick=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});if(out)out.textContent=info[b.textContent]||''};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];pick(n);n.focus()}})});
 const sel=tabs.find(t=>t.getAttribute('aria-selected')==='true');if(sel)pick(sel);}
+</script>
+<script>
+{const P=[["Home", "/images/asu/lp-home.webp", "img/ph-home.webp", "Headline and action first", "The concept homepage on desktop", "Homepage on iPhone"], ["Audiences", "/images/asu/lp-audience.webp", "img/ph-aud-card.webp", "The team card follows on phones", "Audience selector on desktop", "Alumni team card on iPhone"], ["Request", "/images/asu/lp-request.webp", "img/ph-warn.webp", "Warnings stay readable", "Request form on desktop", "Request warning on iPhone"], ["Runway", "/images/asu/lp-runway.webp", "img/ph-process.webp", "A ruler on desktop, a list on phones", "Six-week runway on desktop", "Request steps as a numbered list on iPhone"], ["Creative review", "img/anatomy.webp", "img/ph-anatomy.webp", "Anatomy stacks on phones", "File-name anatomy on desktop", "File-name anatomy on iPhone"]];const tabs=[...document.querySelectorAll('.ptabs [role=tab]')],view=document.querySelector('.pview'),d=document.getElementById('pv-d'),m=document.getElementById('pv-m'),c=document.getElementById('pv-c');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+P.forEach(x=>{[x[1],x[2]].forEach(u=>{const i=new Image();i.src=u})});
+const show=i=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});const x=P[i];const go=()=>{d.src=x[1];d.alt=x[4];m.src=x[2];m.alt=x[5];c.innerHTML='';const b=document.createElement('b');b.textContent=x[0];c.append(b,' '+x[3]);view.classList.remove('swap')};if(still)go();else{view.classList.add('swap');setTimeout(go,200)}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;show(n);tabs[n].focus()}})});}
+</script>
+<script>
+{const sl=[...document.querySelectorAll('.scr.hs .sl')],bt=[...document.querySelectorAll('.hsteps button')],ol=document.querySelector('.hsteps');
+const ms=3400,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,tm=0,vis=true,held=false;
+const show=k=>{i=k;sl.forEach((x,j)=>{x.classList.toggle('on',j===k);x.alt=j===k?x.dataset.alt:''});bt.forEach((b,j)=>{b.classList.toggle('done',j<k);if(j===k){b.setAttribute('aria-current','step');const bar=b.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}else b.removeAttribute('aria-current')})};
+const sched=()=>{clearTimeout(tm);if(still||held||!vis){ol.classList.add('paused');return}ol.classList.remove('paused');tm=setTimeout(()=>{show((i+1)%sl.length);sched()},ms)};
+bt.forEach((b,k)=>b.addEventListener('click',()=>{held=true;show(k);sched()}));
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;sched()},{threshold:.3});io.observe(document.querySelector('.stage2'));
+ol.style.setProperty('--ms',ms+'ms');show(0);sched();}
 </script>
 </body>
 </html>
