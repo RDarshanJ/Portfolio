@@ -97,7 +97,7 @@ Reuse these before making anything new. A new component gets a line here.
 - Role is "Product Designer".
 - Contact email everywhere is darshanrabadia18@gmail.com.
 - Panels and bands use the neutral grays #f5f5f7 and #ebebef with #e5e5ea hairlines, never warm stone.
-- ASU Outreach Hub case study follows the same flow as CareAsOne: result-style headline, a laptop with phones that fan out on scroll, one summary card with the concept disclaimer, decisions with what was turned down, and the live concept in an overlay.
+- ASU Outreach Hub case study borrows the CareAsOne structure but is shaped by its own content: a laptop with phones that fan out on scroll, audience-first idea map, research table, decisions with what was turned down, Unity design system, and the live concept in an overlay. No accessibility section.
 - Every case study page has: an "All work" back pill (returns to the same spot on the homepage), section chips under the bar on small screens, a thin reading-progress line, and a back-to-top button after a screen and a half.
 
 ## Case study pages

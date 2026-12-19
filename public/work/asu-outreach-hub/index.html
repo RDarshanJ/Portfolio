@@ -9,7 +9,7 @@
 <meta property="og:title" content="ASU Outreach Hub · Case study · Darshan Rabadiya">
 <meta property="og:description" content="One front door for the ASU Outreach Hub. A concept site built on ASU's Unity design system.">
 <meta property="og:image" content="/work/asu-outreach-hub/img/home-hero.webp">
-<meta name="claude:search" content="A product design case study for a self-initiated ASU Outreach Hub concept website: audience-first navigation, a six-week runway visual, a request flow that writes a brief, accessibility results and the Unity design system. A laptop and phones fan out in the hero, and the live concept opens in an overlay. White page, neutral gray panels, Geist type.">
+<meta name="claude:search" content="A product design case study for a self-initiated ASU Outreach Hub concept website: audience-first navigation, a six-week runway visual, a request flow that writes a brief, responsive phone screens and the Unity design system. A laptop and phones fan out in the hero, and the live concept opens in an overlay. White page, neutral gray panels, Geist type.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -677,7 +677,7 @@ button,input,select,textarea{font-family:inherit}
 .r4 b{font-size:clamp(52px,6.4vw,92px)!important}
 .checks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .checks li{font-size:14px;background:var(--bg2);border-radius:999px;padding:8px 14px}
-.dsys{margin-top:56px;background:var(--bg2);border-radius:28px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.dsys{margin-top:0;background:var(--bg2);border-radius:28px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
 .dsl h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;margin-top:6px}.dsl p{margin-top:12px;color:var(--mut)}
 .sw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sw div{background:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}
@@ -728,10 +728,10 @@ html.lock .ptop{display:none}
 <body>
 <header class="pnav" id="top"><div class="pnav-in">
   <a class="plogo" href="/" aria-label="Darshan Rabadiya, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b"/><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45"/></svg><span>Darshan Rabadiya</span></a>
-  <ul class="psec" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#quality">Quality</a></li><li><a href="#try">Try it</a></li></ul>
+  <ul class="psec" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#try">Try it</a></li></ul>
   <div class="pright"><a class="pback" href="/#work" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>All work</a><a class="pbtn" href="mailto:darshanrabadia18@gmail.com">Get in touch</a></div>
 </div>
-  <nav class="pchips" aria-label="Jump to a section"><ul class="pchips-in"><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#quality">Quality</a></li><li><a href="#try">Try it</a></li></ul></nav>
+  <nav class="pchips" aria-label="Jump to a section"><ul class="pchips-in"><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#try">Try it</a></li></ul></nav>
   <div class="pprog" aria-hidden="true"><i></i></div>
 </header>
 <a class="ptop" href="#top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></a>
@@ -752,7 +752,7 @@ html.lock .ptop{display:none}
   <div class="kpis tiles">
     <div class="tile"><div class="v"><b class="num">7</b></div><p>Audiences, one menu</p><small>Instead of four team names</small></div>
     <div class="tile"><div class="v"><b class="num">2 min</b></div><p>From question to brief</p><small>Four short questions</small></div>
-    <div class="tile"><div class="v"><b class="num">0</b></div><p>Accessibility issues</p><small>axe-core, WCAG 2.1 AA</small></div>
+    <div class="tile"><div class="v"><b class="num">6 weeks</b></div><p>Lead time, drawn as a runway</p><small>Not buried in a paragraph</small></div>
   </div>
   <div class="sum">
     <div class="sum3">
@@ -771,9 +771,9 @@ html.lock .ptop{display:none}
 <section class="w sec" id="problem">
   <div class="hd"><span class="ey">The problem</span><h2>The Hub serves the whole university</h2><p>But to use it, you had to know how it was organized.</p></div>
   <div class="prob3">
-    <article class="pc"><span class="k">Wall one</span><h3>Buried</h3><p class="wst"><b class="num">1</b> page inside the Brand Guide</p><p>No front door of its own. You had to know it existed to find it.</p></article>
-    <article class="pc"><span class="k">Wall two</span><h3>Organized by team</h3><p class="wst"><b class="num">4</b> team names to learn first</p><p>Media Strategy and Performance, Media Services, Alumni Engagement, Marketing Solutions.</p></article>
-    <article class="pc"><span class="k">Wall three</span><h3>Rules scattered</h3><p class="wst"><b class="num">6</b> weeks lead time, on another page</p><p>Media plans, finance approval, Wrike uploads and a 4 to 5 day brand review, all in different places.</p></article>
+    <article class="pc"><span class="k">Where it lived</span><h3>Buried</h3><p class="wst"><b class="num">1</b> page inside the Brand Guide</p><p>No front door of its own. You had to know it existed to find it.</p></article>
+    <article class="pc"><span class="k">How it was sorted</span><h3>Organized by team</h3><p class="wst"><b class="num">4</b> team names to learn first</p><p>Media Strategy and Performance, Media Services, Alumni Engagement, Marketing Solutions.</p></article>
+    <article class="pc"><span class="k">Where the rules were</span><h3>Rules scattered</h3><p class="wst"><b class="num">6</b> weeks lead time, on another page</p><p>Media plans, finance approval, Wrike uploads and a 4 to 5 day brand review, all in different places.</p></article>
   </div>
   <div class="vhd"><h3>People don't need "Media Services." They need alumni in the room by October.</h3></div>
   <div class="voices">
@@ -853,19 +853,13 @@ html.lock .ptop{display:none}
   </div>
 </section>
 
-<section class="w sec" id="quality" style="padding-top:0">
-  <div class="hd"><span class="ey">Accessibility</span><h2>Checked, not assumed</h2><p>Every page, on every build.</p></div>
-  <ul class="r3 r4">
-    <li><b class="num">0</b><span>axe-core violations, WCAG 2.1 AA</span></li>
-    <li><b class="num">100</b><span>Lighthouse accessibility and best practices</span></li>
-    <li><b class="num">96+</b><span>Lighthouse performance</span></li>
-    <li><b class="num">AA</b><span>contrast on every color pair</span></li>
-  </ul>
-  <ul class="checks"><li>Tabs, slider and form work with a keyboard alone</li><li>The error summary takes focus and links to each field</li><li>Motion stops for reduced motion</li><li>Alt text for every photo</li></ul>
+<section class="w sec" id="system" style="padding-top:0">
+  <div class="hd"><span class="ey">Design system</span><h2>ASU already had a system, so I used it</h2><p>The creativity went into the content, not new colors.</p></div>
   <div class="dsys">
-    <div class="dsl"><span class="k">Design system</span><h3>Built on Unity, not inspired by it</h3><p>Values pulled from the source code of ASU's Unity Design System, kept in one tokens file a developer can lift into a CMS theme. No new colors. No new fonts.</p></div>
+    <div class="dsl"><span class="k">From Unity's source code</span><h3>Built on Unity, not inspired by it</h3><p>Values pulled from the source code of ASU's Unity Design System, kept in one tokens file a developer can lift into a CMS theme. No new colors. No new fonts.</p></div>
     <div class="sw"><div><i style="background:#8C1D40"></i><b>Maroon</b><span>#8C1D40 · links</span></div><div><i style="background:#FFC627"></i><b>Gold</b><span>#FFC627 · one action per view</span></div><div><i style="background:#191919"></i><b>Near black</b><span>#191919 · text</span></div><div><i style="background:#FAFAFA;box-shadow:inset 0 0 0 1px #e5e5ea"></i><b>Off-white</b><span>#FAFAFA · sections</span></div></div>
   </div>
+  <ul class="checks"><li>Arial, everywhere</li><li>Headings 64/72 px, 36/40 on mobile</li><li>8 px spacing in a 1224 px container</li><li>Pill buttons</li><li>12 reusable components</li></ul>
 </section>
 
 <section class="w sec" id="decided" style="padding-top:0">
@@ -896,8 +890,7 @@ html.lock .ptop{display:none}
       <tr><td>Reusable components within brand</td><td data-l="Shows">12 components on Unity tokens, no new colors or fonts</td></tr>
       <tr><td>Production-ready specs</td><td data-l="Shows">A static Next.js build, tokens in one file and a decision log</td></tr>
       <tr><td>Hierarchy, flows and navigation</td><td data-l="Shows">Audience-first IA, and a request flow that writes the brief</td></tr>
-      <tr><td>WCAG and inclusive design</td><td data-l="Shows">0 axe violations, AA contrast, keyboard and reduced-motion support</td></tr>
-      <tr><td>AI-powered tools</td><td data-l="Shows">Built with Claude Code as a pair, every claim checked against an ASU source</td></tr>
+            <tr><td>AI-powered tools</td><td data-l="Shows">Built with Claude Code as a pair, every claim checked against an ASU source</td></tr>
       <tr><td>Wrike and marketing workflows</td><td data-l="Shows">The creative review page mirrors the Hub's Wrike upload and approval steps</td></tr>
     </tbody>
   </table></div>
@@ -1000,7 +993,7 @@ pm.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeP
 addEventListener('keydown',e=>{if(!pm.hidden&&e.key==='Escape')closePm()});
 const nl=[...document.querySelectorAll('.pnav .psec a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
-['problem','research','decisions','quality','try'].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
+['problem','research','decisions','system','try'].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
 }
 </script>
 <script>
