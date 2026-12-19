@@ -121,3 +121,4 @@ Each case study is one file in `src/content/work/<name>.md` with images in `publ
 Add a dated line whenever a rule above changes.
 
 - 2026-12-13: First version. Homepage with hero and CareAsOne Family bento.
+- 2026-12-18: CareAsOne Family case study rebuilt on a SaaS-homepage flow: result headline over fanned phones that spread on scroll, one summary card (problem, what I did, outcome, role, research), annotated old screens, results table, and the working prototype in a blurred overlay with a close button. Stone panels and the blurred backdrop replace any dark green blocks.

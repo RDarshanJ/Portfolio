@@ -9,32 +9,515 @@
 <meta property="og:title" content="CareAsOne Family · Case study · Darshan Rabadiya">
 <meta property="og:description" content="Show agencies first, ask for the number last. 24% more families finished sign-up.">
 <meta property="og:image" content="/work/careasone/img/01-welcome.webp">
-<meta name="claude:search" content="A product design case study about rebuilding a home care app's family sign-up so people see agencies before giving a phone number. It mixes phone mockups, a funnel chart, a usability test, reminder notifications, FAQ answers and a live clickable prototype. Laid out like a calm consumer product landing page with centered sans-serif headlines and soft gradient cards.">
+<meta name="claude:search" content="A product design case study about rebuilding a home care app's family sign-up so people see agencies before giving a phone number. A result headline over fanned phone mockups, a problem, approach and outcome summary, old-screen teardowns, a flow diagram, results table, reminder notifications and the working prototype in an overlay. White page, stone panels, deep green buttons, Geist type.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f5f5f4;--ink:#1c1d1b;--mut:#74726c;--soft:#8b8880;--line:#e6e5e3;--card:linear-gradient(rgba(229,235,242,.75),rgba(241,244,248,.75));--dark:#141414;--blue:#dbe6f2;--serif:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1413);--bg2:light-dark(#f4f4f2,#161d1b);--card:light-dark(#ffffff,#1b2321);
+--ink:light-dark(#121614,#eef2f0);--mut:light-dark(#5f6562,#a3aba7);--line:light-dark(#e5e6e3,#2a3431);
+--teal:light-dark(#1f4842,#7fc8b4);--tealbg:light-dark(#1f4842,#163a35);--good:light-dark(#1d8a52,#5fd69a);--chip:light-dark(#eef1ef,#222c29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.035em;margin:0;color:var(--ink)}
-h2{font-size:clamp(36px,4.6vw,64px);line-height:1.04}
-h3{font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.025em}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;line-height:1.2}
 p{margin:0}
-.w{max-width:1180px;margin:0 auto;padding:0 20px}
-.sec{padding-top:150px}
-.hd{text-align:center;max-width:760px;margin:0 auto 52px}
-.hd p{margin:18px auto 0;color:var(--mut);font-size:clamp(17px,1.5vw,20px);line-height:1.4;max-width:40ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--dark);color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:inset 0 -2px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.12)}
-.btn:hover{background:#2c2c2c}
-.btn.lt{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.06)}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(72px,9vw,128px)}
+.ey{display:inline-block;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:14px}
+.hd{max-width:760px;margin:0 auto clamp(36px,4vw,56px);text-align:center}
+.hd p{margin:16px auto 0;color:var(--mut);font-size:clamp(17px,1.4vw,19px);max-width:52ch;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .12s,box-shadow .12s;
+ background:linear-gradient(#2a5c55,#1f4842);color:#f4f8f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #122d29,0 10px 18px -10px rgba(20,30,28,.45)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 #122d29}
+.btn.lt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 var(--line),0 10px 18px -12px rgba(20,30,28,.3)}
 :focus-visible{outline:3px solid #4a7fd4;outline-offset:3px}
 .phone{position:relative;aspect-ratio:1000/2065;flex:none}
 .phone .hole{position:absolute;left:4.72%;right:4.72%;top:1.84%;bottom:3.49%;border-radius:13.6%/6.3%;overflow:hidden;background:#f6f3ee;z-index:1}
 .phone .hole img{width:100%;height:100%;object-fit:cover;object-position:top}
 .phone .frame{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:28px;height:66px}
+.mark{width:34px;height:34px;border-radius:10px;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;text-decoration:none}
+.nav nav{display:flex;gap:24px;margin-right:auto;font-size:15px;color:var(--mut)}
+.nav nav a{text-decoration:none;padding:8px 0}.nav nav a:hover,.nav nav a.on{color:var(--ink)}
+.nav .acts{display:flex;gap:10px}
+.nav .btn{min-height:40px;font-size:14px;padding:0 16px}
+.tg{width:44px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.tg:hover{background:var(--bg2)}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tg .sun{display:none}
+:root.dk .tg .sun{display:block}:root.dk .tg .moon{display:none}
+@media(max-width:860px){.nav nav{display:none}.nav .w{justify-content:space-between}.nav .lt{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(48px,6vw,84px);text-align:center}
+.hero .for{font-size:15px;color:var(--mut)}
+.hero h1{font-size:clamp(42px,6.6vw,84px);line-height:1;letter-spacing:-.045em;max-width:15ch;margin:18px auto 0}
+.hero .sub{margin:22px auto 0;color:var(--mut);font-size:clamp(17px,1.5vw,20px);max-width:46ch;text-wrap:balance}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.scene{position:relative;margin-top:clamp(40px,5vw,64px);border-radius:28px;background:url(img/ovw-bg-blur.webp) center/cover;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center;text-align:left;overflow:hidden}
+.dash{background:color-mix(in srgb,var(--card) 94%,transparent);border-radius:22px;padding:clamp(16px,2vw,24px);box-shadow:0 30px 60px -30px rgba(30,50,60,.35);backdrop-filter:blur(10px)}
+.dash .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;color:var(--mut)}
+.dash .top b{color:var(--ink);font-weight:600;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:var(--chip);border-radius:999px;padding:4px 10px;color:var(--ink)}
+.live i{width:7px;height:7px;border-radius:50%;background:#34c46a}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.tile .v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tile .v b{font-size:clamp(22px,2.3vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.tile .v span{font-size:12px;font-weight:600;color:var(--good)}
+.tile p{font-size:14px;font-weight:500;margin-top:8px;line-height:1.3}
+.tile small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.mini{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mini .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.mini .lab b{color:var(--ink);font-weight:600}
+.br{display:grid;grid-template-columns:52px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px;padding:4px 0}
+.br .t{height:14px;border-radius:999px;background:var(--chip);overflow:hidden}
+.br .t i{display:block;height:100%;border-radius:999px;background:#b9c4c0}
+.br.n .t i{background:var(--teal)}
+.br b{font-weight:600;text-align:right}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:4%;height:clamp(340px,33vw,480px)}
+.phones .phone{height:100%;filter:drop-shadow(0 24px 40px rgba(40,60,90,.25))}
+.phones .phone.b{height:88%}
+@media(max-width:900px){.scene{grid-template-columns:1fr}.phones{order:-1;height:min(520px,110vw)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.phones .phone.b{display:none}}
+/* hero stage: fanned phones on a calm brand field */
+.stage2{--f1:light-dark(#e6efea,#13221f);--f2:light-dark(#f6f3ec,#0f1715);position:relative;margin-top:clamp(40px,5vw,64px);border-radius:32px;overflow:hidden;height:clamp(460px,52vw,700px);
+ background:radial-gradient(60% 70% at 50% 100%,light-dark(#cfe3da,#1d3a34) 0,transparent 70%),linear-gradient(180deg,var(--f2),var(--f1))}
+.ring{position:absolute;left:50%;bottom:-40%;border-radius:50%;border:1px solid light-dark(rgba(31,72,66,.12),rgba(127,200,180,.14));transform:translateX(-50%);pointer-events:none}
+.ring.ra{width:60%;aspect-ratio:1}.ring.rb{width:88%;aspect-ratio:1}.ring.rc{width:120%;aspect-ratio:1}
+.fan{position:absolute;inset:0}
+.fan .phone{position:absolute;bottom:-14%;filter:drop-shadow(0 30px 50px rgba(20,50,45,.28))}
+.pc2{height:96%;left:50%;transform:translateX(-50%);z-index:3}
+.pl{height:80%;left:50%;transform:translateX(-128%) rotate(-7deg);transform-origin:bottom center;z-index:2}
+.pr{height:80%;left:50%;transform:translateX(28%) rotate(7deg);transform-origin:bottom center;z-index:2}
+.fl{position:absolute;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 18px 40px -16px rgba(20,50,45,.35),0 0 0 1px var(--line);text-align:left}
+.f-note{left:6%;top:14%;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;max-width:290px}
+.nic2{flex:none;width:40px;height:40px;border-radius:11px;background:#F4F1EA;display:grid;place-items:center}
+.nic2 img{width:76%}
+.f-note b{display:block;font-size:14px;font-weight:600}.f-note span{font-size:13px;color:var(--mut)}
+.f-stat{right:5%;top:12%;padding:16px 18px;width:220px}
+.f-stat>b{display:block;font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:12px;color:var(--teal)}
+.f-stat>span:not(.live){display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.sbar{height:6px;border-radius:9px;background:var(--chip);margin-top:8px;overflow:hidden}.sbar i{display:block;height:100%;background:#b9c4c0;border-radius:9px}
+.sbar.n i{background:var(--teal)}
+.f-chip{left:9%;bottom:16%;display:flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500}
+.f-chip svg{width:16px;height:16px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round}
+.kpis{position:relative;z-index:6;margin:-56px auto 0;max-width:1080px;width:calc(100% - 32px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--card);border-radius:22px;box-shadow:0 24px 50px -24px rgba(20,50,45,.35),0 0 0 1px var(--line);text-align:left;overflow:hidden}
+.kpis .tile{border:0;border-radius:0;padding:18px 16px}
+.kpis .tile+.tile{border-left:1px solid var(--line)}
+.kpis .tile .v b{font-size:clamp(22px,2vw,28px)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis .tile:nth-child(4){border-left:0}.kpis .tile:nth-child(n+4){border-top:1px solid var(--line)}.f-stat{width:190px}.f-stat>b{font-size:32px}}
+@media(max-width:760px){.stage2{height:min(560px,128vw)}.pl,.pr{display:none}.pc2{height:94%}.f-note{left:4%;top:5%;max-width:240px}.f-stat{display:none}.f-chip{display:none}.kpis{grid-template-columns:1fr 1fr;margin-top:-36px}.kpis .tile:nth-child(n){border-left:0;border-top:1px solid var(--line)}.kpis .tile:nth-child(-n+2){border-top:0}.kpis .tile:nth-child(even){border-left:1px solid var(--line)}}
+.own{margin:14px auto 0;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;background:var(--chip);border-radius:999px;padding:7px 16px}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:820px}
+.kpis .tile:nth-child(n){border-top:0!important}
+.kpis .tile+.tile{border-left:1px solid var(--line)!important}
+@media(max-width:560px){.kpis{grid-template-columns:1fr!important}.kpis .tile+.tile{border-left:0!important;border-top:1px solid var(--line)!important}}
+.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1080px;margin:28px auto 0;text-align:left}
+.tldr div{background:var(--bg2);border-radius:20px;padding:20px 22px}
+.tldr span{font-size:13px;font-weight:600;color:var(--teal)}
+.tldr p{margin-top:6px;font-size:16px;line-height:1.45}
+@media(max-width:760px){.tldr{grid-template-columns:1fr}}
+.vhd{text-align:center;margin:clamp(56px,7vw,88px) 0 28px}.vhd h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em}
+#compare .results{margin-bottom:28px}
+.nx{margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;margin-top:28px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600;margin-left:6px}
+
+/* source strip */
+.strip{padding-block:40px 0;text-align:center}
+.strip p{font-size:14px;color:var(--mut)}
+.srcs{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px}
+.srcs li{display:flex;align-items:baseline;gap:8px;color:var(--mut);font-size:15px}
+.srcs b{font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+
+/* people grid */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pc{background:var(--bg2);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pc b{font-size:16px;font-weight:600}
+.pc p{font-size:15px;color:var(--mut);line-height:1.45;margin-top:2px}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.grid4{grid-template-columns:1fr}}
+
+/* flow map */
+.map{background:var(--bg2);border-radius:28px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:10px}
+.col>h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.col>h4 span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:var(--chip);border-radius:999px;padding:4px 10px}
+.mem{background:var(--tealbg);color:#eaf3f0;border-color:transparent}
+.mem .chips span{background:rgba(255,255,255,.12);color:#fff}
+.mem small{color:#b6d0c9;font-size:13px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.q b{display:block;font-size:14px;font-weight:600}
+.q span{font-size:14px;color:var(--mut)}
+.out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.out i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--good);margin-top:2px;display:grid;place-items:center}
+.out i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.out b{display:block;font-size:14px;font-weight:600}.out span{font-size:13px;color:var(--mut)}
+.mapnote{text-align:center;font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:1000px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.map{grid-template-columns:1fr}}
+
+/* test */
+.big3{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.big3 li{border-top:2px solid var(--ink);padding-top:18px}
+.big3 b{display:block;font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.big3 p{margin-top:10px;font-size:16px;color:var(--mut);max-width:30ch}
+.big3 p strong{color:var(--ink);font-weight:600}
+@media(max-width:760px){.big3{grid-template-columns:1fr}}
+.feat{background:var(--bg2);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:clamp(24px,4vw,52px);align-items:center;overflow:hidden}
+.feat h3{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;margin-top:4px}
+.feat>div>p{margin-top:14px;color:var(--mut);font-size:17px;max-width:44ch}
+.quote{margin:28px 0 0;background:var(--card);border-radius:20px;padding:22px 24px}
+.quote blockquote{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.4;letter-spacing:-.02em;font-weight:500}
+.quote cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:10px}
+.gl{font-size:14px;font-weight:600;color:var(--mut)}
+.goals{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;font-size:16px}
+.goals li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:baseline}
+.goals b{font-size:12px;font-weight:600;background:var(--chip);border-radius:999px;padding:3px 0;text-align:center}
+.feat .ph{height:min(560px,58vw);display:flex;justify-content:center}
+.feat .ph .phone{height:100%;filter:drop-shadow(0 24px 40px rgba(40,60,90,.2))}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .ph{height:min(520px,120vw)}}
+
+/* voices */
+.voices{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vc{border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:280px;background:var(--bg2)}
+.vc.dk{background:var(--tealbg);color:#eef5f2}
+.vc .who{font-size:14px;font-weight:600;color:var(--mut)}
+.vc.dk .who{color:#a9cbc2}
+.vc blockquote{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.2;letter-spacing:-.03em;font-weight:500}
+.vc b{font-size:clamp(48px,5vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.vc p{font-size:16px;color:var(--mut);margin-top:10px}.vc.dk p{color:#c5ddd6}
+@media(max-width:900px){.voices{grid-template-columns:1fr}.vc{min-height:0}}
+
+/* walls */
+.walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wall{background:var(--bg2);border-radius:24px;padding:26px;display:flex;flex-direction:column;text-decoration:none;overflow:hidden}
+.wall .vis{height:280px;display:flex;justify-content:center;align-items:flex-start;margin-bottom:22px;position:relative}
+.wall .vis .phone{height:340px;margin-top:4px}
+.wall .vis::after{content:"";position:absolute;left:-26px;right:-26px;bottom:0;height:70px;background:linear-gradient(transparent,var(--bg2));z-index:4}
+.wall .k{font-size:13px;font-weight:600;color:var(--teal)}
+.wall h3{margin-top:8px}
+.wall p{margin-top:8px;color:var(--mut);font-size:15px}
+.wall .stat{position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);background:var(--card);border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px rgba(60,80,120,.16);text-align:center;white-space:nowrap}
+.wall .stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.wall .stat span{font-size:12px;color:var(--mut)}
+.fun{display:flex;flex-direction:column;gap:9px;width:100%;padding-top:20px}
+.fun div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px}
+.fun i{display:block;height:30px;border-radius:8px;background:#c9d2cf;position:relative}
+.fun em{font-style:normal;position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:500;color:#1b2220;white-space:nowrap}
+.fun .dr i{background:var(--teal)}.fun .dr em{color:#fff}
+.fun b{font-weight:600;text-align:right}
+@media(max-width:900px){.walls{grid-template-columns:1fr}}
+
+/* before after */
+.cmpbar{background:var(--bg2);border-radius:24px;padding:clamp(20px,3vw,32px);margin-bottom:12px}
+.cmpbar .lab{font-size:14px;color:var(--mut);margin-bottom:16px}
+.cb{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+.cb span{font-size:14px;color:var(--mut)}
+.cb .t{height:44px;border-radius:12px;background:var(--card);overflow:hidden}
+.cb .t i{display:flex;align-items:center;justify-content:flex-end;padding-right:14px;height:100%;border-radius:12px;background:#c9d2cf;font-style:normal;font-weight:600;color:#1b2220}
+.cb.n .t i{background:var(--teal);color:#fff}
+.axis{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;margin-top:8px;font-size:12px;color:var(--mut)}
+.axis div{display:flex;justify-content:space-between}
+.jobs{background:var(--bg2);border-radius:24px;padding:8px clamp(16px,3vw,32px) 0;overflow-x:auto}
+.jobs table{width:100%;border-collapse:collapse;font-size:15px}
+.jobs th{font-size:13px;font-weight:500;color:var(--mut);text-align:left;padding:16px 12px 12px 0}
+.jobs td{padding:15px 12px 15px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--mut)}
+.jobs td:first-child{color:var(--ink);font-weight:600}
+.jobs td:last-child{color:var(--ink)}
+.jobs tfoot td{border-top:2px solid var(--ink);font-size:16px}
+.jobs tfoot b{font-size:22px;letter-spacing:-.02em}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mut);font-weight:400}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{content:none}}
+
+/* reminders */
+.rem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rem h2{text-align:left}
+.rem .lead{margin-top:16px;color:var(--mut);font-size:18px;max-width:40ch}
+.pts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:22px}
+.pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.pts .when{font-size:13px;font-weight:600;background:var(--chip);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.pts b{display:block;font-size:17px;font-weight:600}
+.pts p{color:var(--mut);font-size:15px;margin-top:2px}
+.ledger{border-radius:28px;background:url(img/ovw-bg-blur.webp) center/cover;padding:clamp(18px,3vw,32px)}
+.lphones{display:grid;grid-template-columns:1fr 1fr;gap:16px;justify-items:center}
+.lphones .phone{height:min(500px,46vw);filter:drop-shadow(0 20px 36px rgba(40,60,90,.22))}
+.lstats{margin-top:18px;background:color-mix(in srgb,var(--card) 94%,transparent);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lstats b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.lstats span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.lstats .note{grid-column:1/-1;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){.rem{grid-template-columns:1fr}.lphones .phone{height:min(440px,82vw)}}
+@media(max-width:520px){.lphones{grid-template-columns:1fr}.lphones figure+figure{display:none}.lstats{grid-template-columns:1fr}}
+.lphones figure{margin:0}
+.hole.lk{container-type:inline-size;background:#2b302c}
+.lkbg{position:absolute;inset:0;background:url(img/wallpaper-beach.webp) center top/cover}
+.lkbg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28))}
+.lkclock{position:absolute;left:0;right:0;top:15cqw;z-index:2;text-align:center;color:#fff;font-family:-apple-system,Inter,sans-serif}
+.lkclock span{display:block;font-size:5cqw;font-weight:600;opacity:.92}
+.lkclock b{display:block;font-size:25cqw;font-weight:600;letter-spacing:-.02em;line-height:1;margin-top:.5cqw}
+.lkin{position:absolute;left:0;right:0;bottom:16cqw;padding:0 4cqw;z-index:2;font-family:-apple-system,Inter,sans-serif;letter-spacing:0}
+.ncard{display:flex;gap:3cqw;align-items:flex-start;background:rgba(245,245,245,.9);border-radius:6.5cqw;padding:3.6cqw 3.8cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.18)}
+.nic{flex:none;width:11cqw;height:11cqw;border-radius:2.8cqw;background:#F4F1EA;display:grid;place-items:center;overflow:hidden}
+.phone .hole .nic img{width:78%;height:auto;object-fit:contain}
+.nt{flex:1}.nh{display:flex;justify-content:space-between;align-items:baseline}
+.nh b{font-size:3.5cqw;font-weight:600;color:#6a6a6a;text-transform:uppercase}.nh small{font-size:3.4cqw;color:#8a8a8a}
+.nt strong{display:block;font-size:4.2cqw;font-weight:600;color:#1d1d1f;margin-top:.6cqw;line-height:1.25}
+.nt p{margin:.6cqw 0 0;font-size:4cqw;line-height:1.3;color:#3a3a3c}
+.nacts{margin-top:2cqw;background:rgba(245,245,245,.9);border-radius:5cqw;overflow:hidden}
+.nacts span{display:block;padding:3.4cqw 4.4cqw;font-size:4.2cqw;color:#1d1d1f}.nacts span+span{border-top:1px solid rgba(0,0,0,.1)}.nacts .off{color:#d70015}
+.hbar{position:absolute;left:50%;bottom:2.6cqw;width:36cqw;height:1.4cqw;border-radius:1cqw;background:rgba(255,255,255,.75);transform:translateX(-50%);z-index:2}
+.lphones figcaption{margin-top:12px;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:14px;padding:8px 14px;text-align:center;font-size:13px;color:var(--mut)}
+.lphones figcaption b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+
+/* results */
+.results{text-align:center}
+.r3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.r3 li{padding:12px}
+.r3 b{display:block;font-size:clamp(64px,9vw,128px);font-weight:600;letter-spacing:-.06em;line-height:.95;color:var(--teal)}
+.r3 span{display:block;margin-top:14px;font-size:17px;color:var(--mut)}
+.rnote{font-size:13px;color:var(--mut);margin-top:28px}
+@media(max-width:760px){.r3{grid-template-columns:1fr}}
+
+/* two decisions */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dc{background:var(--bg2);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px;align-items:center}
+.dc .k{font-size:13px;font-weight:600;color:var(--teal)}
+.dc h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;margin-top:6px}
+.dc .s{color:var(--mut);margin-top:6px}
+.dc ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;font-size:15px}
+.dc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
+.dc li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--teal);margin-top:2px;-webkit-mask:radial-gradient(circle,#000 35%,transparent 36%);mask:radial-gradient(circle,#000 35%,transparent 36%)}
+.dc .st{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.dc .st b{font-size:32px;font-weight:600;letter-spacing:-.03em}
+.dc .st span{display:block;font-size:14px;color:var(--mut)}
+.dc .cost{margin-top:14px;font-size:14px;color:var(--mut)}
+.dc .cost strong{color:var(--ink);font-weight:600}
+.dc .ph{height:min(440px,36vw);display:flex;justify-content:center}
+.dc .ph .phone{height:100%;filter:drop-shadow(0 20px 36px rgba(40,60,90,.2))}
+.tried{margin-top:12px;background:var(--bg2);border-radius:20px;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;color:var(--mut)}
+.tried b{color:var(--ink);font-weight:600}
+.tried s{text-decoration-thickness:1.5px;color:var(--mut)}
+@media(max-width:1060px){.two{grid-template-columns:1fr}.dc .ph{height:min(440px,52vw)}}
+@media(max-width:560px){.dc{grid-template-columns:1fr}.dc .ph{height:min(460px,110vw)}}
+
+/* gallery */
+.galw{position:relative;border-radius:28px;background:url(img/ovw-bg-blur.webp) center/cover;overflow:hidden}
+.gal{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 36px 92px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gal .phone{height:min(500px,62vh)}
+.gal figcaption{background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:14px;padding:8px 14px;text-align:center;max-width:220px}
+.gal figcaption b{display:block;font-size:15px;font-weight:600}.gal figcaption span{display:block;font-size:13px;color:var(--mut)}
+.gnav{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
+.gb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.86);color:#fff;font-size:18px;cursor:pointer}
+.gb:disabled{opacity:.3;cursor:default}
+.outs{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.outs li{background:var(--bg2);border-radius:20px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.outs b{display:block;font-size:15px;font-weight:600}.outs span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.outs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.outs{grid-template-columns:1fr}.gal{padding:28px 20px 40px}.gnav{display:none}}
+
+/* final cta */
+.final{position:relative;border-radius:32px;background:url(img/ovw-bg-blur.webp) center/cover;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(28px,5vw,64px) clamp(24px,5vw,64px) 0}
+.final .tx{padding-bottom:clamp(28px,5vw,64px)}
+.final h2{font-size:clamp(34px,4.6vw,60px)}
+.final p{margin-top:16px;font-size:18px;color:var(--mut);max-width:40ch}
+:root .final h2,:root .final p{color:#121614}
+.final p{color:#3e4643!important}
+.final .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.final .ph{height:min(520px,46vw);display:flex;justify-content:center;gap:4%;align-items:flex-end;margin-bottom:-14%}
+.final .ph .phone{height:100%;filter:drop-shadow(0 24px 40px rgba(40,60,90,.25))}
+.final .ph .phone.b{height:84%}
+.final .btn.lt{background:#fff;color:#121614;box-shadow:inset 0 0 0 1px #e5e6e3,0 3px 0 #d6d8d4}
+@media(max-width:860px){.final{grid-template-columns:1fr}.final .ph{height:min(460px,100vw)}}
+
+.outh{text-align:center;font-size:clamp(20px,2vw,26px);margin:56px 0 18px}
+.final .ph.ct{flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:0;padding-bottom:28px;height:auto}
+.tap{height:min(560px,48vw);border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 24px 40px rgba(40,60,90,.25))}
+.ctnav{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px;font-size:14px;color:#3e4643}
+.ctnav b{color:#121614;font-weight:600}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.7);color:#3e4643;cursor:pointer;min-height:32px}
+.steps button.on{background:#1f4842;color:#fff}
+@media(max-width:860px){.tap{height:min(520px,118vw)}}
+.final .ph.ct .phone.tap{height:min(560px,48vw)}
+@media(max-width:860px){.final .ph.ct .phone.tap{height:min(520px,118vw)}}
+.fun2{background:var(--bg2);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:12px}
+.fun2 .k,.wall2 .k{font-size:13px;font-weight:600;color:var(--teal)}
+.fun2 h3{margin-top:8px;font-size:clamp(22px,2.2vw,28px)}
+.fun2 p{margin-top:10px;color:var(--mut);font-size:15px}
+.fun2 .fun{padding:0}
+.fun2 .fun i{height:34px}
+.walls2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wall2{background:var(--bg2);border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column}
+.wall2 h3{margin-top:6px}
+.wst{margin-top:8px;font-size:14px;color:var(--mut)}
+.wst b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#b4412f;margin-right:4px}
+.wph{display:flex;justify-content:center;margin:22px 0 20px;padding:22px 0;border-radius:18px;background:light-dark(#ebe9e4,#202826)}
+.wph .phone{height:min(420px,34vw);filter:drop-shadow(0 18px 30px rgba(40,40,40,.18))}
+.wph .hole img{filter:saturate(.75)}
+.pz{position:absolute;left:4.72%;right:4.72%;top:1.84%;bottom:3.49%;z-index:4}
+.pin2{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#b4412f;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.25)}
+.wn{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;line-height:1.4}
+.wn li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.wn span{width:22px;height:22px;border-radius:50%;background:#b4412f;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+@media(max-width:1000px){.walls2{grid-template-columns:1fr;max-width:520px;margin:0 auto}.wph .phone{height:min(460px,100vw)}.fun2{grid-template-columns:1fr}}
+.sum{max-width:1080px;margin:28px auto 0;background:var(--bg2);border-radius:28px;text-align:left;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sum3>div{padding:28px 28px 26px}
+.sum3>div+div{border-left:1px solid var(--line)}
+.sk{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.sk i{width:8px;height:8px;border-radius:50%}.d1{background:#b4412f}.d2{background:#c9a227}.d3{background:var(--good)}
+.sum3 p{margin-top:12px;font-size:17px;line-height:1.45}
+.sum3 p:not(.big) b{font-weight:600;color:#b4412f}
+.sum3 .big{display:flex;align-items:baseline;gap:10px;font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:14px}
+.sum3 .big span:first-child{color:var(--mut);font-weight:500}
+.sum3 .big .ar{font-size:.6em;color:var(--mut)}
+.sum3 .big b{color:var(--teal)}
+.sum3 .sm{margin-top:8px;font-size:15px;color:var(--mut)}
+.sumb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:20px 28px;border-top:1px solid var(--line);background:var(--card)}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+dt{font-size:12px;font-weight:600;color:var(--mut)}
+dd{margin:2px 0 0;font-size:15px;font-weight:500}
+.built ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.built li{font-size:13px;background:var(--chip);border-radius:999px;padding:5px 11px;color:var(--mut)}
+.built li b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.sum3{grid-template-columns:1fr}.sum3>div+div{border-left:0;border-top:1px solid var(--line)}.sumb{grid-template-columns:1fr}}
+/* hero v3: deep teal stage, level phones, annotation callouts */
+.stage2{background:radial-gradient(55% 60% at 50% 105%,#3c7f72 0,rgba(60,127,114,0) 70%),radial-gradient(80% 60% at 50% -10%,#24534c 0,rgba(36,83,76,0) 70%),#173d37!important}
+.ring{border-color:rgba(255,255,255,.08)!important}
+.fan .phone{filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.pc2{height:94%}
+.pl{height:74%!important;transform:translateX(-124%)!important}
+.pr{height:74%!important;transform:translateX(24%)!important}
+.pl .hole img,.pr .hole img{opacity:.92}
+.co{position:absolute;z-index:6;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 18px 40px -14px rgba(0,0,0,.45);max-width:190px;text-align:left}
+.co b{font-size:14px;font-weight:600;color:#121614;line-height:1.25}
+.co span{font-size:13px;color:#5f6562;line-height:1.3}
+.co::after{content:"";position:absolute;top:50%;width:48px;height:1px;background:rgba(255,255,255,.55)}
+.co::before{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.cl{left:2.5%}.cl::after{left:100%}.cl::before{left:calc(100% + 44px)}
+.cr{right:2.5%}.cr::after{right:100%}.cr::before{right:calc(100% + 44px)}
+.c1{top:40%}.c2{top:64%}.c3{top:40%}.c4{top:64%}
+@media(max-width:1180px){.co{max-width:180px;padding:10px 12px}.co::after{width:24px}.cl::before{left:calc(100% + 20px)}.cr::before{right:calc(100% + 20px)}}
+@media(max-width:1000px){.co{display:none}}
+/* hero v4: five phones, welcome in front */
+.pl{height:80%!important;transform:translateX(-147%)!important;z-index:2}
+.pr{height:80%!important;transform:translateX(47%)!important;z-index:2}
+.po{left:50%;height:66%;z-index:1}
+.pol{transform:translateX(-265%)}.por{transform:translateX(165%)}
+.po .hole img{opacity:.85}
+@media(max-width:760px){.po{display:none}}
+/* hero v5: seven phones */
+.pc2{height:86%!important}
+.pl{height:74%!important;transform:translateX(-138%)!important}
+.pr{height:74%!important;transform:translateX(38%)!important}
+.po{height:62%!important}.pol{transform:translateX(-241%)!important}.por{transform:translateX(141%)!important}
+.px{position:absolute;left:50%;height:50%;z-index:0}.pxl{transform:translateX(-370%)}.pxr{transform:translateX(270%)}
+.px .hole img{opacity:.75}
+.fan .phone{bottom:-10%}
+@media(max-width:760px){.px{display:none}}
+/* hero v5 tune */
+.pc2{height:92%!important}.pl,.pr{height:80%!important}.po{height:68%!important}.px{height:56%!important}
+.fan .phone{bottom:-12%}
+.stage2{height:clamp(360px,38vw,560px)!important}
+.kpis{margin-top:16px!important}
+/* entrance + depth */
+.fan::before{content:"";position:absolute;left:50%;top:6%;width:62%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(170,230,210,.22),rgba(170,230,210,0));pointer-events:none}
+.fan .phone{filter:drop-shadow(0 2px 3px rgba(0,0,0,.25)) drop-shadow(0 30px 40px rgba(0,0,0,.4))!important}
+/* scroll fan-out: --p goes 0 to 1 as the panel scrolls into view */
+.stage2{--p:1}
+.fan .phone{--q:calc(1 - var(--p));translate:calc(var(--q) * var(--dx,0%)) calc(var(--q) * var(--dy,0px));will-change:translate}
+.pc2{--dy:30px}
+.pl{--dx:92%;--dy:40px}.pr{--dx:-92%;--dy:40px}
+.pol{--dx:200%;--dy:60px}.por{--dx:-200%;--dy:60px}
+.po{opacity:calc(.15 + var(--p) * .85)}
+.pl{transform:translateX(-142%)!important}.pr{transform:translateX(42%)!important}.pol{transform:translateX(-250%)!important}.por{transform:translateX(150%)!important}
+/* dark mode polish */
+:root.dk .fun i{background:#2c3835}
+:root.dk .fun em{color:#dbe5e1}
+:root.dk .fun .dr i{background:#2f7d6d}:root.dk .fun .dr em{color:#fff}
+:root.dk .stage2{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+:root.dk .ledger,:root.dk .final{background:radial-gradient(70% 70% at 50% 110%,#2f6d61 0,rgba(47,109,97,0) 70%),#163a35}
+:root.dk .final h2{color:#f1f6f4}
+:root.dk .final p{color:#bcd2cb!important}
+:root.dk .final .ey{color:#8fd3bf!important}
+:root.dk .steps button{background:rgba(255,255,255,.1);color:#d6e3df}
+:root.dk .steps button.on{background:#e8f2ee;color:#163a35}
+:root.dk .ctnav{background:rgba(255,255,255,.1);color:#cfdcd8}:root.dk .ctnav b{color:#fff}
+:root.dk .final .btn.lt{background:rgba(255,255,255,.08);color:#f1f6f4;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 3px 0 rgba(0,0,0,.3)}
+:root.dk .wst b,:root.dk .sum3 p:not(.big) b{color:#e0705d}
+:root.dk .pin2,:root.dk .wn span{background:#c9533f}
+:root.dk .pin2{box-shadow:0 0 0 3px #1b2321,0 6px 14px rgba(0,0,0,.4)}
+.r3 b{font-size:clamp(56px,8vw,112px)}
+/* mobile hero: keep three phones so the fan-out plays */
+@media(max-width:760px){
+ .stage2{height:min(500px,104vw)!important;border-radius:24px}
+ .pl,.pr{display:block!important;height:66%!important}
+ .pl{transform:translateX(-124%)!important}.pr{transform:translateX(24%)!important}
+ .pc2{height:90%!important}
+ .pl,.pr{height:72%!important}
+ .po{display:none!important}
+ .fan .phone{bottom:-10%}
+}
+/* responsive fixes */
+@media(max-width:1100px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}.foot a{overflow-wrap:anywhere}}
+@media(max-width:600px){.fun div{grid-template-columns:minmax(0,1fr) 44px;align-items:end}.fun i{height:12px!important;border-radius:6px;margin-top:22px}.fun em{top:-20px;left:0;transform:none;color:var(--ink)!important;font-size:13px}.fun b{line-height:12px}}
+/* prototype overlay */
+.pm[hidden]{display:none!important}
+.pm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.pmbg{position:absolute;inset:0;background:rgba(8,18,16,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);opacity:0;transition:opacity .25s}
+.pmin{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:640px;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pm.on .pmbg,.pm.on .pmin{opacity:1}.pm.on .pmin{transform:none}
+.pmtop{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.pmtop b{display:block;font-size:15px;font-weight:600}.pmtop span{font-size:13px;color:rgba(255,255,255,.7)}
+.pmx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.pmx:hover{background:rgba(255,255,255,.24)}
+.pmx svg,.pmarr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pmrow{display:flex;align-items:center;gap:clamp(8px,3vw,28px)}
+.pmph{height:min(74vh,760px);border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.pmph .hole img{transition:opacity .18s}
+.pmarr{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#121614;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pmarr:disabled{opacity:.35;cursor:default}
+.pmdots{display:flex;gap:6px}
+.pmdots button{width:8px;height:8px;border-radius:9px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s,background .2s}
+.pmdots button.on{width:22px;background:#fff}
+.pmhint{font-size:13px;color:rgba(255,255,255,.7)}
+html.lock{overflow:hidden}
+@media(max-width:600px){.pmarr{display:none}.pmph{height:min(72vh,640px)}.pmhint{display:none}}
+@media (prefers-reduced-motion:reduce){.pmbg,.pmin{transition:none}}
+.pmph{height:min(80vh,820px);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.pmph iframe{position:absolute;left:0;top:0;width:368px;height:795px;border:0;transform-origin:0 0;background:#f6f3ee}
+.pmload{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#5f6562;background:#f6f3ee}
+.pmload[hidden]{display:none}
+@media(max-width:600px){.pmph{height:min(76vh,700px)}.pmhint{display:none}}
+/* footer */
+.foot{background:#0f2a26;color:#c4d6d0;margin-top:clamp(72px,9vw,128px);padding-top:64px;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot .mark{color:#fff}
+.foot .blurb{margin-top:18px;max-width:34ch;font-size:15px}
+.foot h4{margin:0 0 12px;font-size:14px;font-weight:600;color:#fff}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot .src{margin-top:48px;font-size:12px;color:#8fa8a1;max-width:80ch}
+.foot .word{font-weight:600;font-size:clamp(84px,20vw,270px);letter-spacing:-.06em;line-height:1;color:#fff;margin:48px 0 -.17em;white-space:nowrap}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}.foot a{overflow-wrap:anywhere}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style id="pnav-css">
 /* Shared portfolio bar: same on the homepage and every case study */
@@ -102,504 +585,235 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:860px){.sfoot .sgrid{grid-template-columns:1fr 1fr}.sfoot .sbrand{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--s-line)}.sfoot .scell{border-right:0}}
 @media(max-width:520px){.sfoot .aclock{width:84px;height:84px}.sfoot .tz{right:22px}}
 </style>
-<style id="site-theme-careasone">
-/* CareAsOne case study on the site palette: white page, stone cards instead of blue-grey */
-:root{--bg:#fff;--line:#e6e2da;--mut:#74726c;--card:#f1efea;--blue:#e9f0ed}
-body{background:#fff}
-.nav,.foot{display:none}
-.stage::after{background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
-.rev,.fnl,.test,.outbox,.cmp,.split,.remres div,.faq details,.bm,.bwant div{background:var(--s-panel)!important}
-.faq details:hover{background:#ebe8e1!important}
-.bnode{background:#fff}.outbox .outs .ic{background:#fff}
-.lr span{background:#fff!important}.lr span.pay{background:#3a3a37!important}.bnode .tag{background:#fff;box-shadow:0 0 0 1px var(--s-line)}.bnode .tag.dk{background:#3a3a37;box-shadow:none}
+<style id="site-fit">
+/* Live-site fit: light only, stone panels, no dark green blocks */
+:root{color-scheme:light!important;--bg:#fff;--bg2:#f1efea;--card:#fff;--ink:#1c1d1b;--mut:#74726c;--line:#e6e2da;--teal:#1f4842;--tealbg:#e7e3da;--good:#1d8a52;--chip:#e9e5dc}
+.stage2{background:#f1efea url(img/ovw-bg-blur.webp) center/cover!important;box-shadow:none!important}
+.fan::before{display:none}
+.fan .phone{filter:drop-shadow(0 2px 3px rgba(40,40,30,.18)) drop-shadow(0 30px 40px rgba(40,50,45,.28))!important}
+.vc.dk{background:#e7e3da!important;color:var(--ink)!important}
+.vc.dk .who{color:var(--mut)!important}.vc.dk p{color:var(--mut)!important}
+.mem{background:#e7e3da!important;color:var(--ink)!important;border-color:transparent}
+.mem .chips span{background:#fff!important;color:var(--ink)!important}
+.mem small{color:var(--mut)!important}
+.ledger,.final{background:#f1efea url(img/ovw-bg-blur.webp) center/cover!important}
+.wph{background:#e9e5dc!important}
+.r3 b,.f-stat>b{color:var(--teal)}
+.kpis,.sum{box-shadow:0 0 0 1px var(--line)}
+.kpis{box-shadow:0 24px 50px -30px rgba(40,50,45,.3),0 0 0 1px var(--line)!important}
+.pnext{margin-top:clamp(72px,9vw,120px)}
 </style>
-
 </head>
 <body>
-
-<style>
-.nav{position:sticky;top:0;z-index:30;background:rgba(245,245,244,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
-.nav .w{display:flex;align-items:center;gap:28px;height:68px}
-.mark{width:34px;height:34px;border-radius:10px;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:19px;text-decoration:none}
-.nav nav{display:flex;gap:26px;margin-right:auto;font-size:15px;color:var(--mut)}
-.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
-.nav .btn{min-height:40px;font-size:15px;padding:0 18px}
-@media(max-width:700px){.nav nav{display:none}.nav .w{justify-content:space-between}}
-</style>
 <header class="pnav"><div class="pnav-in">
   <a class="plogo" href="/" aria-label="Darshan Rabadiya, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b"/><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45"/></svg><span>Darshan Rabadiya</span></a>
-  <ul class="psec" aria-label="On this page"><li><a href="#flow">New app</a></li><li><a href="#walls">The old app</a></li><li><a href="#fix">The fix</a></li><li><a href="#result">Result</a></li><li><a href="#try">Prototype</a></li></ul>
+  <ul class="psec" aria-label="On this page"><li><a href="#research">The problem</a></li><li><a href="#flow">How it works</a></li><li><a href="#compare">Results</a></li><li><a href="#try">Prototype</a></li></ul>
   <div class="pright"><a class="pback" href="/#work">All work</a><a class="pbtn" href="mailto:rabadiyadarshan07@gmail.com">Get in touch</a></div>
 </div></header>
-
-<style>
-.hero{text-align:center;padding-top:72px}
-.badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(120,140,190,.12)}
-.badge i{width:7px;height:7px;border-radius:50%;background:#2fb36b}
-.hero h1{font-size:clamp(48px,8vw,96px);line-height:.98;letter-spacing:-.035em;margin:26px auto 0;max-width:12ch}
-.hero .sub{margin:24px auto 0;color:var(--mut);font-size:clamp(18px,1.6vw,21px);line-height:1.4;max-width:34ch}
-.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.stage{position:relative;margin:56px auto 0;height:clamp(420px,52vw,620px);display:flex;justify-content:center;align-items:flex-start;gap:3%}
-.stage::before{content:"";position:absolute;left:50%;top:8%;width:min(980px,96vw);height:92%;transform:translateX(-50%);background:url(img/ovw-bg-blur.webp) center/cover;border-radius:50% 50% 0 0/38% 38% 0 0;filter:blur(2px);opacity:.9;z-index:0}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:42%;background:linear-gradient(rgba(245,245,244,0),var(--bg) 85%);z-index:4}
-.stage .phone{height:100%;z-index:2;filter:drop-shadow(0 24px 40px rgba(40,60,90,.18))}
-.stage .phone.sd{height:86%;margin-top:9%}
-@media(max-width:640px){.stage .phone.sd{display:none}}
-.bul{list-style:none;padding:0;margin:-30px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:860px;position:relative;z-index:5}
-.bul li{display:flex;flex-direction:column;align-items:center;gap:14px}
-.ic{width:44px;height:44px;border-radius:50%;background:#e9e8e6;display:grid;place-items:center}
-.ic svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.bul b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:-.02em}
-.bul span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);max-width:960px;font-size:14px;color:var(--mut)}
-.meta b{color:var(--ink);font-weight:600;margin-left:6px}
-@media(max-width:640px){.bul{grid-template-columns:1fr;gap:30px;margin-top:-10px}.meta{justify-content:flex-start;display:grid;grid-template-columns:1fr 1fr;text-align:left}.meta b{display:block;margin:2px 0 0}}
-</style>
+<main>
+<main>
 <section class="hero w" id="top">
-  <span class="badge"><i></i>Case study · CareAsOne · Product Designer</span>
-  <h1>24% more families finished sign-up.</h1>
-  <p class="sub">I rebuilt the family sign-up for a senior home care app, so agencies come first and the phone number comes last.</p>
-  <p class="proof"><b>49% → 60.8%</b> finished sign-up<span>·</span>Shipped June 2025</p>
-  <div class="cta"><a class="sbtn fill" href="#try">Try the prototype</a><a class="sbtn outline" href="#context">Read the story</a></div>
-</section>
-<section id="flow">
-  <p class="tlead w">The new app · 10 screens, swipe or use the arrows</p>
-  <div class="galw" id="galw">
-    <div class="gal" id="gal" tabindex="0" aria-label="The new app, 10 screens. Scroll sideways."></div>
-    <div class="gnav"><button type="button" class="gb" data-d="-1" aria-label="Previous screens">←</button><button type="button" class="gb" data-d="1" aria-label="Next screens">→</button></div>
-  </div>
-<div class="w herostats">
-  <ul class="bul">
-    <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span><div><b>49% → 60.8%</b><span>finished sign-up, 30 days before vs after</span></div></li>
-    <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 11l2 2 3.5-4"/></svg></span><div><b>7 of 8 testers</b><span>preferred the new order</span></div></li>
-    <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Trust 2.6 → 4.4</b><span>out of 5 in the same test</span></div></li>
-  </ul>
-  <div class="meta"><span>Role<b>Product Designer</b></span><span>Team<b>CEO, COO, 2 developers and me</b></span><span>Timeline<b>Feb to Jun 2025</b></span><span>Platform<b>Mobile app</b></span><span>Read<b>7 min</b></span></div>
-</div>
-</section>
+  <p class="for">CareAsOne · Product designer · Feb to Jun 2025</p>
+  <h1>24% more families finished sign-up</h1>
+  <p class="sub">I rebuilt the family sign-up for a senior home care app, so people see agencies before we ask for a phone number.</p>
+  <div class="cta"><a class="btn" href="#research">Read the story</a><button type="button" class="btn lt" data-open>Try the prototype</button></div>
 
-<style>
-.ctx{max-width:820px;margin:0 auto;text-align:center}
-.ctx h2{font-size:clamp(34px,4.4vw,56px)}
-.ctx p{margin:24px auto 0;font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:var(--mut);max-width:44ch}
-.ctx p b{color:var(--ink);font-weight:500}
-</style>
-<section class="w sec ctx" id="context">
-  <h2>Finding care for Mom, often on a hard day.</h2>
-  <p>CareAsOne helps families find a licensed home care agency for an aging parent. Most people signing up are adult children. In this story, that's a daughter looking for help for her mom, <b>Lorraine</b>.</p>
-  <p>I led the design from research to the shipped flow, built it with 2 developers, and brought the CEO and COO on board.</p>
-</section>
-
-<style>
-.trio{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.trio li{background:var(--card);border-radius:22px;padding:28px 24px 30px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.peek{position:relative;width:100%;height:300px;overflow:hidden;display:flex;justify-content:center;border-radius:16px}
-.peek .phone{height:440px;margin-top:8px}
-.peek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(236,240,245,0),rgba(236,240,245,1));z-index:4}
-.chip{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px rgba(60,80,120,.14);white-space:nowrap}
-.chip b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.03em;line-height:1}
-.chip span{display:block;font-size:12px;color:var(--mut);margin-top:4px}
-.trio h3{margin-top:24px}
-.trio p{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.45;max-width:30ch}
-@media(max-width:900px){.trio{grid-template-columns:1fr}.peek{height:280px}}
-.rev{margin:16px auto 0;background:#fff;border-radius:22px;padding:34px 40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:860px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.rev .st{text-align:center;padding-right:28px;border-right:1px solid var(--line)}
-.rev .st b{display:block;font-family:var(--serif);font-weight:400;font-size:52px;letter-spacing:-.03em;line-height:1}
-.rev .st span{display:block;font-size:13px;color:var(--mut);margin-top:6px;max-width:16ch}
-.rev blockquote{margin:0;font-size:clamp(19px,1.8vw,22px);line-height:1.4;letter-spacing:-.02em}
-.rev cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:12px}
-@media(max-width:640px){.rev{grid-template-columns:1fr;padding:26px 22px;gap:18px}.rev .st{border-right:0;padding:0 0 18px;border-bottom:1px solid var(--line);text-align:left}}
-</style>
-<section class="w sec" id="walls">
-  <div class="hd"><h2>Three walls before a single agency.</h2><p>From 12 family interviews, 6 agency interviews, 30 days of funnel data and 48 support tickets.</p></div>
-  <ul class="trio">
-    <li><div class="peek"><div class="phone"><div class="hole"><img src="img/old-03-register.webp" alt="Old register screen asking for name, phone, email and password" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div><div class="chip"><b>43%</b><span>left on this screen</span></div></div><h3>An account first</h3><p>Name, phone, email and password on screen 3, before one question about care.</p></li>
-    <li><div class="peek"><div class="phone"><div class="hole"><img src="img/old-07-care-type.webp" alt="Old care type screen asking for a monthly budget" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div><div class="chip"><b>0</b><span>questions said why</span></div></div><h3>No reason given</h3><p>One screen asked for a $5K to $7.5K monthly budget before showing a single rate.</p></li>
-    <li><div class="peek"><div class="phone"><div class="hole"><img src="img/old-12-find-care-results.webp" alt="Old results screen listing 17,202 agencies" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div><div class="chip"><b>17,202</b><span>results, none from her answers</span></div></div><h3>Still no agency</h3><p>After 9 screens and an account, the list ignored everything she had told us.</p></li>
-  </ul>
-  <figure class="rev" style="margin-top:16px"><div class="st"><b>9 of 12</b><span>families worried about unwanted calls</span></div><div><blockquote>"Why do you need my phone number before I've seen what's available?"</blockquote><cite>A daughter we interviewed, looking for care for her mom</cite></div></figure>
-</section>
-
-<style>
-.globe{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
-.gcol{display:grid;gap:64px}
-.gcol.l{text-align:right;justify-items:end}.gcol.r{text-align:left;justify-items:start}
-.gf{max-width:240px}
-.gf .ic{margin:0 0 12px;background:#e9e8e6}
-.gcol.l .gf .ic{margin-left:auto}
-.gf b{display:block;font-size:16px;font-weight:600}
-.gf p{margin-top:6px;font-size:15px;color:var(--mut);line-height:1.45}
-.gf .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-.gf .tag.dk{background:var(--dark);color:#fff;box-shadow:none}
-.orb{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#eef3f9 38%,#d9e4f1 72%,#cddbec 100%);box-shadow:inset 0 -30px 60px rgba(150,175,210,.25),0 30px 80px rgba(150,175,210,.25);display:grid;place-items:center}
-.orb .core{background:var(--dark);color:#fff;border-radius:24px;padding:22px 30px;text-align:center}
-.orb .core b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.02em}
-.orb .core span{display:block;font-size:13px;color:#b8b8b8;margin-top:2px}
-.orb .flow{position:absolute;font-size:12px;font-weight:600;background:#fff;border-radius:999px;padding:5px 12px;box-shadow:0 4px 14px rgba(60,80,120,.1)}
-.orb .flow.dk{background:var(--dark);color:#fff}
-.f1{left:4%;top:28%}.f2{left:2%;bottom:26%}.f3{right:4%;top:28%}.f4{right:0;bottom:26%}
-.gnote{text-align:center;margin:44px auto 0;font-size:15px;color:var(--mut);max-width:52ch}
-.gnote b{color:var(--ink);font-weight:600}
-@media(max-width:900px){
- .globe{grid-template-columns:1fr;gap:28px}
- .orb{order:-1;width:min(360px,86vw);margin:0 auto}
- .gcol{gap:28px;grid-template-columns:1fr 1fr}
- .gcol.l,.gcol.r{text-align:left;justify-items:start}.gcol.l .gf .ic{margin-left:0}
-}
-@media(max-width:520px){.gcol{grid-template-columns:1fr}.orb .flow{font-size:11px}}
-</style>
-<section class="w sec" id="business">
-  <div class="hd"><h2>Why screen 3 cost the business.</h2><p>Agencies pay a monthly plan for real care requests. Every family who quit at screen 3 was a request no agency got.</p></div>
-  <div class="bm" role="img" aria-label="Families use CareAsOne free and send a care request; CareAsOne sends back agency matches. CareAsOne passes family requests to home care agencies, which pay a monthly plan.">
-    <div class="bnode"><span class="tag">Free</span><b>Families</b><p>Need care for a loved one</p></div>
-    <div class="blink"><div class="lr dn"><span>Care request</span><i class="ln r"></i></div><div class="lr up"><i class="ln l"></i><span>Agency matches</span></div></div>
-    <div class="bnode dk"><b>CareAsOne</b><p>Intake and matching</p></div>
-    <div class="blink"><div class="lr dn"><span>Family requests</span><i class="ln r"></i></div><div class="lr up"><i class="ln l"></i><span class="pay">$ Monthly plan</span></div></div>
-    <div class="bnode"><span class="tag dk">Pays</span><b>Home care agencies</b><p>Need clients they can serve</p></div>
-  </div>
-  <div class="bwant">
-    <div><span>What families want</span><p><b>8 of 12</b> wanted to compare agencies before sharing anything.</p></div>
-    <div><span>What agencies want</span><p><b>5 of 6</b> cared most about families who really meant it.</p></div>
-  </div>
-  <p class="gnote">CareAsOne started as the alternative to lead-selling sites. <b>Asking for a number on screen 3 made it feel like one.</b></p>
-</section>
-
-<style>
-.fnl{background:#fff;border-radius:22px;padding:34px 38px;max-width:960px;margin:0 auto}
-.fnl .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:22px}
-.fnl .cap b{color:var(--ink);font-weight:600}
-.fr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px;padding:6px 0}
-.fr .fl{color:var(--mut)}.fr b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.fb{height:22px}.fb i{display:block;height:100%;border-radius:0 6px 6px 0;background:#d9e2ec}
-.fr.dr .fl{color:var(--ink);font-weight:600}.fr.dr .fb i{background:var(--dark)}
-.fnote{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}.fnote b{color:var(--ink);font-weight:600}
-@media(max-width:700px){.fnl{padding:24px 20px}.fr{grid-template-columns:minmax(0,1fr) 50px;gap:4px 12px}.fr .fl{grid-column:1/-1}}
-.flip{text-align:center;padding:80px 0 10px}
-.flip .k{font-size:14px;color:var(--mut);font-weight:600}
-.flip .a{font-family:var(--serif);font-size:clamp(32px,4vw,52px);letter-spacing:-.03em;color:#b3b3b3;text-decoration:line-through;text-decoration-thickness:2px;margin:6px 0 36px}
-.flip .b{font-family:var(--serif);font-size:clamp(56px,8vw,110px);letter-spacing:-.04em;line-height:.95;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
-.stats div{background:var(--card);border-radius:22px;padding:26px 24px;text-align:center}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.03em;line-height:1}
-.stats span{display:block;margin-top:10px;font-size:15px;color:var(--mut);line-height:1.4}
-@media(max-width:700px){.stats{grid-template-columns:1fr}}
-</style>
-<section class="w sec" id="trust">
-  <div class="hd"><h2>They didn't trust us with their number yet.</h2><p>On paper it looked like a long form. Interviews told a different story.</p></div>
-  <figure class="fnl" style="margin-bottom:0">
-    <div class="cap"><b>Where families left the old sign-up</b><span>30 days, shown per 1,000 families who started</span></div>
-    <div role="img" aria-label="Per 1,000 starts: 1,000 started, 860 answered care questions, 490 gave phone and email on screen 3, 420 saw agency matches, 180 contacted an agency.">
-      <div class="fr"><span class="fl">Started sign-up</span><span class="fb"><i style="width:100%"></i></span><b>1,000</b></div>
-      <div class="fr"><span class="fl">Answered care questions</span><span class="fb"><i style="width:86%"></i></span><b>860</b></div>
-      <div class="fr dr"><span class="fl">Screen 3: phone and email</span><span class="fb"><i style="width:49%"></i></span><b>490</b></div>
-      <div class="fr"><span class="fl">Saw agency matches</span><span class="fb"><i style="width:42%"></i></span><b>420</b></div>
-      <div class="fr"><span class="fl">Contacted an agency</span><span class="fb"><i style="width:18%"></i></span><b>180</b></div>
+  <div class="stage2" role="group" aria-label="Three screens of the new app with results">
+    <div class="fan">
+      <div class="phone po pol"><div class="hole"><img src="img/02-who.webp" alt="Question one: who needs care"></div><img class="frame" src="img/frame.webp" alt=""></div>
+      <div class="phone pl"><div class="hole"><img src="img/03-where.webp" alt="Question two: where does Lorraine live, with 14 agencies found"></div><img class="frame" src="img/frame.webp" alt=""></div>
+      <div class="phone pc2"><div class="hole"><img src="img/01-welcome.webp" alt="Welcome screen: Trusted care for the people you love, with Find care and Log in"></div><img class="frame" src="img/frame.webp" alt=""></div>
+      <div class="phone pr"><div class="hole"><img src="img/04-needs-closed.webp" alt="Question three: what does she need help with"></div><img class="frame" src="img/frame.webp" alt=""></div>
+      <div class="phone po por"><div class="hole"><img src="img/05-when.webp" alt="Question four: when should care start"></div><img class="frame" src="img/frame.webp" alt=""></div>
     </div>
-    <p class="fnote"><b>370 of every 1,000</b> answered every care question, then left when asked for a phone number. That's 43% of everyone who reached screen 3.</p>
-  </figure>
-  <div class="flip"><p class="k">What the funnel showed</p><p class="a">A length problem.</p><p class="k">What families told us</p><p class="b">A trust problem.</p></div>
-  <div class="stats">
-    <div><b>9 of 12</b><span>families worried about unwanted calls</span></div>
-    <div><b>7 of 12</b><span>asked who would get their details</span></div>
-    <div><b>25 of 48</b><span>support tickets were about calls or privacy</span></div>
   </div>
-</section>
-
-<style>
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.opts div{background:var(--card);border-radius:22px;padding:28px 26px;text-align:center}
-.opts span{display:block;font-size:13px;font-weight:600;color:var(--mut)}
-.opts h3{margin:12px 0 8px;color:#8a8a8a}
-.opts p{font-size:15px;color:var(--mut);line-height:1.45}
-.opts .pick{background:var(--dark)}.opts .pick h3{color:#fff}.opts .pick span{color:#9bd3b0}.opts .pick p{color:#c9c9c9}
-@media(max-width:800px){.opts{grid-template-columns:1fr}}
-.chat{max-width:640px;margin:96px auto 0}
-.chat .lead{text-align:center;font-family:var(--serif);font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.1;margin-bottom:12px}
-.chat .lead+p{text-align:center;color:var(--mut);margin-bottom:40px}
-.msg{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
-.msg .av{flex:none;width:44px;height:44px;border-radius:50%;background:#e1e6ec;display:grid;place-items:center;font-size:13px;font-weight:600}
-.msg .bb{background:#e9e8e6;border-radius:22px 22px 22px 6px;padding:12px 18px;max-width:420px}
-.msg .bb small{display:block;font-size:13px;font-weight:600;color:var(--ink)}
-.msg .bb p{font-size:16px;margin-top:2px}
-.msg.me{flex-direction:row-reverse}.msg.me .bb{background:#fff;border-radius:22px 22px 6px 22px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
-.msg.me .av{background:var(--dark);color:#fff}
-.test{margin-top:96px;background:#fff;border-radius:22px;padding:40px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;align-items:center}
-.test .k{font-size:14px;color:var(--mut);font-weight:600}
-.test .big{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,7vw,96px);letter-spacing:-.04em;line-height:.95;margin:8px 0}
-.test .th p:last-child{color:var(--mut);font-size:16px;max-width:30ch}
-.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.tr.h{border-top:0;padding-top:0;font-size:13px;color:var(--mut)}
-.tv{display:flex;align-items:center;gap:10px}.tv b{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
-.tv.o b{color:var(--mut);font-weight:500}
-.dt{display:flex;gap:3px}.dt i{width:9px;height:9px;border-radius:50%;background:#ecebe9}.dt .f{background:#b9b9b9}.tv.n .dt .f{background:var(--dark)}
-.test .tf{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
-@media(max-width:800px){.test{grid-template-columns:1fr;padding:26px 20px}.tr{grid-template-columns:1fr 1fr;gap:6px 12px}.tr>span:first-child{grid-column:1/-1;font-weight:600}.tr.h>span:first-child{display:none}}
-</style>
-<section class="w sec" id="fix">
-  <div class="hd"><h2>Show agencies first. Ask for the number last.</h2><p>So cutting fields wasn't enough. The order had to change.</p></div>
-  <div class="opts">
-    <div><span>Option A</span><h3>Cut the form down</h3><p>Fewer fields, same order. The number still comes first.</p></div>
-    <div><span>Option B</span><h3>Add a skip button</h3><p>People hit the same wall a few screens later.</p></div>
-    <div class="pick"><span>What I chose</span><h3>Agencies first, number last</h3><p>Anyone can look around with no account.</p></div>
-  </div>
-
-  <div class="chat">
-    <p class="lead">Three people, three goals.</p>
-    <p>The number on screen 3 came from the founding team, before I joined. I needed the CEO and COO on board before building anything.</p>
-    <div class="msg"><span class="av">CEO</span><div class="bb"><p>Keep registered families growing.</p></div></div>
-    <div class="msg"><span class="av">COO</span><div class="bb"><p>Fewer families quitting halfway.</p></div></div>
-    <div class="msg me"><span class="av">Me</span><div class="bb"><p>Keep the no-lead promise the brand was built on.</p></div></div>
-  </div>
-
-  <div class="test">
-    <div class="th"><p class="k">I tested both versions with 8 people</p><b class="big">7 of 8</b><p>preferred being asked only when they message an agency. Trust went from 2.6 to 4.4 out of 5.</p></div>
-    <div role="table" aria-label="Usability test with 8 people, number at sign-up versus number only to message">
-      <div class="tr h" role="row"><span></span><span>Number at sign-up</span><span>Number to message</span></div>
-      <div id="rows"></div>
+  <div class="kpis tiles" id="tiles"></div>
+  <div class="sum">
+    <div class="sum3">
+      <div><span class="sk"><i class="d1"></i>Problem</span><p><b>43%</b> of families quit on screen 3, when we asked for a phone number before showing a single agency.</p></div>
+      <div><span class="sk"><i class="d2"></i>What I did</span><p>Moved agencies first and the number last, tested both orders with 8 people, and added two reminders.</p></div>
+      <div><span class="sk"><i class="d3"></i>Outcome</span><p class="big"><span class="num">49%</span><span class="ar" aria-hidden="true">→</span><b class="num">60.8%</b></p><p class="sm">finished sign-up in the first 30 days</p></div>
     </div>
-    <p class="tf">That was enough for the CEO and COO. Their one worry was losing families who weren't ready yet, and two reminders were my answer.</p>
+    <div class="sumb">
+      <dl class="facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Team</dt><dd>CEO, COO, 2 developers and me</dd></div><div><dt>Timeline</dt><dd>Feb to Jun 2025</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div></dl>
+      <div class="built"><dt>Built on</dt><ul><li><b>12</b> family interviews</li><li><b>6</b> agency interviews</li><li><b>8</b> usability tests</li><li><b>48</b> support tickets</li><li><b>30</b> days of funnel data</li></ul></div>
+    </div>
   </div>
 </section>
 
-<style>
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.prod{background:var(--card);border-radius:28px;padding:40px 32px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.prod h3{font-size:clamp(28px,3vw,40px)}
-.prod>p{color:var(--mut);margin-top:6px;font-size:16px}
-.pin-ph{position:relative;height:min(560px,52vw);margin:30px 0 28px}
-.pin-ph .phone{height:100%}
-.pin{position:absolute;z-index:5;width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #fff,0 6px 14px rgba(0,0,0,.2)}
-.cl{list-style:none;padding:0;margin:0;display:grid;gap:14px;text-align:left;width:100%;max-width:380px}
-.cl li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
-.cl li::before{content:attr(data-n);width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
-.cl b{display:block;font-weight:600}.cl span{color:var(--mut)}
-@media(max-width:860px){.pair{grid-template-columns:1fr}.pin-ph{height:min(540px,128vw)}}
-</style>
-<section class="w sec" id="screens">
-  <div class="hd"><h2>The first two screens, now.</h2><p>Each choice traces back to something families or agencies told us.</p></div>
-  <div class="pair">
-    <article class="prod">
-      <h3>Welcome</h3><p>Look around before anything else</p>
-      <div class="pin-ph"><div class="phone"><div class="hole"><img src="img/01-welcome.webp" alt="Welcome screen with hourly rates and a Find care button" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div>
-        <span class="pnav-in" style="left:1.5%;top:64.7%">1</span><span class="pin" style="left:1.5%;top:72.3%">2</span><span class="pin" style="left:1.5%;top:89.3%">3</span></div>
-      <ol class="cl"><li data-n="1"><div><b>Hourly rates up front</b><span>Families worried about price before anything else was on screen.</span></div></li><li data-n="2"><div><b>Find care comes first</b><span>Most people here are new.</span></div></li><li data-n="3"><div><b>No account, no number</b><span>9 of 12 families feared unwanted calls.</span></div></li></ol>
+
+
+<section class="w sec" id="research">
+  <div class="hd"><span class="ey">The problem</span><h2>The hard part started on screen 3</h2><p>The old sign-up put three walls between a worried daughter and a single agency.</p></div>
+  <div class="fun2">
+    <div class="ft"><span class="k">Where they left</span><h3>370 of every 1,000 quit at the phone number</h3><p>They answered every care question, then left on screen 3. Per 1,000 families who started, over 30 days.</p></div>
+    <div class="fun" role="img" aria-label="Per 1,000 starts: 1,000 started, 860 answered care questions, 490 gave a phone number, 420 saw matches, 180 messaged an agency">
+      <div><i style="width:100%"><em>Started sign-up</em></i><b class="num">1,000</b></div>
+      <div><i style="width:86%"><em>Answered care questions</em></i><b class="num">860</b></div>
+      <div class="dr"><i style="width:49%"><em>Gave a phone number</em></i><b class="num">490</b></div>
+      <div><i style="width:42%"><em>Saw matches</em></i><b class="num">420</b></div>
+      <div><i style="width:18%"><em>Messaged</em></i><b class="num">180</b></div>
+    </div>
+  </div>
+  <div class="walls2">
+    <article class="wall2">
+      <span class="k">Wall one</span><h3>Account first</h3>
+      <p class="wst"><b class="num">43%</b> left on this screen</p>
+      <div class="wph"><div class="phone"><div class="hole"><img src="img/old-03-register.webp" alt="Old register screen asking for a profile"></div><div class="pz"><span class="pin2" style="left:-4%;top:22.2%">1</span><span class="pin2" style="left:-4%;top:66.6%">2</span></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+      <ol class="wn"><li><span>1</span>A full profile before one question about care</li><li><span>2</span>Name, phone, email and password come next</li></ol>
     </article>
-    <article class="prod">
-      <h3>Where</h3><p>One answer, and something back</p>
-      <div class="pin-ph"><div class="phone"><div class="hole"><img src="img/03-where.webp" alt="Where screen with a ZIP code and 14 agencies found" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div>
-        <span class="pnav-in" style="left:98.5%;top:35.8%">1</span><span class="pin" style="left:98.5%;top:62%">2</span><span class="pin" style="left:98.5%;top:81%">3</span></div>
-      <ol class="cl"><li data-n="1"><div><b>Just a ZIP</b><span>A street address felt like too much this early.</span></div></li><li data-n="2"><div><b>14 agencies right away</b><span>Her first answer already gets her something.</span></div></li><li data-n="3"><div><b>Address stays private</b><span>7 of 12 asked who would get their details.</span></div></li></ol>
+    <article class="wall2">
+      <span class="k">Wall two</span><h3>No reason given</h3>
+      <p class="wst"><b class="num">0</b> questions said why</p>
+      <div class="wph"><div class="phone"><div class="hole"><img src="img/old-07-care-type.webp" alt="Old care type screen with a quote and a budget field"></div><div class="pz"><span class="pin2" style="left:-4%;top:35.7%">1</span><span class="pin2" style="left:-4%;top:94.1%">2</span></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+      <ol class="wn"><li><span>1</span>A quote fills the top half of the screen</li><li><span>2</span>A $5K to $7.5K monthly budget, before any price is shown</li></ol>
+    </article>
+    <article class="wall2">
+      <span class="k">Wall three</span><h3>Still no match</h3>
+      <p class="wst"><b class="num">17,202</b> results after 9 screens</p>
+      <div class="wph"><div class="phone"><div class="hole"><img src="img/old-12-find-care-results.webp" alt="Old results screen listing 17,202 agencies"></div><div class="pz"><span class="pin2" style="left:-4%;top:29.1%">1</span><span class="pin2" style="left:-4%;top:39.6%">2</span></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+      <ol class="wn"><li><span>1</span>Every agency, not the ones near her</li><li><span>2</span>Nothing she answered changed the list</li></ol>
     </article>
   </div>
-</section>
-
-<style>
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ba article{border-radius:28px;padding:40px 32px 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
-.ba .bef{background:var(--blue)}.ba .aft{background:var(--dark);color:#fff}
-.ba .aft h3{color:#fff}
-.ba .lbl{font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px;background:#fff;color:var(--ink)}
-.ba .aft .lbl{background:#2fb36b;color:#fff}
-.ba h3{margin-top:14px;font-size:clamp(28px,3vw,40px)}
-.ba p{margin-top:8px;font-size:16px;color:var(--mut);max-width:30ch}.ba .aft p{color:#bdbdbd}
-.ba .ph{height:min(520px,46vw);margin-top:32px;margin-bottom:-90px}.ba .ph .phone{height:100%}
-@media(max-width:800px){.ba{grid-template-columns:1fr}.ba .ph{height:min(500px,120vw)}}
-</style>
-<section class="w sec" id="agency">
-  <div class="hd"><h2>Her number goes to one agency, and only when she asks.</h2><p>Screen 3 used to ask for everything. Now that waits until she messages one agency she picked.</p></div>
-  <div class="ba">
-    <article class="bef"><span class="lbl">Before</span><h3>Screen 3</h3><p>Name, phone, email and password, before any agency.</p><div class="ph"><div class="phone"><div class="hole"><img src="img/old-03-register.webp" alt="Old register screen asking for name, phone, email and password" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div></div></article>
-    <article class="aft"><span class="lbl">After</span><h3>Only to message</h3><p>It names the one agency. Her request goes with it.</p><div class="ph"><div class="phone"><div class="hole"><img src="img/10-signin.webp" alt="Sign in to message Harbor Home Care" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div></div></article>
+  <div class="vhd"><h3>The funnel said length. Families said trust.</h3></div>
+  <div class="voices">
+    <figure class="vc dk" style="margin:0"><span class="who">A daughter we interviewed</span><blockquote>"Why do you need my phone number before I've seen what's available?"</blockquote><div><b>9 of 12</b><p>families worried about unwanted calls</p></div></figure>
+    <div class="vc"><span class="who">Agencies</span><div><b>5 of 6</b><p>cared most about families who really meant it</p></div></div>
+    <div class="vc"><span class="who">Support inbox</span><div><b>25 of 48</b><p>tickets were about calls or privacy</p></div></div>
   </div>
 </section>
 
-<style>
-.rem{border-radius:28px;background:url(img/ovw-bg-blur.webp) center/cover;padding:48px 32px 36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;justify-items:center}
-.rem figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
-.rem .ph{height:min(540px,48vw)}.rem .ph .phone{height:100%}
-.rem figcaption{background:rgba(255,255,255,.92);border-radius:16px;padding:10px 18px;text-align:center}
-.rem figcaption b{display:block;font-size:15px;font-weight:600}.rem figcaption span{display:block;font-size:14px;color:var(--mut)}
-.remend{grid-column:1/-1;font-size:14px;background:rgba(20,20,20,.86);color:#fff;border-radius:999px;padding:8px 18px}
-.hole.lk{container-type:inline-size;background:#2b302c}
-.lkbg{position:absolute;inset:0;background:url(img/wallpaper-beach.webp) center top/cover}
-.lkbg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28))}
-.lkclock{position:absolute;left:0;right:0;top:15cqw;z-index:2;text-align:center;color:#fff;font-family:-apple-system,Inter,sans-serif;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.18)}
-.lkclock span{display:block;font-size:5cqw;font-weight:600;opacity:.92}
-.lkclock b{display:block;font-size:25cqw;font-weight:600;letter-spacing:-.02em;line-height:1;margin-top:.5cqw}
-.lkin{position:absolute;left:0;right:0;bottom:16cqw;padding:0 4cqw;z-index:2;font-family:-apple-system,Inter,sans-serif;letter-spacing:0}
-.ncard{display:flex;gap:3cqw;align-items:flex-start;background:rgba(245,245,245,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:6.5cqw;padding:3.6cqw 3.8cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.18)}
-.nic{flex:none;width:11cqw;height:11cqw;border-radius:2.8cqw;background:#F4F1EA;display:grid;place-items:center;overflow:hidden}
-.phone .hole .nic img{width:78%;height:auto;object-fit:contain}
-.nt{flex:1;min-width:0}.nh{display:flex;justify-content:space-between;align-items:baseline}
-.nh b{font-size:3.5cqw;font-weight:600;color:#6a6a6a;text-transform:uppercase}.nh small{font-size:3.4cqw;color:#8a8a8a}
-.nt strong{display:block;font-size:4.2cqw;font-weight:600;color:#1d1d1f;margin-top:.6cqw;line-height:1.25}
-.nt p{margin:.6cqw 0 0;font-size:4cqw;line-height:1.3;color:#3a3a3c}
-.nacts{margin-top:2cqw;background:rgba(245,245,245,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:5cqw;overflow:hidden}
-.nacts span{display:block;padding:3.4cqw 4.4cqw;font-size:4.2cqw;color:#1d1d1f}.nacts span+span{border-top:1px solid rgba(0,0,0,.1)}.nacts .off{color:#d70015}
-.hbar{position:absolute;left:50%;bottom:2.6cqw;width:36cqw;height:1.4cqw;border-radius:1cqw;background:rgba(255,255,255,.75);transform:translateX(-50%);z-index:2}
-.remres{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
-.remres div{background:#fff;border-radius:22px;padding:22px 30px;text-align:center;min-width:220px}
-.remres b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.03em;line-height:1}
-.remres span{display:block;font-size:14px;color:var(--mut);margin-top:8px}
-.remnote{text-align:center;font-size:14px;color:var(--mut);margin-top:16px}
-@media(max-width:800px){.rem{grid-template-columns:1fr;padding:32px 20px}.rem .ph{height:min(500px,120vw)}.remend{border-radius:16px;text-align:center}}
-</style>
-<section class="w sec" id="reminders">
-  <div class="hd"><h2>Leaving halfway, then coming back.</h2><p>The CEO and COO worried about losing families who left halfway. But 6 of 12 families just needed to talk it over first.</p></div>
+
+<section class="w sec" id="flow" style="padding-top:0">
+  <div class="hd"><span class="ey">How it works</span><h2>One question per screen, and each one gives something back</h2><p>Her answers are saved as she goes. By the third screen she's already looking at real agencies.</p></div>
+  <div class="map" role="img" aria-label="Research feeds the design. Her answers are saved. Four questions, who, where, needs and when, lead to 14 agencies, ranked matches with rates, and her number going to one agency only.">
+    <div class="col"><h4>Built from<span>what we learned</span></h4>
+      <div class="box"><div class="chips"><span>Family interviews</span><span>Agency interviews</span><span>Funnel data</span><span>Support tickets</span><span>Usability tests</span></div></div></div>
+    <div class="col"><h4>Her answers<span>saved on every screen</span></h4>
+      <div class="box mem"><div class="chips"><span>My mom, Lorraine</span><span>ZIP 85142</span><span>Bathing</span><span>Within 2 weeks</span><span>Unsure how to pay</span></div><small>No account needed yet</small></div></div>
+    <div class="col"><h4>Four questions<span>one per screen, with the reason why</span></h4>
+      <div class="q"><b>Who needs care?</b><span>"My mom" carries into later screens</span></div>
+      <div class="q"><b>Where does she live?</b><span>Just a ZIP, and 14 agencies show up</span></div>
+      <div class="q"><b>What does she need?</b><span>Search, browse, or skip</span></div>
+      <div class="q"><b>When should care start?</b><span>In the words agencies use</span></div></div>
+    <div class="col"><h4>What she gets<span>for Lorraine, in Queen Creek</span></h4>
+      <div class="out"><i></i><div><b>14 agencies nearby</b><span>Before any account</span></div></div>
+      <div class="out"><i></i><div><b>Matches ranked by fit</b><span>With an hourly rate on each</span></div></div>
+      <div class="out"><i></i><div><b>Number goes to one agency</b><span>Only the one she messages</span></div></div></div>
+  </div>
+  <p class="mapnote">Lorraine and her daughter are the sample family used throughout the prototype.</p>
+  <h3 class="outh">Not sure yet? Every question has a way out.</h3>
+  <ul class="outs" id="outs"></ul>
+</section>
+
+<section class="w sec" id="test" style="padding-top:0">
+  <div class="hd"><span class="ey">Usability test</span><h2>Less fear of calls, more families reaching an agency</h2><p>I tested the old order against the new one with 8 people.</p></div>
+  <ul class="big3">
+    <li><b class="num">8 of 8</b><p>finished the task, <strong>up from 5</strong></p></li>
+    <li><b class="num">8 of 8</b><p>knew who would contact them, <strong>up from 3</strong></p></li>
+    <li><b class="num">7 of 8</b><p>were fine sharing a number to message, <strong>up from 3</strong></p></li>
+  </ul>
+  <div class="feat">
+    <div>
+      <span class="ey">The change that mattered most</span>
+      <h3>She signs in only to message one agency</h3>
+      <p>The sign-in screen names the agency she picked, and her request goes with it. The test was enough to bring the CEO and COO on board.</p>
+      <div class="quote"><p class="gl">Three people, three goals</p><ul class="goals"><li><b>CEO</b>Keep registered families growing</li><li><b>COO</b>Fewer families quitting halfway</li><li><b>Me</b>Keep the no-lead promise the brand was built on</li></ul></div>
+    </div>
+    <div class="ph"><div class="phone"><div class="hole"><img src="img/10-signin.webp" alt="Sign in to message Harbor Home Care"></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+  </div>
+</section>
+
+<section class="w sec" id="compare" style="padding-top:0">
+  <div class="hd"><span class="ey">Results</span><h2>Same families, same agencies. Better order.</h2><p>Live since June 2025, measured 30 days before and after.</p></div>
+  <div class="results"><ul class="r3">
+    <li><b class="num">24%</b><span>more families finished sign-up</span></li>
+    <li><b class="num">118</b><span>extra sign-ups per 1,000 starts</span></li>
+    <li><b class="num">60.8%</b><span>finished sign-up, up from 49%</span></li>
+  </ul></div>
+  <div class="jobs"><table class="stack">
+    <thead><tr><th>Step</th><th>Before</th><th>Now</th></tr></thead>
+    <tbody id="jobs"></tbody>
+    <tfoot><tr><td>Walls before an agency</td><td data-l="Before"><b>3</b></td><td data-l="Now"><b>0</b></td></tr></tfoot>
+  </table></div>
+</section>
+
+<section class="w sec" id="reminders" style="padding-top:0">
   <div class="rem">
-    <figure><div class="ph" role="img" aria-label="Lock screen notification: Lorraine's matches are saved. 14 agencies near Queen Creek can help with bathing. Pick up where you left off."><div class="phone"><div class="hole lk"><div class="lkbg"></div><i class="hbar"></i><div class="lkclock" aria-hidden="true"><span>Thursday, June 19</span><b>7:42</b></div><div class="lkin"><div class="ncard"><span class="nic"><img src="img/logo-mark.svg" alt=""></span><div class="nt"><div class="nh"><b>CareAsOne</b><small>now</small></div><strong>Lorraine's matches are saved</strong><p>14 agencies near Queen Creek can help with bathing. Pick up where you left off.</p></div></div></div></div><img class="frame" src="img/frame.webp" alt=""></div></div><figcaption><b>24 hours later</b><span>Half opened it. 76 came back.</span></figcaption></figure>
-    <figure><div class="ph" role="img" aria-label="Lock screen notification: Still looking for care for Lorraine? Your answers are saved. This is the last reminder we'll send. Actions: See her matches, Stop reminders."><div class="phone"><div class="hole lk"><div class="lkbg"></div><i class="hbar"></i><div class="lkclock" aria-hidden="true"><span>Saturday, June 21</span><b>7:42</b></div><div class="lkin"><div class="ncard"><span class="nic"><img src="img/logo-mark.svg" alt=""></span><div class="nt"><div class="nh"><b>CareAsOne</b><small>now</small></div><strong>Still looking for care for Lorraine?</strong><p>Your answers are saved. This is the last reminder we'll send.</p></div></div><div class="nacts"><span>See her matches</span><span class="off">Stop reminders</span></div></div></div><img class="frame" src="img/frame.webp" alt=""></div></div><figcaption><b>3 days later, the last one</b><span>40% opened it. 35 more came back.</span></figcaption></figure>
-    <p class="remend">Then nothing. Reminders stop sooner if she reaches out or taps Stop.</p>
-  </div>
-  <div class="remres"><div><b>111 of 320</b><span>families who left came back</span></div><div><b>58</b><span>of them finished sign-up</span></div></div>
-  <p class="remnote">First 30 days after launch. Reminders only went out through a channel the family agreed to.</p>
-</section>
-
-<style>
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.three article{background:var(--card);border-radius:28px;padding:34px 24px 0;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center}
-.three p{color:var(--mut);font-size:15px;margin-top:6px;max-width:26ch}
-.three .ph{height:min(470px,40vw);margin:26px 0 -110px}.three .ph .phone{height:100%}
-.outs{list-style:none;padding:0;margin:56px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center;max-width:980px}
-.outs li{display:flex;flex-direction:column;align-items:center;gap:12px}
-.outs b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.outs span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
-.outs-h{text-align:center;margin-top:72px;font-size:14px;font-weight:600;color:var(--mut)}
-@media(max-width:860px){.three{grid-template-columns:1fr}.three .ph{height:min(480px,116vw)}.outs{grid-template-columns:1fr 1fr}}
-</style>
-<section class="w sec" id="questions">
-  <div class="hd"><h2>One question per screen, with the reason why.</h2><p>The old app asked up to six things at once and never said why. Now each screen asks one, and timing comes early: 62% of families need care within two weeks.</p></div>
-  <div class="three">
-    <article><h3>Her words</h3><p>"My mom", so later screens say Lorraine</p><div class="ph"><div class="phone"><div class="hole"><img src="img/02-who.webp" alt="Who needs care screen" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div></div></article>
-    <article><h3>Skip what you're unsure of</h3><p>Search, or browse 8 short groups</p><div class="ph"><div class="phone"><div class="hole"><img src="img/04-needs-closed.webp" alt="Care needs screen" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div></div></article>
-    <article><h3>Timing in agencies' words</h3><p>So her matches can really take her</p><div class="ph"><div class="phone"><div class="hole"><img src="img/05-when.webp" alt="When care should start screen" loading="lazy"></div><img class="frame" src="img/frame.webp" alt=""></div></div></article>
-  </div>
-  <div class="outbox">
-  <h3 class="outs-h">Not sure yet? Every question has a way out.</h3>
-  <ul class="outs">
-    <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><div><b>No ZIP handy?</b><span>Search by town</span></div></li>
-    <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h12M13 7l5 5-5 5"/></svg></span><div><b>Unsure of needs?</b><span>Skip them</span></div></li>
-    <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>Just exploring?</b><span>That's an answer</span></div></li>
-    <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/></svg></span><div><b>Unsure how to pay?</b><span>Every agency stays</span></div></li>
-  </ul>
+    <div>
+      <span class="ey">Reminders</span>
+      <h2>Leaving halfway, then coming back</h2>
+      <p class="lead">The CEO and COO worried about losing families who left before signing in. But 6 of 12 families said they just needed to talk it over first.</p>
+      <ul class="pts">
+        <li><span class="when">24 hours</span><div><b>Her matches are saved</b><p>Half opened it, and 76 came back.</p></div></li>
+        <li><span class="when">3 days</span><div><b>One last reminder</b><p>It says it's the last one. 40% opened it, and 35 more came back.</p></div></li>
+        <li><span class="when">Then</span><div><b>Nothing</b><p>Reminders stop sooner if she messages an agency or taps Stop.</p></div></li>
+      </ul>
+    </div>
+    <div class="ledger">
+      <div class="lphones">
+        <figure><div class="phone" role="img" aria-label="Lock screen notification: Lorraine's matches are saved. 14 agencies near Queen Creek can help with bathing."><div class="hole lk"><div class="lkbg"></div><i class="hbar"></i><div class="lkclock" aria-hidden="true"><span>Thursday, June 19</span><b>7:42</b></div><div class="lkin"><div class="ncard"><span class="nic"><img src="img/logo-mark.svg" alt=""></span><div class="nt"><div class="nh"><b>CareAsOne</b><small>now</small></div><strong>Lorraine's matches are saved</strong><p>14 agencies near Queen Creek can help with bathing. Pick up where you left off.</p></div></div></div></div><img class="frame" src="img/frame.webp" alt=""></div><figcaption><b>24 hours later</b>First reminder</figcaption></figure>
+        <figure><div class="phone" role="img" aria-label="Lock screen notification: Still looking for care for Lorraine? This is the last reminder we'll send. Actions: See her matches, Stop reminders."><div class="hole lk"><div class="lkbg"></div><i class="hbar"></i><div class="lkclock" aria-hidden="true"><span>Saturday, June 21</span><b>7:42</b></div><div class="lkin"><div class="ncard"><span class="nic"><img src="img/logo-mark.svg" alt=""></span><div class="nt"><div class="nh"><b>CareAsOne</b><small>now</small></div><strong>Still looking for care for Lorraine?</strong><p>Your answers are saved. This is the last reminder we'll send.</p></div></div><div class="nacts"><span>See her matches</span><span class="off">Stop reminders</span></div></div></div><img class="frame" src="img/frame.webp" alt=""></div><figcaption><b>3 days later</b>The last one</figcaption></figure>
+      </div>
+      <div class="lstats">
+        <div><b class="num">111 of 320</b><span>families who left came back</span></div>
+        <div><b class="num">58</b><span>of them finished sign-up</span></div>
+        <div><b class="num">2</b><span>reminders, never more</span></div>
+        <p class="note">First 30 days after launch. Reminders only went through a channel the family agreed to.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<style>
-.galw{position:relative;margin-top:0;background:url(img/ovw-bg-blur.webp) center/cover}
-.gal{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:52px max(20px,calc((100vw - 1140px)/2)) 96px;scroll-padding:0 max(20px,calc((100vw - 1140px)/2));scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{margin:0;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:16px}
-.gal .phone{height:min(520px,60vh)}
-.gal figcaption{background:rgba(255,255,255,.92);border-radius:16px;padding:8px 14px;text-align:center;max-width:220px}
-.gal figcaption b{display:block;font-size:15px;font-weight:600}.gal figcaption span{display:block;font-size:13px;color:var(--mut)}
-.gnav{position:absolute;right:max(20px,calc((100vw - 1140px)/2));bottom:28px;display:flex;gap:8px}
-.gb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.86);color:#fff;font-size:18px;cursor:pointer}
-.gb:disabled{opacity:.3;cursor:default}
-@media(max-width:800px){.gal{padding-bottom:40px}.gal .phone{height:min(470px,110vw)}.gnav{display:none}}
-</style>
 
-
-<style>
-.res{text-align:center}
-.res .score{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
-.res .score b{font-family:var(--serif);font-weight:400;font-size:clamp(96px,14vw,180px);letter-spacing:-.05em;line-height:.9}
-.res .ba2{display:inline-flex;gap:14px;align-items:baseline;margin-top:18px;font-size:20px;color:var(--mut)}
-.res .ba2 strong{color:var(--ink);font-weight:600}
-.split{max-width:760px;margin:52px auto 0;background:#fff;border-radius:22px;padding:30px 34px;text-align:left}
-.split .k{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:16px}
-.sb{display:flex;gap:3px;height:14px}.sb i{display:block;border-radius:6px;background:var(--dark)}.sb i+i{background:#b9c8d9}
-.sl{display:flex;justify-content:space-between;margin-top:14px}
-.sl b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.03em;line-height:1}
-.sl span{display:block;font-size:14px;color:var(--mut);margin-top:4px}.sl div:last-child{text-align:right}
-.cmp{max-width:760px;margin:16px auto 0;background:#fff;border-radius:22px;padding:14px 34px;text-align:left}
-.cmp table{width:100%;border-collapse:collapse;font-size:15px}
-.cmp th{font-size:13px;font-weight:500;color:var(--mut);text-align:left;padding:12px 12px 10px 0}
-.cmp td{padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--mut)}
-.cmp td:first-child{color:var(--ink);font-weight:600}.cmp td:last-child{color:var(--ink)}
-.rnote{text-align:center;font-size:13px;color:var(--soft);margin:20px auto 0;max-width:60ch}
-@media(max-width:600px){.split,.cmp{padding:22px 20px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--soft);font-weight:400}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{content:none}}
-</style>
-<section class="w sec res" id="result">
-  <div class="hd" style="margin-bottom:0"><span class="badge"><i></i>Live since June 2025</span><h2 style="margin-top:20px">What changed for families.</h2></div>
-  <div class="score"><b>24%</b></div>
-  <p style="color:var(--mut);font-size:18px">more individuals and families finished sign-up</p>
-  <div class="ba2"><span>49%</span><span aria-hidden="true">→</span><strong>60.8%</strong><span style="font-size:15px">30 days before vs after</span></div>
-  <div class="split">
-    <p class="k">Where the 118 extra came from, per 1,000 starts</p>
-    <div class="sb" role="img" aria-label="60 from the new flow, 58 from the reminders"><i style="flex:60"></i><i style="flex:58"></i></div>
-    <div class="sl"><div><b>60</b><span>New flow</span></div><div><b>58</b><span>Came back after a reminder</span></div></div>
+<section class="w sec" id="decisions" style="padding-top:0">
+  <div class="hd"><span class="ey">Two decisions</span><h2>Show agencies first. Ask for the number last.</h2><p>Each one had a cost, and I chose it on purpose.</p></div>
+  <div class="two">
+    <article class="dc">
+      <div><span class="k">Decision one</span><h3>Agencies first</h3><p class="s">Anyone can look around with no account.</p>
+        <ul><li>Hourly rates on the welcome screen</li><li>A ZIP code, not a street address</li><li>14 agencies after her first answer</li></ul>
+        <div class="st"><b class="num">0</b><span>accounts needed to look around</span></div>
+        <p class="cost"><strong>The cost:</strong> fewer ways to follow up with people who leave. The reminders cover that.</p></div>
+      <div class="ph"><div class="phone"><div class="hole"><img src="img/01-welcome.webp" alt="Welcome screen with hourly rates and a Find care button"></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+    </article>
+    <article class="dc">
+      <div><span class="k">Decision two</span><h3>Number last</h3><p class="s">It goes to one agency she picked.</p>
+        <ul><li>Everything about an agency before reaching out</li><li>Sign in only to send a message</li><li>Her answers go with the request</li></ul>
+        <div class="st"><b class="num">1</b><span>agency gets her number, the one she picked</span></div>
+        <p class="cost"><strong>The cost:</strong> fewer requests per family. Each one now comes from a family who chose that agency.</p></div>
+      <div class="ph"><div class="phone"><div class="hole"><img src="img/09-agency.webp" alt="Agency detail page with services, rates and a message button"></div><img class="frame" src="img/frame.webp" alt=""></div></div>
+    </article>
   </div>
-  <div class="cmp"><table class="stack"><thead><tr><th>Sign-up</th><th>Before</th><th>After</th></tr></thead><tbody>
-    <tr><td>Personal questions that say why</td><td data-l="Before">None</td><td data-l="After">All of them</td></tr>
-    <tr><td>Price</td><td data-l="Before">She picks a budget</td><td data-l="After">Hourly rate on every match</td></tr>
-    <tr><td>Who sees her details</td><td data-l="Before">Never said</td><td data-l="After">Only the agency she picks</td></tr>
-  </tbody></table></div>
-  <p class="rnote">These numbers are from the 2025 release. The screens on this page come from the 2026 prototype I built on top of it.</p>
+  <div class="tried"><b>What I tried first</b><span><s>Cut the form down</s>: the number still came first.</span><span><s>Add a skip button</s>: people hit the same wall a few screens later.</span></div>
+  <div class="tried nx"><b>What I'd measure next</b><span>The 24% stops at a finished sign-up. Next I'd track first messages sent, how fast agencies reply, and where the other families went.</span></div>
 </section>
 
-<style>
-.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
-.faq details{background:#fff;border-radius:16px;padding:0 22px}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-family:var(--serif);font-size:19px;letter-spacing:-.015em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:#efeeec;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:17px;color:var(--mut);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq .a{padding:0 0 20px;color:var(--mut);font-size:16px;line-height:1.5}
-.faq .a p+p{margin-top:10px}.faq .a b{color:var(--ink);font-weight:600}
-</style>
-<section class="w sec" id="faq">
-  <div class="hd"><h2>Got questions? Here are the answers.</h2><p>What each call cost, and what I'd change.</p></div>
-  <div class="faq">
-    <details open><summary>What did showing agencies before any account cost?</summary><div class="a"><p>Fewer ways to follow up with people who left. In return, families see their matches before making an account, and the reminders won back 58 sign-ups per 1,000 starts.</p></div></details>
-    <details><summary>What did asking for the number only to message cost?</summary><div class="a"><p>Fewer requests per family. Each request now comes from a family who chose that agency, which is what 5 of 6 agencies said they cared about most.</p></div></details>
-    <details><summary>Doesn't one question per screen mean more screens?</summary><div class="a"><p>Yes. Each one takes a tap or two, and up to 6 questions on a screen became 1, each with its reason.</p></div></details>
-    <details><summary>What would you do first next time?</summary><div class="a"><p><b>Talk to families before reading the funnel.</b> The data pointed at form length. The interviews pointed at trust, and they were right.</p></div></details>
-    <details><summary>What doesn't the 24% tell you?</summary><div class="a"><p>It stops at a finished sign-up. I'd track how many families send a first message, how fast agencies reply, and who comes back after a reminder.</p></div></details>
-    <details><summary>Where did the other 209 families go?</summary><div class="a"><p>The reminders brought back about a third of the families who left. I don't know if the rest found care somewhere else or just stopped looking. That's the next thing I'd want to learn.</p></div></details>
+
+<section class="w" id="try">
+  <div class="final">
+    <div class="tx">
+      <span class="ey" style="color:#1f4842">Try it</span>
+      <h2>Walk through the sign-up yourself</h2>
+      <p>Flip through all 10 screens here, or open the real app to try it with every animation.</p>
+      <ol class="steps" id="steps" aria-label="Screens"></ol>
+      <div class="cta"><button type="button" class="btn" data-open>Try the real app</button><a class="btn lt" href="https://darshanrabadiya.com/#work">See more work</a></div>
+    </div>
+    <div class="ph ct">
+      <button type="button" class="phone tap" id="tap" aria-label="Next screen"><div class="hole"><img id="ctimg" src="img/01-welcome.webp" alt="Welcome: Find care first, no account"></div><img class="frame" src="img/frame.webp" alt=""></button>
+      <div class="ctnav"><button type="button" class="gb" id="ctp" aria-label="Previous screen">←</button><span id="ctlab" aria-live="polite"><b>1 of 10</b> Welcome</span><button type="button" class="gb" id="ctn" aria-label="Next screen">→</button></div>
+    </div>
   </div>
 </section>
-
-<style>
-.end{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:0;margin-top:0}
-.end .c{border-radius:28px;padding:40px 36px;min-height:420px;display:flex;flex-direction:column}
-.end .c1{background:var(--blue);border-radius:28px 0 0 28px}
-.end .c2{background:var(--dark);color:#fff;border-radius:0 28px 28px 0;align-items:flex-end;text-align:right;justify-content:space-between}
-.end h3{font-size:clamp(26px,2.6vw,34px)}.end .c2 h3{color:#fff}
-.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
-.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
-.steps b{display:block;font-weight:600}.steps span{color:#55606c}
-.end .aside{margin-top:auto;padding-top:22px;font-size:14px;color:#55606c}
-.end .live{position:relative;z-index:2;height:min(640px,58vw);margin:0 -28px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.2))}
-.end .live .phone{height:100%}
-.phone .hole iframe{position:absolute;left:0;top:0;width:368px;height:795px;border:0;transform-origin:0 0}
-.end .c2 p{color:#bdbdbd;font-size:15px;margin-top:10px;max-width:24ch}
-.end .c2 .btn{background:#fff;color:var(--ink)}
-@media(max-width:900px){.end{grid-template-columns:1fr;gap:16px}.end .c{min-height:0;border-radius:28px}.end .c2{align-items:flex-start;text-align:left}.end .live{margin:0 auto;height:min(600px,150vw)}}
-</style>
-<section class="w sec" id="try">
-  <div class="hd"><h2>Find care for Lorraine yourself.</h2><p>The full family app runs in the phone, with sample agencies and people.</p></div>
-  <div class="end">
-    <div class="c c1"><h3>Try it in 3 steps.</h3>
-      <ol class="steps"><li><div><b>Tap Find care</b><span>No account needed to look around.</span></div></li><li><div><b>Answer as Lorraine's daughter</b><span>Type a ZIP like 85142, then pick what she needs and when.</span></div></li><li><div><b>Message an agency</b><span>When it asks you to sign in, the code is 418207.</span></div></li></ol>
-      <p class="aside"><a href="prototype/app.html" target="_blank" rel="noopener">Open full screen →</a></p></div>
-    <div class="live"><div class="phone" id="live"><div class="hole"><iframe src="prototype/app.html" title="CareAsOne family app working prototype" loading="lazy"></iframe></div><img class="frame" src="img/frame.webp" alt=""></div></div>
-    <div class="c c2"><div><h3>That's the story.</h3><p>A few more projects are on my site, each told a little differently.</p></div><a class="sbtn outline" href="/#work">See more work</a></div>
+</main>
+</main>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmt">
+  <div class="pmbg" data-close></div>
+  <div class="pmin">
+    <div class="pmtop"><div><b id="pmt">CareAsOne family app</b><span>Try ZIP 85142. Sign-in code 418207.</span></div><button type="button" class="pmx" id="pmx" data-close aria-label="Close prototype"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="phone pmph" id="pmph"><div class="hole"><iframe id="pmfr" title="CareAsOne family app, working prototype"></iframe><div class="pmload" id="pmload">Loading the app…</div></div><img class="frame" src="img/frame.webp" alt=""></div>
+    <p class="pmhint">The real app, with its motion. Press Esc or tap outside to close.</p>
   </div>
-</section>
-
-<style>
-.foot{background:var(--dark);color:#cfcfcf;margin-top:120px;padding:64px 0 0;overflow:hidden}
-.foot .cols{display:grid;grid-template-columns:auto repeat(3,minmax(0,auto));justify-content:space-between;gap:32px 56px}
-.foot .mark{border-color:#fff;color:#fff}
-.foot h4{margin:0 0 12px;font-size:14px;font-weight:600;color:#fff}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
-.foot a{text-decoration:none}.foot a:hover{color:#fff}
-.foot .src{margin-top:48px;font-size:12px;color:#8a8a8a;max-width:80ch}
-.foot .word{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(90px,21vw,290px);letter-spacing:-.06em;line-height:.8;color:#fff;margin:56px 0 -.12em;white-space:nowrap}
-@media(max-width:700px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols .mark{grid-column:1/-1}.foot a{overflow-wrap:anywhere}}
-</style>
+</div>
 <nav class="pnext" aria-label="Next project"><a href="/work/asu-outreach-hub/"><span><small>Next project</small><b>One front door for the ASU Outreach Hub</b></span><span class="arr" aria-hidden="true">→</span></a><a class="all" href="/#work">Back to all work</a></nav>
 <section class="stalk"><h2>Got a product people need to trust? <span>Let's talk.</span></h2><div class="scta"><a class="sbtn outline" href="https://www.linkedin.com/in/darshan-rabadiya/" target="_blank" rel="noopener">LinkedIn</a><a class="sbtn fill" href="mailto:rabadiyadarshan07@gmail.com">Email me</a><button class="sbtn outline scopy" type="button" data-email="rabadiyadarshan07@gmail.com"><span>Copy email</span></button></div></section>
 <footer class="sfoot" id="about">
@@ -618,7 +832,7 @@ body{background:#fff}
     <div class="scell"><p class="sk">Elsewhere</p><a href="https://www.linkedin.com/in/darshan-rabadiya/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:rabadiyadarshan07@gmail.com">Email</a></div>
     <div class="scell"><p class="sk">Based in</p><span>Phoenix, Arizona</span><span class="smuted"><time class="sclock">&nbsp;</time></span></div>
   </div>
-  <p class="snote">Sources: CareAsOne funnel data, family and agency interviews, usability tests and support tickets, 2025. A Place for Mom, 2026 home care report (the 62%).</p>
+  <p class="snote">Sources: CareAsOne funnel data, family and agency interviews, usability tests and support tickets, 2025.</p>
   <p class="srow"><span>© 2026 Darshan Rabadiya. Designed and built by me.</span><a href="#top">Back to top ↑</a></p>
   <img class="scene" src="/images/studio/footer-paint.webp" alt="" width="1536" height="1024" loading="lazy">
 </footer>
@@ -652,235 +866,66 @@ body{background:#fff}
   draw();
 })();
 </script>
-
-<style>
-/* portfolio type: Geist 500, tight tracking, no serif */
-h1,h2,.bul b,.chip b,.rev .st b,.orb .core b,.flip .a,.flip .b,.stats b,.test .big,.remres b,.outs b,.res .score b,.sl b,.end h3,.prod h3,.ba h3,.opts h3,.chat .lead{font-weight:500;letter-spacing:-.035em}
-.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.045em}
-.res .score b{letter-spacing:-.06em}
-.faq summary{font-weight:500;letter-spacing:-.02em;font-size:18px}
-.foot .word{font-family:Geist,Inter,sans-serif}
-p,li,span,td,th,blockquote{font-weight:inherit}
-.trio p,.gf p,.three p,.opts p,.cl span,.steps span{font-weight:400}
-.btn{font-weight:500}
-</style>
-<style>
-/* fix + polish */
-/* small adjustments */
-/* centered hero, phones whole */
-.proof{margin:14px auto 0;font-size:16px;color:var(--mut)}
-.proof b{color:var(--teal);font-weight:600}
-.proof span{margin:0 10px;color:#cfcbc3}
-.stage::after{content:none!important;display:none!important}
-.stage .phone.sd{height:86%;margin-top:7%}
-.bul{margin-top:48px}
-@media(max-width:640px){.proof span{margin:0 6px}.stage{height:min(560px,128vw)}.bul{margin-top:36px}}
-
-
-/* one big phone, screens change as the steps scroll by */
-.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}
-.tsteps{padding:6vh 0 14vh}
-.ts{min-height:64vh;display:flex;flex-direction:column;justify-content:center;max-width:430px;opacity:.28;transition:opacity .45s}
-.ts.on{opacity:1}
-.tn{font-size:14px;font-weight:600;color:var(--teal)}
-.ts h3{font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:12px 0 0}
-.ts p{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--mut);max-width:36ch}
-.ts .tph{display:none}
-.tview{position:sticky;top:84px;height:calc(100vh - 108px);max-height:820px;min-height:520px;border-radius:24px;background:url(img/ovw-bg-blur.webp) center/cover;display:flex;align-items:center;justify-content:center}
-.phone.big{height:86%;filter:drop-shadow(0 30px 50px rgba(40,60,90,.22))}
-.phone.big .tsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s ease}
-.phone.big .tsc.on{opacity:1}
-.tcount{position:absolute;top:18px;left:18px;font-size:13px;color:var(--mut);background:rgba(255,255,255,.9);border-radius:999px;padding:5px 12px}
-.tcount b{color:var(--ink);font-weight:600}
-.tdots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 10px}
-.tdots i{width:6px;height:6px;border-radius:50%;background:#cfcbc3;transition:width .3s,background .3s}
-.tdots i.on{width:18px;border-radius:3px;background:var(--teal)}
-@media(max-width:860px){
- .tour{grid-template-columns:1fr;gap:0}
- .tview{display:none}
- .tsteps{padding:0}
- .ts{min-height:0;opacity:1;max-width:none;align-items:center;text-align:center;margin-bottom:64px}
- .ts p{margin-left:auto;margin-right:auto}
- .ts .tph{display:block;height:min(520px,120vw);margin-top:26px}
-}
-
-/* scroll tour is the hero visual */
-.hero{padding-bottom:0;padding-top:40px}
-#flow{padding-top:44px}
-.tlead{text-align:center;font-size:14px;font-weight:600;color:var(--mut);margin:0 auto 18px}
-.tlead::after{content:"→";display:inline-block;margin-left:8px;color:var(--teal)}
-.herostats{padding-top:40px}
-.herostats .bul{margin-top:24px}
-@media(max-width:860px){#flow{padding-top:36px}.tlead{margin-bottom:28px}}
-
-/* centered big phone: steps scroll as spacers behind, caption swaps beside the phone */
-@media(min-width:861px){
- .tour{display:grid;grid-template-columns:1fr;max-width:1240px}
- .tour>.tsteps,.tour>.tview{grid-area:1/1}
- .tsteps{padding:0 0 0;pointer-events:none}
- .ts{min-height:70vh;opacity:0!important;max-width:none}
- .ts:first-child{min-height:50vh}
- .tview{z-index:2;height:calc(100vh - 96px);max-height:none;min-height:560px;top:80px;align-self:start}
- .phone.big{height:92%;position:absolute;left:50%;top:4%;transform:translateX(-50%)}
- .tcap{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:min(30%,340px);transition:opacity .3s}
- .tcap .tn{font-size:14px;font-weight:600;color:var(--teal)}
- .tcap h3{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:10px 0 0}
- .tcap p{margin:12px 0 0;font-size:17px;line-height:1.5;color:#55534e}
- .tcap.swap{opacity:0}
- .tcount{left:auto;right:18px}
-}
-@media(max-width:860px){.tcap{display:none}}
-
-/* ways out: one card, tied to the screens above */
-.outbox{margin-top:16px;background:#fff;border-radius:24px;padding:32px 36px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px 48px;align-items:center}
-.outbox .outs-h{margin:0;text-align:left;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
-.outbox .outs{margin:0;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;text-align:left}
-.outbox .outs li{flex-direction:row;align-items:flex-start;gap:14px}
-.outbox .outs .ic{flex:none;width:40px;height:40px;background:var(--bg);box-shadow:none}
-.outbox .outs b{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
-.outbox .outs span{font-size:15px;margin-top:2px}
-@media(max-width:760px){.outbox{grid-template-columns:1fr;padding:26px 22px;gap:22px}.outbox .outs{grid-template-columns:1fr;gap:18px}}
-/* result block: clear steps from badge to number */
-#result .hd{margin-bottom:8px}
-#result .badge{margin-bottom:4px}
-#result .hd h2{margin-top:18px!important}
-.res .score{margin-top:36px}
-.outbox .outs-h{text-wrap:balance;max-width:14ch}
-.res .score+p{margin-top:10px}
-.res .ba2{margin-top:14px}
-/* icons: always centered in their circle */
-.ic{display:grid!important;place-items:center!important;margin:0!important;flex:none;padding:0!important}
-.ic svg{display:block;margin:0!important}
-.bul .ic{margin:0 auto!important}
-/* business model diagram: rounded nodes, hairline outlines, labels beside the lines */
-.bm{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.75fr) minmax(0,1fr) minmax(130px,.75fr) minmax(0,1fr);align-items:center;background:#fff;border-radius:24px;padding:52px 40px}
-.bnode{position:relative;border:1.5px solid #d2d2d7;border-radius:22px;padding:28px 18px 24px;text-align:center;background:#fff}
-.bnode b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
-.bnode p{margin-top:4px;font-size:14px;color:var(--mut);line-height:1.35}
-.bnode.dk{background:var(--dark);border-color:var(--dark)}.bnode.dk b{color:#fff}.bnode.dk p{color:#b8b6b0}
-.bnode .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px;background:#efeeec;color:var(--ink);white-space:nowrap}
-.bnode .tag.dk{background:#3a3a37;color:#fff}
-.blink{display:grid;gap:30px;padding:0 10px}
-.lr{display:flex;flex-direction:column;align-items:center;gap:8px}
-.lr span{font-size:13px;font-weight:500;background:#efeeec;border-radius:999px;padding:4px 12px;white-space:nowrap}
-.lr span.pay{background:#3a3a37;color:#fff}
-.ln{display:block;position:relative;width:100%;height:2px;background:#aeaeb2;border-radius:2px}
-.ln::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-top:2px solid #aeaeb2;border-right:2px solid #aeaeb2}
-.ln.r::after{right:0;transform:translateY(-50%) rotate(45deg)}
-.ln.l::after{left:0;transform:translateY(-50%) rotate(-135deg)}
-.bwant{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.bwant div{background:#fff;border-radius:24px;padding:24px 28px}
-.bwant span{display:block;font-size:13px;font-weight:600;color:var(--mut)}
-.bwant p{margin-top:6px;font-size:17px;line-height:1.4}
-.bwant b{font-weight:600;color:var(--teal)}
-@media(max-width:860px){
- .bm{grid-template-columns:1fr;padding:36px 22px;max-width:420px;margin:0 auto}
- .blink{grid-template-columns:1fr 1fr;gap:0 26px;padding:8px 0 22px}
- .lr{flex-direction:row;gap:10px;align-items:center}
- .lr.dn{justify-content:flex-end}.lr.up{justify-content:flex-start}
- .ln{width:2px;height:68px}
- .ln.r::after{top:auto;bottom:0;left:50%;right:auto;transform:translateX(-50%) rotate(135deg)}
- .ln.l::after{top:0;left:50%;transform:translateX(-50%) rotate(-45deg)}
- .lr span{white-space:normal;text-align:center}
- .bwant{grid-template-columns:1fr;max-width:420px;margin:16px auto 0}
-}
-/* uncropped phones in cards */
-.peek{height:auto;overflow:visible;flex-direction:column;align-items:center}
-.peek::after{content:none;display:none}
-.peek .phone{height:420px;margin-top:4px}
-.chip{position:relative;left:auto;bottom:auto;transform:none;margin-top:-14px;z-index:5}
-.ba article{padding-bottom:40px}
-.ba .ph{margin-bottom:0}
-.three article{padding-bottom:34px}
-.three .ph{margin:26px 0 0}
-@media(max-width:900px){.peek .phone{height:min(440px,110vw)}}
-
-.trio li,.stats div,.opts div,.prod,.ba article,.three article,.rem,.fnl,.test,.rev,.split,.cmp,.remres div,.end .c{border-radius:24px}
-.end .c1{border-radius:24px 0 0 24px}.end .c2{border-radius:0 24px 24px 0}
-@media(max-width:900px){.end .c1,.end .c2{border-radius:24px}}
-.fr.dr .fb i{background:var(--teal)}
-.opts div{display:flex;flex-direction:column;justify-content:center}
-.opts .pick span{color:#7fd1a4}
-.msg .bb p{margin:0}
-.msg .av{font-size:12px}
-.chat .lead+p{max-width:46ch;margin-left:auto;margin-right:auto}
-.meta span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#cfcbc3;margin:0 18px 3px 0}
-.meta{gap:10px 18px}
-@media(max-width:640px){.meta span+span::before{display:none}}
-.chip{padding:10px 18px}
-.peek .phone{margin-top:14px}
-.gf .tag{margin-top:12px}
-.remres b,.stats b,.sl b{font-variant-numeric:tabular-nums}
-.outs .ic,.bul .ic,.gf .ic{background:#fff;box-shadow:0 0 0 1px var(--line)}
-.hero .cta{gap:12px}
-.faq details{transition:background .2s}.faq details:hover{background:#fdfdfc}
-.faq summary:focus-visible{outline-offset:6px;border-radius:8px}
-.end .c2 h3{margin-top:4px}
-.foot .src{color:#9a9790}
-
-h1,h2,.hd p,.hero .sub,.ctx p,.trio p,.gf p{text-wrap:balance}
-.hero h1{max-width:13ch}
-:root{--teal:#1f4842;--teal-edge:#122d29}
-.btn{--edge:#000;background:linear-gradient(#3a3a37,#1c1d1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 var(--edge),0 10px 18px -10px rgba(20,30,28,.45);transition:transform .12s,box-shadow .12s}
-.btn:hover{background:linear-gradient(#3a3a37,#1c1d1b);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 var(--edge),0 14px 22px -12px rgba(20,30,28,.5)}
-.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 var(--edge)}
-.btn.lt{--edge:#d8d3c9;color:var(--ink);background:linear-gradient(#fff,#f7f5f1);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 var(--edge),0 10px 18px -12px rgba(20,30,28,.3)}
-.btn.lt:hover{background:linear-gradient(#fff,#f7f5f1)}
-.hero .cta .btn:first-child,.end .c2 .btn{--edge:var(--teal-edge);background:linear-gradient(#2a5c55,var(--teal));color:#f4f8f6}
-.res .score b,.badge i{color:var(--teal)}.badge i{background:#34c46a}
-.res .score b{color:var(--teal)}
-.sb i{background:var(--teal)}
-.pin{width:24px;height:24px;font-size:12px;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.18)}
-.nav nav a.on{color:var(--ink)}
-.nav nav a{position:relative;padding:8px 0}
-.nav nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--ink)}
-.end{align-items:center}
-.end .c{min-height:520px}
-.end .c1{justify-content:flex-start}
-.end .live{height:min(600px,54vw)}
-.foot .word{margin:64px 0 -.17em;font-size:clamp(84px,20vw,270px);line-height:1}
-.fx{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
-.fx.in{opacity:1;transform:none}
-@media(max-width:700px){
- .sec{padding-top:104px}.hd{margin-bottom:36px}
- .pin{width:22px;height:22px;font-size:11px}
- .end .c{min-height:0}
- .res .ba2{flex-wrap:wrap;justify-content:center;gap:6px 12px}
-}
-@media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none}}
-</style>
 <script>
 {
 const F='img/frame.webp';
-const tests=[['Finished the task',5,8],['Comfortable sharing a number',3,7],['Knew who would contact them',3,8],['Preferred it',1,7]];
-const dots=n=>Array.from({length:8},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
-document.getElementById('rows').innerHTML=tests.map(([t,a,b])=>`<div class="tr" role="row"><span role="cell">${t}</span><span class="tv o" role="cell"><span class="dt" aria-hidden="true">${dots(a)}</span><b>${a}/8</b></span><span class="tv n" role="cell"><span class="dt" aria-hidden="true">${dots(b)}</span><b>${b}/8</b></span></div>`).join('');
+const stg=document.querySelector('.stage2');
+if(stg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let tick=false;
+ const fanOut=()=>{tick=false;const r=stg.getBoundingClientRect(),vh=innerHeight;const sm=innerWidth<760,a=sm?vh*.5:vh*.88,b=sm?-vh*.1:vh*.18;let p=(a-r.top)/(a-b);p=Math.max(0,Math.min(1,p));p=1-Math.pow(1-p,2);stg.style.setProperty('--p',p.toFixed(3))};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(fanOut)}},{passive:true});
+ addEventListener('resize',fanOut);fanOut();
+}
+const ico={
+ up:'<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',
+ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.3 0 4 1.5 4.5 4"/>',
+ home:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+ check:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ mail:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/>',
+ pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ skip:'<path d="M5 12h12M13 7l5 5-5 5"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ card:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/>'};
+const sv=k=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const tiles=[['3','↓ from 9','Screens before she sees an agency','No account needed'],['7 of 8','','Preferred the new order','Usability test with 8 people'],['4.4','↑ from 2.6','Trust, out of 5','Same test']];
+document.getElementById('tiles').innerHTML=tiles.map(([v,d,l,s])=>`<div class="tile"><div class="v"><b class="num">${v}</b>${d?`<span>${d}</span>`:''}</div><p>${l}</p><small>${s}</small></div>`).join('');
+
+const people=[['user','CEO','Wanted registered families to keep growing'],['user','COO','Wanted fewer families quitting halfway'],['code','2 developers','Built the flow with me, screen by screen'],['pen','Me','Product designer, from research to the shipped flow'],['users','12 families','Mostly adult children finding care for a parent'],['home','6 agencies','Told us what makes a request worth answering'],['check','8 testers','Tried the old order and the new one'],['mail','Support team','Shared 48 tickets about calls and privacy']];
+
+const jobs=[['See an agency','After an account, on screen 9','On screen 3, no account'],['Give a phone number','Screen 3, before anything','Only to message one agency'],['Questions per screen','Up to 6','1'],['Why we ask','Never said','Every personal question says why'],['Price','She picks a budget','Hourly rate on every match'],['Who sees her details','Never said','Only the agency she picks'],['Not sure of an answer','Stuck','Every question has a way out'],['Leaving halfway','Gone','Two reminders, then nothing']];
+document.getElementById('jobs').innerHTML=jobs.map(([a,b,c])=>`<tr><td>${a}</td><td data-l="Before">${b}</td><td data-l="Now">${c}</td></tr>`).join('');
 
 const flow=[['01-welcome','Welcome','Find care first, no account'],['02-who','Who','"My mom" carries through'],['03-where','Where','A ZIP, then 14 agencies'],['04-needs-closed','Needs','Pick what fits, skip the rest'],['05-when','When','Timing in agencies\' words'],['06-pay','Pay','Only agencies that take it'],['07-finding','Finding','Checking who has caregivers'],['08-matches','Matches','Ranked by fit, with rates'],['09-agency','Agency','Everything before reaching out'],['10-signin','Sign in','Only now, to message one agency']];
+let ci=0;const ctimg=document.getElementById('ctimg'),ctlab=document.getElementById('ctlab'),st=document.getElementById('steps');
+st.innerHTML=flow.map(([f,t],i)=>`<li><button type="button" data-i="${i}">${t}</button></li>`).join('');
+const show=i=>{ci=(i+flow.length)%flow.length;const [f,t,d]=flow[ci];ctimg.src=`img/${f}.webp`;ctimg.alt=t+': '+d;ctlab.innerHTML=`<b>${ci+1} of ${flow.length}</b> ${esc(t)}`;st.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===ci))};
+document.getElementById('tap').onclick=()=>show(ci+1);document.getElementById('ctn').onclick=()=>show(ci+1);document.getElementById('ctp').onclick=()=>show(ci-1);
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+flow.forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`});show(0);
+
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pm=document.getElementById('pm'),pmfr=document.getElementById('pmfr'),pmph=document.getElementById('pmph'),pmload=document.getElementById('pmload');
+let lastF=null;
+const fitPm=()=>{const h=pmph.querySelector('.hole');pmfr.style.transform=`scale(${h.clientWidth/368})`};
+const pmRO=new ResizeObserver(fitPm);pmRO.observe(pmph);
+pmfr.addEventListener('load',()=>{pmload.hidden=true});
+const openPm=()=>{lastF=document.activeElement;pmload.hidden=false;pmfr.src='prototype/app.html?'+Date.now()+'#nodemo';pm.hidden=false;document.documentElement.classList.add('lock');requestAnimationFrame(()=>{pm.classList.add('on');fitPm()});document.getElementById('pmx').focus()};
+const closePm=()=>{pm.classList.remove('on');document.documentElement.classList.remove('lock');setTimeout(()=>{pm.hidden=true;pmfr.src='about:blank'},still?0:260);if(lastF)lastF.focus()};
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',openPm));
+pm.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closePm));
+addEventListener('keydown',e=>{if(pm.hidden)return;if(e.key==='Escape')closePm();else if(e.key==='Tab'){const x=document.getElementById('pmx');e.preventDefault();(document.activeElement===x?pmfr:x).focus()}});
 
-const g=document.getElementById('gal');
-g.innerHTML=flow.map(([f,t,d])=>`<figure><div class="phone"><div class="hole"><img src="img/${f}.webp" alt="${t}: ${d.replace(/"/g,'&quot;')}" loading="lazy"></div><img class="frame" src="${F}" alt=""></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
-const bs=[...document.querySelectorAll('.gb')];
-const upd=()=>{bs[0].disabled=g.scrollLeft<8;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8};
-bs.forEach(b=>b.addEventListener('click',()=>g.scrollBy({left:+b.dataset.d*g.clientWidth*.8,behavior:still?'auto':'smooth'})));
-g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*320,behavior:still?'auto':'smooth'})}});
-g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+const outs=[['search','No ZIP handy?','Search by town'],['skip','Unsure of needs?','Skip them'],['clock','Just exploring?','That counts as an answer'],['card','Unsure how to pay?','Every agency stays']];
+document.getElementById('outs').innerHTML=outs.map(([i,b,s])=>`<li>${sv(i)}<div><b>${b}</b><span>${s}</span></div></li>`).join('');
 
-const live=document.getElementById('live'),fr=live.querySelector('iframe'),hole=live.querySelector('.hole');
-const fit=()=>{fr.style.transform=`scale(${hole.clientWidth/368})`};
-const ro=new ResizeObserver(fit);ro.observe(hole);fit();
-const io=new IntersectionObserver(e=>{try{fr.contentWindow.postMessage({c1:e[0].isIntersecting?'play':'pause'},'*')}catch(x){}},{threshold:.2});io.observe(fr);
-
-const still2=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!still2&&'IntersectionObserver' in window){
- const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- document.querySelectorAll('.hd,.trio>li,.rev,.bm,.bwant>div,.fnl,.flip,.stats>div,.opts>div,.chat .msg,.test,.prod,.ba article,.rem,.remres>div,.three article,.outs li,.split,.cmp,.faq,.end').forEach((el,i)=>{el.classList.add('fx');const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,4)*80+'ms';rio.observe(el)});
-}
-
-const nl=[...document.querySelectorAll('.nav nav a')];
-const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['flow','walls','fix','result','faq'].forEach(id=>{const el=document.getElementById(id);if(el)nio.observe(el)});
+const nl=[...document.querySelectorAll('.pnav .psec a')];
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+['research','flow','compare','try'].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
 }
 </script>
 </body>

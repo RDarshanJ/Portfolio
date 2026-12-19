@@ -291,7 +291,7 @@ button{font:inherit;color:inherit}
 #welcome.st-draw .dp-m2{transition:stroke-dashoffset .6s linear .5s}
 #welcome.st-draw .dp-m3{transition:stroke-dashoffset .4s cubic-bezier(.25,0,.3,1) 1.05s}
 #welcome.st-launch .wb-bot>*,#welcome.st-draw .wb-bot>*,#welcome.st-word .wb-bot>*,#welcome.st-open .wb-bot>*,#welcome.st-name .wb-bot>*{opacity:0;transform:translateY(18px)}
-#welcome.st-open @media (max-width:760px){.brand{transform:translate(calc(-50% - 60px),max(14px,env(safe-area-inset-top,0px))) scale(.38)}.wb-word{top:calc(max(14px,env(safe-area-inset-top,0px)) - 2px)}.wb-bot{padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}}
+@media (max-width:760px){.wb-bot{padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.wb-photo,.brand,.wb-bot>*,.wb-bg{transition:opacity .2s!important}}
 
 /* wordmark joins the logo once the photo is open */
@@ -303,7 +303,6 @@ button{font:inherit;color:inherit}
 /* logo rises straight up the centre line, then steps left as the name slides out of it */
 #welcome.st-open .brand{transform:translate(-50%,62px) scale(.38)}
 #welcome.st-name .brand{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-@media (max-width:760px){#welcome.st-open .brand{transform:translate(-50%,max(14px,env(safe-area-inset-top,0px))) scale(.38)}}
 
 /* question screens: content settles in after the slide, picks give a small response */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
