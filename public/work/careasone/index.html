@@ -617,13 +617,43 @@ button,input,select,textarea{font-family:inherit}
  .jobs{padding:4px 16px 0}
 }
 </style>
+<style id="nav-ux">
+/* Easy way home: back link with arrow, section chips on small screens, reading progress, back to top */
+.pnav .pback{gap:6px;padding:0 14px 0 10px;border-radius:999px;background:#f5f5f7;opacity:1!important;min-height:36px;font-weight:500;transition:background .2s}
+.pnav .pback:hover{background:#ebebef}
+.pnav .pback svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pnav .pback:hover svg{transform:translateX(-2px)}
+.pchips{display:none}
+@media(max-width:1000px){
+ .pchips{display:block;border-top:1px solid #e5e5ea}
+ .pchips-in{display:flex;gap:6px;list-style:none;margin:0;padding:8px 16px;overflow-x:auto;scrollbar-width:none;max-width:1200px}
+ .pchips-in::-webkit-scrollbar{display:none}
+ .pchips-in a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:#f5f5f7;font-size:14px;white-space:nowrap;color:#1c1d1b;text-decoration:none}
+ .pchips-in a[aria-current]{background:#1c1d1b;color:#fff}
+ html{scroll-padding-top:120px}
+}
+@media(max-width:480px){.pnav .pbtn{padding:0 12px;font-size:13px}.pnav .pright{gap:8px}}
+.pprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.pprog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--read,0));background:#1f4842}
+.pnav{position:sticky}
+.ptop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1c1d1b;color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.ptop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ptop.on{opacity:1;transform:none;pointer-events:auto}
+.ptop:focus-visible{outline:3px solid #1f4842;outline-offset:3px}
+html.lock .ptop{display:none}
+@media (prefers-reduced-motion:reduce){.ptop,.pnav .pback svg{transition:none}}
+</style>
 </head>
 <body>
 <header class="pnav"><div class="pnav-in">
   <a class="plogo" href="/" aria-label="Darshan Rabadiya, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1c1d1b"/><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45"/></svg><span>Darshan Rabadiya</span></a>
   <ul class="psec" aria-label="On this page"><li><a href="#research">The problem</a></li><li><a href="#flow">How it works</a></li><li><a href="#compare">Results</a></li><li><a href="#try">Prototype</a></li></ul>
-  <div class="pright"><a class="pback" href="/#work">All work</a><a class="pbtn" href="mailto:darshanrabadia18@gmail.com">Get in touch</a></div>
-</div></header>
+  <div class="pright"><a class="pback" href="/#work" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>All work</a><a class="pbtn" href="mailto:darshanrabadia18@gmail.com">Get in touch</a></div>
+</div>
+  <nav class="pchips" aria-label="Jump to a section"><ul class="pchips-in"><li><a href="#research">The problem</a></li><li><a href="#flow">How it works</a></li><li><a href="#compare">Results</a></li><li><a href="#try">Prototype</a></li></ul></nav>
+  <div class="pprog" aria-hidden="true"><i></i></div>
+</header>
+<a class="ptop" href="#top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></a>
 <main>
 <section class="hero w" id="top">
   <p class="for">CareAsOne · Product designer · Feb to Jun 2025</p>
@@ -938,6 +968,26 @@ document.getElementById('outs').innerHTML=outs.map(([i,b,s])=>`<li>${sv(i)}<div>
 const nl=[...document.querySelectorAll('.pnav .psec a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
 ['research','flow','compare','try'].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
+}
+</script>
+<script>
+{
+/* Back to work: return to the exact spot on the homepage when the visitor came from it */
+document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',e=>{
+ try{const r=document.referrer?new URL(document.referrer):null;
+  if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname==='/index.html')&&history.length>1){e.preventDefault();history.back()}}catch(x){}
+}));
+/* Reading progress and back-to-top */
+const bar=document.querySelector('.pprog'),top=document.querySelector('.ptop');let t=false;
+const upd=()=>{t=false;const h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY;
+ if(bar)bar.style.setProperty('--read',max>0?Math.min(1,y/max).toFixed(4):0);
+ if(top)top.classList.toggle('on',y>innerHeight*1.5)};
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+/* Section chips follow along on small screens */
+const chips=[...document.querySelectorAll('.pchips-in a')];
+if(chips.length){const ids=chips.map(a=>a.getAttribute('href').slice(1));
+ const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chips.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+ ids.forEach(id=>{const el=document.getElementById(id);if(el)ob.observe(el)})}
 }
 </script>
 </body>
