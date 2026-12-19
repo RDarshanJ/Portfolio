@@ -97,6 +97,7 @@ Reuse these before making anything new. A new component gets a line here.
 - Role is "Product Designer".
 - Contact email everywhere is darshanrabadia18@gmail.com.
 - Panels and bands use the neutral grays #f5f5f7 and #ebebef with #e5e5ea hairlines, never warm stone.
+- ASU Outreach Hub case study follows the same flow as CareAsOne: result-style headline, a laptop with phones that fan out on scroll, one summary card with the concept disclaimer, decisions with what was turned down, and the live concept in an overlay.
 
 ## Case study pages
 
