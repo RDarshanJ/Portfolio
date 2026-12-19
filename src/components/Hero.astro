@@ -27,9 +27,6 @@ const notes = [
         <span class="ln">{w.split('').map((c, ci) => <span class="ch" data-i={li * 8 + ci}>{c}</span>)}</span>
       ))}
     </h1>
-    {notes.map((n) => (
-      <p class:list={['note', n.pos]}><span class="dot" aria-hidden="true"></span><span class="line" aria-hidden="true"></span><span class="card"><small>{n.k}</small>{n.t}</span></p>
-    ))}
   </div>
 
   <div class="bottom">
@@ -138,6 +135,19 @@ const notes = [
 
 
   /* Smaller screens: notes drop below the type as a tidy list */
+  /* The type is a window onto the work: real screens pan slowly inside the letters */
+  .giant .ln {
+    background: url(/images/hero-strip.webp) 0 50% / auto 100% repeat-x;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    animation: pan 90s linear infinite;
+  }
+  .giant .ln:nth-child(2) { animation-direction: reverse; animation-duration: 110s; }
+  .giant:hover .ln { animation-play-state: paused; }
+  @keyframes pan { to { background-position: -5872px 50%; } }
+  @media (prefers-reduced-motion: reduce) { .giant .ln { animation: none; } }
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) { .giant .ln { color: var(--teal); -webkit-text-fill-color: var(--teal); } }
+  .hint { margin: 14px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+
   @media (max-width: 1100px) {
     .stage { display: flex; flex-direction: column; align-items: center; width: auto; }
     .note.n2, .note.n3, .note.n4 { display: none; }
