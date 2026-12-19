@@ -96,6 +96,7 @@ Reuse these before making anything new. A new component gets a line here.
 - Run all copy through the humanizer before it ships: no "not X but Y", no one-line dramatic closers, no "seamless", "robust", "delve", "pivotal", no dashes as connectors.
 - Role is "Product Designer".
 - Contact email everywhere is darshanrabadia18@gmail.com.
+- Panels and bands use the neutral grays #f5f5f7 and #ebebef with #e5e5ea hairlines, never warm stone.
 
 ## Case study pages
 
