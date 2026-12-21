@@ -60,6 +60,7 @@ Reuse these before making anything new. A new component gets a line here.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
 - `CaseBento`: three tiles for a case study on the homepage: live phone, overview, impact.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
+- `Experiments`: homepage section after the work. Grey band, three-up grid of white cards (4:5 stage, category pill, title, one line). Each stage plays the piece's own demo in a muted iframe (`#preview`), loaded only near the screen, still poster for reduced motion. The card opens the interactive version in a new tab. Pieces live in `public/experiments/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
 - `.pill`: gray, 28px tall, fully round. Used for categories.
 - `.btn`: 44px tall, fully round, 17px text.
@@ -129,3 +130,4 @@ Add a dated line whenever a rule above changes.
 
 - Homepage hero (Dec 2026): no callout cards or overlay text on the title. PRODUCT DESIGNER is filled with real screens from CareAsOne and ASU (public/images/hero-strip.webp, a teal duotone) that pan slowly; the two lines move in opposite directions, pause on hover, and stop for reduced motion. No availability pill above the title (he removed it). Below: intro, See my work / LinkedIn / Copy email, and one proof row.
 - ASU case study (Dec 2026): mockups and screens first, very little text. Text only guides: a heading and one short line per section. Order: hero laptop + fact strip, the idea (before/after), every page on every screen, three key screens (big shots, one line each), small ideas grid (title only), Unity design system with live components, try it. Removed the research table, persona voices, decision tables, mistakes and posting tables.
+- 2026-12-21: Experiments section added to the homepage (and the nav), starting with Refill. Very little text: a pill, a title and one line per card; the motion does the explaining.
