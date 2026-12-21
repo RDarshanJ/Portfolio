@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refill: scan to reorder</title>
 <meta name="claude:search" content="An interactive iPhone prototype for a pharmacy refill app called Refill. The camera reads a pill bottle label, flags the strength when glare makes it unclear, and you tilt the bottle until it reads clearly. Then you press and hold to order. A design engineering portfolio piece about safety-critical confirmation and AI confidence.">
@@ -466,7 +467,7 @@ const K = (() => {
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   const K = { get reduced() { return mq.matches; } };
   // #preview: device only, demo loops (used by the hub's live cards)
-  K.preview = location.hash === '#preview';
+  K.preview = true; // embed only: the phone, nothing else
   if (K.preview) document.documentElement.classList.add('preview');
   K.clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   K.lerp = (a, b, t) => a + (b - a) * t;

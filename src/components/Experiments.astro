@@ -1,6 +1,6 @@
 ---
-// Small interaction studies. Each card plays its own demo on a loop; open it to try it.
-// To add one: drop its folder in public/experiments/<slug>/ (index.html + poster.webp) and add a line below.
+// Small interaction studies, shown as the mockup only: each plays its own demo on a loop. No text, no extra page.
+// To add one: put its phone-only build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line below.
 const items = [
   { slug: 'refill', title: 'Refill', line: 'Scan a pill bottle, tilt off the glare, hold to reorder.', tag: 'Healthcare' },
 ];
@@ -9,21 +9,14 @@ const items = [
   <div class="wrap">
     <div class="head">
       <h1 id="exp-h">Experiments</h1>
-      <p>Small interaction studies. Each one plays itself.</p>
     </div>
     <ul class:list={["grid", { solo: items.length === 1 }]}>
       {items.map((x) => (
-        <li>
-          <a class="card go" href={`/experiments/${x.slug}/`} target="_blank" rel="noopener" aria-label={`${x.title}. Opens the interactive version in a new tab`}>
-            <div class="stage">
-              <img src={`/experiments/${x.slug}/poster.webp`} alt="" loading="lazy" width="760" height="950" />
-              <iframe data-src={`/experiments/${x.slug}/index.html#preview`} title={`${x.title} playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
-            </div>
-            <div class="txt">
-              <div class="tt"><h2>{x.title}</h2><span class="pill">{x.tag}</span></div>
-              <p>{x.line}</p>
-            </div>
-          </a>
+        <li class="card">
+          <div class="stage">
+            <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" />
+            <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
         </li>
       ))}
     </ul>
@@ -53,27 +46,16 @@ const items = [
   #experiments { background: #f5f5f7; padding: 140px 0 120px; min-height: 100vh; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 40px; }
   .head h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
-  .head p { margin: 0; color: var(--muted); font-size: 17px; }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .card { display: block; border-radius: 30px; background: #fff; overflow: hidden; transition: transform .4s var(--ease); }
-  .card:hover { transform: translateY(-3px); }
+  .card { border-radius: 30px; background: #fff; overflow: hidden; }
   .stage { position: relative; aspect-ratio: 4 / 5; background: #fff; }
-  .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; z-index: 1; }
   .stage img, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   .stage img { object-fit: contain; }
   .stage iframe { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .stage iframe:global(.on) { opacity: 1; }
-  .txt { padding: 4px 26px 26px; }
-  .tt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .txt .pill { background: #f5f5f7; border: 0; }
-  .txt h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-  .txt p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
-  /* media on top, words underneath, like a gallery; a lone experiment gets the full width */
+  /* mockups only; a lone experiment gets the full width */
   .solo { grid-template-columns: 1fr; }
   .solo .stage { aspect-ratio: 16 / 9; }
-  .solo .txt { padding: 6px 36px 34px; }
-  .solo .txt h2 { font-size: clamp(24px, 2.2vw, 30px); }
-  .solo .txt p { margin-top: 8px; font-size: 17px; }
-  @media (max-width: 760px) { .solo .stage { aspect-ratio: 4 / 5; } .solo .txt { padding: 4px 26px 26px; } .solo .txt h2 { font-size: 21px; } .solo .txt p { margin-top: 8px; font-size: 15px; } }
+  @media (max-width: 760px) { .solo .stage { aspect-ratio: 4 / 5; } }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>

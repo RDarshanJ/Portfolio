@@ -60,7 +60,7 @@ Reuse these before making anything new. A new component gets a line here.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
 - `CaseBento`: one card per case study on the homepage. The work on top (live phone or laptop on the soft blurred backdrop, shown whole so the prototype can be tapped), then one strip of words: category pills, the headline, a role · platform · year line, one number that matters (impact, or the first point) and "Read the case study". No second or third tile; the detail lives on the case study page.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
-- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav. Grey page, page title, then white cards with the mockup on top and the words underneath (title with its category pill beside it, one line). Never mockup and text side by side. Two across; a lone experiment spans the full width with a 16:9 stage. Each stage plays the piece's own demo in a muted iframe (`#preview`), loaded only near the screen, still poster for reduced motion. The card opens the interactive version in a new tab. Pieces live in `public/experiments/<slug>/`.
+- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav and footer. The page title, then the mockups only: white cards, each playing the piece's own demo on a loop (still poster for reduced motion, loaded only near the screen). No titles, pills, captions or links, and no separate page per piece. Each piece's phone-only build lives in `public/experiments/media/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
 - `.pill`: gray, 28px tall, fully round. Used for categories.
 - `.btn`: 44px tall, fully round, 17px text.
@@ -135,3 +135,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Nav redesigned around where people go: the three links stay visible on phones, the current page is marked, and Get in touch steps aside on phones (also on case study bars).
 - 2026-12-21: Phones get a menu button and full-screen menu again (his call). Experiments cards stack the mockup above the words.
 - 2026-12-21: Homepage case studies go from three tiles each (device, overview, impact) to one card each: work on top, one strip of words with a single number. Shorter to scan, about 40% less scrolling on phones.
+- 2026-12-21: Experiments show the mockups only. Removed the Refill page (/experiments/refill/) and all card text.
