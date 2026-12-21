@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CaseBento from '../components/CaseBento.astro';
-import Experiments from '../components/Experiments.astro';
 
 const work = (await getCollection('work', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
@@ -13,7 +12,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft))
   <section id="work" aria-label="Selected work">
     {work.map((entry, i) => <CaseBento entry={entry} flip={i % 2 === 1} />)}
   </section>
-  <Experiments />
 </Base>
 
 <style>

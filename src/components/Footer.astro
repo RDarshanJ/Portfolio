@@ -33,7 +33,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
         <figcaption>Arizona time</figcaption>
       </figure>
     </div>
-    <div class="cell"><p class="k">Work</p>{work.map((w) => <a href={w.data.caseStudyUrl ?? `/work/${w.id}`}>{w.data.client}</a>)}</div>
+    <div class="cell"><p class="k">Work</p>{work.map((w) => <a href={w.data.caseStudyUrl ?? `/work/${w.id}`}>{w.data.client}</a>)}<a href="/experiments/">Experiments</a></div>
     <div class="cell"><p class="k">Elsewhere</p><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${site.email}`}>Email</a></div>
     <div class="cell"><p class="k">Based in</p><span>Phoenix, Arizona</span><span class="muted"><time class="clock">&nbsp;</time></span></div>
   </div>

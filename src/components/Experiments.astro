@@ -8,7 +8,7 @@ const items = [
 <section id="experiments" aria-labelledby="exp-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="exp-h">Experiments</h2>
+      <h1 id="exp-h">Experiments</h1>
       <p>Small interaction studies. Each one plays itself.</p>
     </div>
     <ul class:list={["grid", { solo: items.length === 1 }]}>
@@ -20,8 +20,7 @@ const items = [
               <iframe data-src={`/experiments/${x.slug}/index.html#preview`} title={`${x.title} playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
             </div>
             <div class="txt">
-              <span class="pill">{x.tag}</span>
-              <h3>{x.title}</h3>
+              <div class="tt"><h2>{x.title}</h2><span class="pill">{x.tag}</span></div>
               <p>{x.line}</p>
             </div>
           </a>
@@ -51,9 +50,9 @@ const items = [
 </script>
 
 <style>
-  #experiments { background: #f5f5f7; padding: 10px 0 120px; }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 28px; }
-  .head h2 { font-size: clamp(28px, 2.7vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+  #experiments { background: #f5f5f7; padding: 140px 0 120px; min-height: 100vh; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .head h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
   .head p { margin: 0; color: var(--muted); font-size: 17px; }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .card { display: block; border-radius: 30px; background: #fff; overflow: hidden; transition: transform .4s var(--ease); }
@@ -65,17 +64,18 @@ const items = [
   .stage iframe { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .stage iframe:global(.on) { opacity: 1; }
   .txt { padding: 4px 26px 26px; }
+  .tt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .txt .pill { background: #f5f5f7; border: 0; }
-  .txt h3 { margin-top: 12px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
-  .txt p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .txt h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .txt p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
   /* one experiment so far: a wide card, phone left, words right */
   .solo { grid-template-columns: 1fr; }
   .solo .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; }
   .solo .stage { aspect-ratio: 4 / 5; }
   .solo .txt { padding: 40px 44px 44px; }
-  .solo .txt h3 { font-size: clamp(28px, 2.7vw, 36px); }
+  .solo .txt h2 { font-size: clamp(28px, 2.7vw, 36px); }
   .solo .txt p { font-size: 17px; max-width: 32ch; }
-  @media (max-width: 760px) { .solo .card { display: block; } .solo .txt { padding: 4px 26px 26px; } .solo .txt h3 { font-size: 21px; } .solo .txt p { font-size: 15px; } }
+  @media (max-width: 760px) { .solo .card { display: block; } .solo .txt { padding: 4px 26px 26px; } .solo .txt h2 { font-size: 21px; } .solo .txt p { font-size: 15px; } }
   @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 </style>
