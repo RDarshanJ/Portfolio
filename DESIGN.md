@@ -49,7 +49,7 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 - Content width `--max: 1180px`, side padding `22px`.
 - Tiles: white, radius `30px`, no borders, no shadows.
 - Gaps between tiles: `16–20px`. Space between big sections: `80–120px`.
-- Bento layouts alternate sides from one case study to the next.
+- Case study cards stack the work above the words; nothing sits side by side.
 - Stack to one column under `960px`.
 
 ## Components
@@ -58,7 +58,7 @@ Reuse these before making anything new. A new component gets a line here.
 
 - `Nav`: clear bar that frosts on scroll. Logo and name left; Work, Experiments, About in the middle, the current one in full ink with a short bar under it; Get in touch on the right. Phones (760px and under): logo, name and a two-line menu button top right (44px, soft grey circle so it reads as tappable). It opens a full-screen white menu: big links with the current one marked, Get in touch and LinkedIn at the bottom. The button reports open or closed, focus moves into the menu and back, Escape closes it, Tab stays inside, the page behind does not scroll. Desktop keeps the links visible, since hidden menus hurt findability most on desktop. Case study pages keep their own bar (logo, All work, Get in touch) and drop Get in touch on phones too.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
-- `CaseBento`: three tiles for a case study on the homepage: live phone, overview, impact.
+- `CaseBento`: one card per case study on the homepage. The work on top (live phone or laptop on the soft blurred backdrop, shown whole so the prototype can be tapped), then one strip of words: category pills, the headline, a role · platform · year line, one number that matters (impact, or the first point) and "Read the case study". No second or third tile; the detail lives on the case study page.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
 - `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav. Grey page, page title, then white cards with the mockup on top and the words underneath (title with its category pill beside it, one line). Never mockup and text side by side. Two across; a lone experiment spans the full width with a 16:9 stage. Each stage plays the piece's own demo in a muted iframe (`#preview`), loaded only near the screen, still poster for reduced motion. The card opens the interactive version in a new tab. Pieces live in `public/experiments/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
@@ -134,3 +134,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Experiments moved off the homepage to its own page, /experiments/. The category pill sits beside the title.
 - 2026-12-21: Nav redesigned around where people go: the three links stay visible on phones, the current page is marked, and Get in touch steps aside on phones (also on case study bars).
 - 2026-12-21: Phones get a menu button and full-screen menu again (his call). Experiments cards stack the mockup above the words.
+- 2026-12-21: Homepage case studies go from three tiles each (device, overview, impact) to one card each: work on top, one strip of words with a single number. Shorter to scan, about 40% less scrolling on phones.

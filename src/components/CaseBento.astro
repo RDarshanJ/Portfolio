@@ -1,5 +1,5 @@
 ---
-// One case study on the homepage: the phone tile, the overview tile and the impact tile.
+// One case study on the homepage: one card. The work on top, one strip of words underneath.
 // Every field comes from a file in src/content/work/.
 import type { CollectionEntry } from 'astro:content';
 import Phone from './Phone.astro';
@@ -7,16 +7,19 @@ import Laptop from './Laptop.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
-  flip?: boolean;  // put the phone on the right
+  flip?: boolean;  // kept so older calls still work; the card no longer mirrors
 }
 const { entry, flip = false } = Astro.props;
 const d = entry.data;
 const href = d.caseStudyUrl ?? `/work/${entry.id}/`;
 const external = Boolean(d.caseStudyUrl && /^https?:/.test(d.caseStudyUrl));
 const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
+// one number per project: the impact, or the first of its points
+const stat = d.impact ?? d.points?.[0];
 ---
-<article class:list={['bento', { flip, wide: d.device === 'laptop' }]} id={entry.id} aria-label={d.client}>
-  <div class="tile t-phone" style={d.backdrop ? `--bd:url("${d.backdrop}")` : undefined}>
+<article class:list={['case', { wide: d.device === 'laptop' }]} id={entry.id} aria-label={d.client}>
+  <!-- the work first: the live prototype or the screens, on a soft blurred backdrop -->
+  <div class="t-phone stage" style={d.backdrop ? `--bd:url("${d.backdrop}")` : undefined}>
     <a class="tile-link go" href={href} {...linkAttrs} aria-label={`Read the ${d.client} case study`}></a>
     {d.prototype && (
       <div class="phone-top">
@@ -35,126 +38,81 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
       : <Phone prototype={d.prototype} screen={d.screen} screens={d.screens} alt={`${d.client} screen`} />}
   </div>
 
-  <a class="tile t-over go" href={href} {...linkAttrs}>
-    <ul class="tags" aria-label="Category">
-      {d.tags.map((t) => <li class="pill">{t}</li>)}
-    </ul>
-    <h3>{d.title}</h3>
-    {d.summary && <p class="sum">{d.summary}</p>}
-    <dl class="meta">
-      <div><dt>Role</dt><dd>{d.role}</dd></div>
-      <div><dt>Platform</dt><dd>{d.platform}</dd></div>
-      <div><dt>Year</dt><dd>{d.year}</dd></div>
-    </dl>
+  <!-- then one strip of words: what it is, what I did, the one number that matters -->
+  <a class="info go" href={href} {...linkAttrs}>
+    <div class="what">
+      <ul class="tags" aria-label="Category">{d.tags.map((t) => <li class="pill">{t}</li>)}</ul>
+      <h3>{d.title}</h3>
+      <p class="meta">{d.role} · {d.platform} · {d.year}</p>
+    </div>
+    {stat && (
+      <div class:list={["stat", { long: stat.value.length > 5 }]}>
+        <b>{stat.value}</b>
+        <span>{stat.label}</span>
+      </div>
+    )}
+    <span class="more">Read the case study <span aria-hidden="true">›</span></span>
   </a>
-
-  {d.points ? (
-    <a class="tile t-impact t-points go" href={href} {...linkAttrs} aria-label={`${d.pointsTitle ?? 'Highlights'}. Read the ${d.client} case study`}>
-      {d.pointsTitle && <p class="pt">{d.pointsTitle}</p>}
-      <ul class="pts">
-        {d.points.map((p) => <li><b>{p.value}</b><span>{p.label}</span></li>)}
-      </ul>
-      {d.note && <span class="note">{d.note}</span>}
-    </a>
-  ) : d.impact && (
-    <a class="tile t-impact go" href={href} {...linkAttrs} aria-label={`Impact: ${d.impact.value} ${d.impact.label}. Read the ${d.client} case study`}>
-      <div class="headline"><b>{d.impact.value}</b><span>{d.impact.label}</span></div>
-      {d.before && d.after && (
-        <div class="delta">
-          <div class="nums">
-            <div><small>Before</small><b>{d.before.value}</b><em>{d.before.label}</em></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div><small>After</small><b>{d.after.value}</b><em>{d.after.label}</em></div>
-          </div>
-          {d.note && <span class="note">{d.note}</span>}
-        </div>
-      )}
-    </a>
-  )}
 </article>
 
 <style>
-  /* Same layout as before, in the site's own type and colours */
-  .bento {
+  /* One card per case study. Research on how portfolios get reviewed: the first pass is a scan,
+     so the work leads and the words stay to a title, a role line and one number. */
+  .case {
     --muted: #74726c; --link: #2f6b5c; --text: #1c1d1b;
     font-family: var(--sans); letter-spacing: -.011em; color: var(--text);
     max-width: 1200px; margin: 40px auto 0; padding: 0 22px;
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px;
   }
-  .tile { position: relative; border-radius: 30px; overflow: hidden; background: #fff; isolation: isolate; }
-  .tile-link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
-  a.tile { transition: transform .4s var(--ease); }
-  a.tile:hover { transform: scale(1.008); }
-
-  /* Phone tile */
-  .t-phone { grid-column: 1 / 8; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 20px; min-height: 820px; }
-  .t-phone :global(.device) { height: 700px; }
-  .t-phone::before {
+  .case > * { position: relative; }
+  .stage, .info { background: #fff; }
+  .stage { border-radius: 30px 30px 0 0; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 0; }
+  .stage::before {
     content: ""; position: absolute; inset: -30px; z-index: -1;
     background: var(--bd, url("/images/studio/case-backdrop.webp")) center / cover no-repeat;
     filter: blur(16px) saturate(1.1);
   }
-  .t-phone > *:not(.tile-link) { position: relative; z-index: 1; }
-  .t-phone .pill, .t-phone .status { background: rgba(255, 255, 255, .9); }
-  .t-phone .status { padding: 5px 12px; border-radius: 999px; color: var(--text); }
+  .stage > *:not(.tile-link) { position: relative; z-index: 1; }
+  .tile-link { position: absolute; inset: 0; z-index: 0; }
+  .stage :global(.device) { height: 580px; margin-bottom: 26px; }   /* whole phone shows: it is a live prototype people tap */
+  .wide .stage :global(.laptop) { width: 74%; max-width: 900px; margin: 30px 0 32px; }
   .phone-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; pointer-events: none; }
+  .stage .pill, .stage .status { background: rgba(255, 255, 255, .9); }
+  .stage .status { padding: 5px 12px; border-radius: 999px; color: var(--text); }
   .live { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .25); }
   .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin: 0; }
   .replay { all: unset; pointer-events: auto; cursor: pointer; color: var(--link); font-weight: 500; min-height: 32px; display: inline-flex; align-items: center; }
   .replay[hidden] { display: none; }
   .replay:hover { text-decoration: underline; }
-
-  /* Overview tile */
-  .t-over { grid-column: 8 / -1; grid-row: 1; padding: 30px 32px; display: flex; flex-direction: column; }
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  h3 { font-family: inherit; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.1; font-weight: 500; letter-spacing: -.035em; margin: 18px 0 24px; }
-  .sum { margin: -8px 0 24px; font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 44ch; }
-  .meta { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: 16px; margin: auto 0 0; padding-top: 22px; border-top: 1px solid #e8e8ed; }
-  .meta dt { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-  .meta dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
-
-  /* Impact tile */
-  .t-impact { grid-column: 8 / -1; grid-row: 2; padding: 30px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #000; color: #f5f5f7; }
-  .headline b { display: block; font-size: clamp(68px, 6.4vw, 92px); line-height: .9; font-weight: 600; letter-spacing: -.05em; margin-top: 12px; }
-  .headline span { display: block; font-size: 17px; color: #d2d2d7; margin-top: 10px; }
-  .delta { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .nums { display: flex; align-items: flex-end; gap: 22px; }
-  .nums small { display: block; font-size: 12px; color: #86868b; margin-bottom: 4px; }
-  .nums b { display: block; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
-  .nums div:first-child b { color: #6e6e73; }
-  .nums em { display: block; font-style: normal; font-size: 14px; color: #d2d2d7; margin-top: 6px; }
-  .arrow { font-size: 24px; color: #6e6e73; padding-bottom: 30px; }
-  .note { display: block; font-size: 15px; color: #86868b; margin-top: 18px; }
-
-  /* Points variant: the few things that matter most for this project */
-  .pt { margin: 0; font-size: 14px; font-weight: 600; color: #86868b; }
-  .pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
-  .pts b { display: block; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
-  .pts span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; color: #d2d2d7; }
-  .t-points .note { margin-top: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); }
   .golive { pointer-events: auto; text-decoration: none; color: var(--link) !important; font-weight: 500; }
   .golive:hover { text-decoration: underline; }
 
-  /* Mirrored layout for every other case study */
-  .flip .t-phone { grid-column: 6 / -1; }
-  .flip .t-over, .flip .t-impact { grid-column: 1 / 6; }
-
-  /* Laptop case studies: the screen gets the full width, the story sits underneath */
-  .wide .t-phone, .wide.flip .t-phone { grid-column: 1 / -1; grid-row: 1; min-height: 0; padding: 22px 22px 30px; overflow: hidden; }
-  .wide .t-phone :global(.laptop) { width: 82%; max-width: 960px; margin: 34px 0 0; }
-  .wide .t-over, .wide.flip .t-over { grid-column: 1 / 7; grid-row: 2; }
-  .wide .t-impact, .wide.flip .t-impact { grid-column: 7 / -1; grid-row: 2; }
-
-  @media (max-width: 960px) {
-    .t-phone :global(.device) { height: min(600px, 150vw); }
-    .wide .t-phone :global(.laptop) { width: 100%; margin: 20px 0 0; }
-    .wide .t-phone { padding-bottom: 22px; }
-    .bento { grid-template-columns: minmax(0, 1fr); }
-    .tile, .flip .tile { grid-column: 1 !important; grid-row: auto !important; }
-    .t-over { order: -1; }
-    .t-phone { min-height: 0; }
+  .info {
+    z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what stat" "more stat";
+    gap: 6px 40px; align-items: end; padding: 30px 34px 30px; border-radius: 0 0 30px 30px;
+    box-shadow: 0 -1px 0 #ebebef;
   }
-  .bento :global(.pill) { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: #f5f5f7; font-size: 13px; font-weight: 500; color: #1d1d1f; }
+  .what { grid-area: what; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  h3 { font-family: inherit; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; margin: 16px 0 8px; max-width: 22ch; }
+  .meta { margin: 0; font-size: 15px; color: var(--muted); }
+  .stat { grid-area: stat; text-align: right; max-width: 260px; }
+  .stat b { display: block; font-size: clamp(52px, 5vw, 72px); line-height: .9; font-weight: 600; letter-spacing: -.05em; }
+  .stat.long b { font-size: clamp(36px, 3.2vw, 46px); white-space: nowrap; letter-spacing: -.035em; }
+  .stat span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.35; color: var(--muted); }
+  .more { grid-area: more; margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--link); }
+  .info:hover .more { text-decoration: underline; }
+  .case :global(.pill) { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: #f5f5f7; font-size: 13px; font-weight: 500; color: #1d1d1f; }
+
+  @media (max-width: 760px) {
+    .stage { padding: 16px 16px 0; }
+    .stage :global(.device) { height: min(520px, 130vw); margin-bottom: 18px; }
+    .wide .stage :global(.laptop) { width: 100%; margin: 20px 0 20px; }
+    .info { grid-template-columns: 1fr; grid-template-areas: "what" "stat" "more"; gap: 18px; padding: 24px 22px 24px; }
+    .stat { text-align: left; max-width: none; padding-top: 16px; border-top: 1px solid #ebebef; }
+    .stat b, .stat.long b { font-size: 40px; white-space: nowrap; }
+    .stat span { margin-top: 8px; }
+    .more { margin-top: 0; }
+  }
 </style>
 
 <script>
@@ -164,7 +122,7 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
     if (typeof d.demo !== 'boolean') return;
     document.querySelectorAll<HTMLIFrameElement>('iframe.proto').forEach((frame) => {
       if (e.source !== frame.contentWindow) return;
-      const tile = frame.closest('.t-phone');
+      const tile = frame.closest('.stage');
       const text = tile?.querySelector('.status-text');
       const replay = tile?.querySelector<HTMLButtonElement>('.replay');
       if (!text || !replay) return;
@@ -174,7 +132,7 @@ const linkAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
   });
   document.querySelectorAll<HTMLButtonElement>('.replay').forEach((btn) => {
     btn.addEventListener('click', () => {
-      btn.closest('.t-phone')?.querySelector<HTMLIFrameElement>('iframe.proto')?.contentWindow?.location.reload();
+      btn.closest('.stage')?.querySelector<HTMLIFrameElement>('iframe.proto')?.contentWindow?.location.reload();
     });
   });
 </script>
