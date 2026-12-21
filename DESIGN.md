@@ -56,7 +56,7 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 
 Reuse these before making anything new. A new component gets a line here.
 
-- `Nav`: frosted sticky bar. Logo, Work, About, blue Contact pill.
+- `Nav`: clear bar that frosts on scroll. Logo and name left; Work, Experiments, About in the middle, the current one in full ink with a short bar under it; Get in touch on the right. Phones (760px and under): the mark plus the three links, no contact button and no menu button, since email and LinkedIn are in the footer under About. Case study pages keep their own bar (logo, All work, Get in touch) and drop Get in touch on phones too.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
 - `CaseBento`: three tiles for a case study on the homepage: live phone, overview, impact.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
@@ -132,3 +132,4 @@ Add a dated line whenever a rule above changes.
 - ASU case study (Dec 2026): mockups and screens first, very little text. Text only guides: a heading and one short line per section. Order: hero laptop + fact strip, the idea (before/after), every page on every screen, three key screens (big shots, one line each), small ideas grid (title only), Unity design system with live components, try it. Removed the research table, persona voices, decision tables, mistakes and posting tables.
 - 2026-12-21: Experiments section added to the homepage (and the nav), starting with Refill. Very little text: a pill, a title and one line per card; the motion does the explaining.
 - 2026-12-21: Experiments moved off the homepage to its own page, /experiments/. The category pill sits beside the title.
+- 2026-12-21: Nav redesigned around where people go: the three links stay visible on phones, the current page is marked, and Get in touch steps aside on phones (also on case study bars).
