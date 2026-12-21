@@ -56,11 +56,11 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 
 Reuse these before making anything new. A new component gets a line here.
 
-- `Nav`: clear bar that frosts on scroll. Logo and name left; Work, Experiments, About in the middle, the current one in full ink with a short bar under it; Get in touch on the right. Phones (760px and under): the mark plus the three links, no contact button and no menu button, since email and LinkedIn are in the footer under About. Case study pages keep their own bar (logo, All work, Get in touch) and drop Get in touch on phones too.
+- `Nav`: clear bar that frosts on scroll. Logo and name left; Work, Experiments, About in the middle, the current one in full ink with a short bar under it; Get in touch on the right. Phones (760px and under): logo, name and a two-line menu button top right (44px, soft grey circle so it reads as tappable). It opens a full-screen white menu: big links with the current one marked, Get in touch and LinkedIn at the bottom. The button reports open or closed, focus moves into the menu and back, Escape closes it, Tab stays inside, the page behind does not scroll. Desktop keeps the links visible, since hidden menus hurt findability most on desktop. Case study pages keep their own bar (logo, All work, Get in touch) and drop Get in touch on phones too.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
 - `CaseBento`: three tiles for a case study on the homepage: live phone, overview, impact.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
-- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav. Grey page, page title, three-up grid of white cards (4:5 stage, title with its category pill beside it, one line). Each stage plays the piece's own demo in a muted iframe (`#preview`), loaded only near the screen, still poster for reduced motion. The card opens the interactive version in a new tab. Pieces live in `public/experiments/<slug>/`.
+- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav. Grey page, page title, then white cards with the mockup on top and the words underneath (title with its category pill beside it, one line). Never mockup and text side by side. Two across; a lone experiment spans the full width with a 16:9 stage. Each stage plays the piece's own demo in a muted iframe (`#preview`), loaded only near the screen, still poster for reduced motion. The card opens the interactive version in a new tab. Pieces live in `public/experiments/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
 - `.pill`: gray, 28px tall, fully round. Used for categories.
 - `.btn`: 44px tall, fully round, 17px text.
@@ -133,3 +133,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Experiments section added to the homepage (and the nav), starting with Refill. Very little text: a pill, a title and one line per card; the motion does the explaining.
 - 2026-12-21: Experiments moved off the homepage to its own page, /experiments/. The category pill sits beside the title.
 - 2026-12-21: Nav redesigned around where people go: the three links stay visible on phones, the current page is marked, and Get in touch steps aside on phones (also on case study bars).
+- 2026-12-21: Phones get a menu button and full-screen menu again (his call). Experiments cards stack the mockup above the words.

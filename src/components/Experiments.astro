@@ -54,13 +54,13 @@ const items = [
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 40px; }
   .head h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
   .head p { margin: 0; color: var(--muted); font-size: 17px; }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .card { display: block; border-radius: 30px; background: #fff; overflow: hidden; transition: transform .4s var(--ease); }
   .card:hover { transform: translateY(-3px); }
   .stage { position: relative; aspect-ratio: 4 / 5; background: #fff; }
   .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; z-index: 1; }
   .stage img, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  .stage img { object-fit: cover; }
+  .stage img { object-fit: contain; }
   .stage iframe { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .stage iframe:global(.on) { opacity: 1; }
   .txt { padding: 4px 26px 26px; }
@@ -68,14 +68,12 @@ const items = [
   .txt .pill { background: #f5f5f7; border: 0; }
   .txt h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
   .txt p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
-  /* one experiment so far: a wide card, phone left, words right */
+  /* media on top, words underneath, like a gallery; a lone experiment gets the full width */
   .solo { grid-template-columns: 1fr; }
-  .solo .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; }
-  .solo .stage { aspect-ratio: 4 / 5; }
-  .solo .txt { padding: 40px 44px 44px; }
-  .solo .txt h2 { font-size: clamp(28px, 2.7vw, 36px); }
-  .solo .txt p { font-size: 17px; max-width: 32ch; }
-  @media (max-width: 760px) { .solo .card { display: block; } .solo .txt { padding: 4px 26px 26px; } .solo .txt h2 { font-size: 21px; } .solo .txt p { font-size: 15px; } }
-  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .solo .stage { aspect-ratio: 16 / 9; }
+  .solo .txt { padding: 6px 36px 34px; }
+  .solo .txt h2 { font-size: clamp(24px, 2.2vw, 30px); }
+  .solo .txt p { margin-top: 8px; font-size: 17px; }
+  @media (max-width: 760px) { .solo .stage { aspect-ratio: 4 / 5; } .solo .txt { padding: 4px 26px 26px; } .solo .txt h2 { font-size: 21px; } .solo .txt p { margin-top: 8px; font-size: 15px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>
