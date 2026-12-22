@@ -1,0 +1,6 @@
+// Public IDs. They are visible in every visitor's browser by design, so they are safe to keep here.
+// Leave one empty to switch that tool off.
+export const analytics = {
+  ga: 'G-TFTXFLSVJP',       // Google Analytics measurement ID, G-...
+  posthog: 'phc_CQxvEt8zMV79i4Mz66AitEvf5XscHtWV4Td6sp3xhdAr',  // PostHog project token, phc_...
+};

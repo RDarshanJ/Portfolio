@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Privacy · Darshan Rabadiya" description="What this site counts, and how to turn it off.">
+  <article class="privacy">
+    <h1>Privacy</h1>
+    <p>I use Google Analytics and PostHog to see which work people read and where they stop.</p>
+    <h2>What gets counted</h2>
+    <p>Pages, clicks, scrolling, your device type, your rough location and the site you came from. PostHog can also replay a visit on this site, so I can find confusing parts. Anything typed into a form is hidden in replays.</p>
+    <p>Both tools save a random ID in your browser to recognize a repeat visit. I don't collect your name or email, run ads or sell data.</p>
+    <h2>Your choice</h2>
+    <p>In Europe, nothing is counted unless you accept. Everywhere else you can turn it off here. If your browser sends a Global Privacy Control signal, nothing is counted.</p>
+    <p class="state" data-visit-state aria-live="polite"></p>
+    <button class="btn outline" type="button" data-visit-switch hidden>Stop counting my visits</button>
+    <h2>Questions</h2>
+    <p>Email me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .privacy { max-width: 680px; margin: 0 auto; padding: 140px 22px 0; font-size: 18px; line-height: 1.6; }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; margin-bottom: 24px; }
+  h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  .privacy p a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .state { font-weight: 500; }
+  .btn[hidden] { display: none; }
+</style>

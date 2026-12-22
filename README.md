@@ -78,6 +78,12 @@ Every version of the site stays in the GitHub history, so nothing is ever lost.
 
 The free Hobby plan is for personal, non-commercial sites, which a portfolio is.
 
+## Analytics
+
+Google Analytics and PostHog run from one script, `src/analytics/client.js`, served as `/site.js`.
+Events, tracked links and settings are in [docs/ANALYTICS.md](docs/ANALYTICS.md).
+A standalone page in `public/` needs `<script defer src="/site.js"></script>` in its head. Prototypes and experiments don't.
+
 ## Notes
 
 - The CareAsOne prototype in `public/prototypes/careasone-family/` is a copy of the Onboarding v2 prototype with
