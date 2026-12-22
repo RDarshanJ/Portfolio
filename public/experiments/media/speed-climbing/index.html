@@ -2,84 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <style>html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speed climbing poster</title>
 <style>
 @font-face{font-family:"League Gothic";src:url(gothic.woff2) format("woff2");font-stretch:75% 100%}
 @font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
-@font-face{font-family:"Martian Mono";src:url(mono.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%}
-html,body{margin:0;height:100%;background:#fff;overflow:hidden}
-#frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.10),0 18px 40px -12px rgba(0,0,0,.28)}
-.paint{background-image:url(paint.webp);background-size:1024px 1536px;background-origin:border-box;background-clip:text;-webkit-background-clip:text;color:transparent}
+html,body{margin:0;height:100%;background:#c4200f;overflow:hidden}
+/* Two layouts, both edge to edge: 4:5 for a half card or phone, 16:9 for a full row. */
+#p{position:absolute;left:50%;top:50%;width:1024px;height:1280px;transform-origin:0 0;overflow:hidden;background:url(tall.webp) 0 0/100% 100%;color:#f7ece2;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.01em}
+#p>*{position:absolute;margin:0}
+#num{inset:0;background:url(tall-paint.webp) 0 0/1024px 1280px;background-origin:border-box;-webkit-background-clip:text;background-clip:text;color:transparent;font:400 1290px/1290px "League Gothic",sans-serif;letter-spacing:-20px;white-space:nowrap;box-sizing:border-box;padding:0 0 0 30px;text-indent:0}
+#num span{position:relative;top:var(--ny,-36px)}
+#her{left:171px;top:0;width:853px;height:1280px}
+h1{left:48px;top:44px;font-size:40px;line-height:44px}
+h1 br{display:none}
+#time{right:84px;bottom:52px;text-align:right}
+#clock{font-size:112px;line-height:100px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#time p{margin:10px 0 0;font-size:34px;line-height:38px}
+#rule{right:36px;top:52px;width:24px;height:1176px}
+@media (min-aspect-ratio:5/4){
+  #p{width:1600px;height:900px;background-image:url(wide.webp)}
+  #num{background-image:url(wide-paint.webp);background-size:1600px 900px;font-size:1130px;line-height:1130px;letter-spacing:-17px;padding-left:66px;--ny:-117px}
+  #her{left:330px;top:-245px;width:850px;height:1275px}
+  h1{left:1184px;top:50px;font-size:36px;line-height:42px}
+  h1 br{display:inline}
+  #time{left:1184px;right:auto;bottom:52px;text-align:left}
+  #clock{font-size:136px;line-height:112px;margin-left:-4px}
+  #time p{margin-top:12px;font-size:27px;line-height:32px;white-space:nowrap}
+  #rule{right:50px;top:56px;width:24px;height:788px}
+}
 </style>
 </head>
 <body>
-<div id="frame">
-<div id="poster" style="position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 1024px; height: 1536px; overflow: hidden; background: #c4200f; color: #f7ece2; font-family: 'Martian Mono', monospace; font-stretch: 75%; font-weight: 500; font-size: 13px; line-height: 20px; text-transform: uppercase">
-<img src="wall.webp" alt="A speed climber in black leaping up a red wall, seen from below" style="position: absolute; left: 0; top: 0; width: 1024px; height: 1536px">
-<div id="num" class="paint" style="position: absolute; left: 0; top: 0; width: 1024px; height: 1536px; box-sizing: border-box; padding: 60px 0 0 26px; font-family: 'League Gothic', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 1440px; line-height: 1190px; letter-spacing: -22px; white-space: nowrap">15</div>
-<img src="climber.webp" alt="" style="position: absolute; left: 0; top: 0; width: 1024px; height: 1536px">
-
-<h1 style="position: absolute; left: 44px; top: 40px; margin: 0; font-family: Archivo, sans-serif; font-stretch: 100%; font-weight: 800; font-size: 34px; line-height: 34px; letter-spacing: -0.4px">Speed climbing</h1>
-<div style="position: absolute; left: 380px; top: 43px; width: 258px; display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between"><span>Wall</span><span>15 m high, 3 m a lane</span></div>
-<div style="display: flex; justify-content: space-between"><span>Holds</span><span>20 hand, 11 foot</span></div>
-</div>
-
-<div style="position: absolute; left: 44px; top: 1208px; width: 220px">
-<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; line-height: 34px; letter-spacing: -0.4px">Metres,<br>straight up</div>
-</div>
-
-<svg aria-hidden="true" style="position: absolute; left: 0; top: 0" width="1024" height="1536" viewBox="0 0 1024 1536" fill="none" stroke="#f7ece2" stroke-width="1.5">
-<path d="M990 44V1492"></path>
-<path d="M990 44h-22M990 1492h-22M990 1009.3h-22M990 526.7h-22" stroke-width="3"></path>
-<path d="M990 140.5h-11M990 237.1h-11M990 333.6h-11M990 430.1h-11M990 623.2h-11M990 719.7h-11M990 816.3h-11M990 912.8h-11M990 1105.9h-11M990 1202.4h-11M990 1298.9h-11M990 1395.5h-11"></path>
-<path d="M902 372h38v38M940 456v38h-38M862 494h-38v-38M824 410v-38h38"></path>
-<path d="M824 433H776L748 405H556"></path>
-<path d="M800 1492V1336M800 1492L813.6 1336"></path>
-<path d="M800 1336V1308" stroke-dasharray="3 4"></path>
-<path d="M776 1492h62"></path>
-<path d="M534 1357H706M534 1397H664M534 1437H661" stroke-width="7"></path>
-<path id="bar" d="M534 1477H659" stroke-width="7"></path>
-<path id="mark" d="M986 44l-24-9v18z" fill="#f7ece2" stroke="none"></path>
-</svg>
-<div style="position: absolute; left: 936px; top: 1482px">0</div>
-<div style="position: absolute; left: 936px; top: 999px">5</div>
-<div style="position: absolute; left: 930px; top: 517px">10</div>
-<div style="position: absolute; left: 930px; top: 34px">15</div>
-<div style="position: absolute; left: 836px; top: 1354px; width: 100px">Leans out<br>5° past<br>vertical</div>
-
-<div style="position: absolute; left: 566px; top: 382px; width: 180px">Same route</div>
-<div style="position: absolute; left: 566px; top: 410px; width: 180px">worldwide</div>
-<div style="position: absolute; left: 484px; top: 1222px; width: 270px">
-<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; line-height: 38px; letter-spacing: -0.4px; text-transform: none; font-variant-numeric: tabular-nums"><span id="clock">4.54</span> s</div>
-<div>Men's world record,<br>Wujiang, 10 May 2026</div>
-</div>
-<div style="position: absolute; left: 484px; top: 1347px; display: flex; flex-direction: column; gap: 20px"><span>2011</span><span>2024</span><span>2025</span><span>2026</span></div>
-<div style="position: absolute; left: 718px; top: 1347px; display: flex; flex-direction: column; gap: 20px"><span>6.26</span><span>4.74</span><span>4.64</span><span>4.54</span></div>
-</div>
+<div id="p">
+  <div id="num" aria-hidden="true"><span>15</span></div>
+  <img id="her" src="climber.webp" alt="">
+  <h1>Speed climbing, <br>15 metres</h1>
+  <div id="time"><div><span id="clock">4.54</span></div><p>seconds. Men's record</p></div>
+  <svg id="rule" aria-hidden="true" viewBox="0 0 24 1000" preserveAspectRatio="none" fill="none" stroke="#f7ece2"><path id="ticks" vector-effect="non-scaling-stroke" stroke-width="3"></path></svg>
+  <svg id="mark" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path d="M30 15 2 3v24z" fill="#f7ece2"></path></svg>
 </div>
 <script>
 // The 15 is painted up the wall in 4.54 s, the men's record for the real 15 m, then the poster holds.
 const $ = (i) => document.getElementById(i);
-const frame = $('frame'), poster = $('poster'), num = $('num'), clock = $('clock'), bar = $('bar'), mark = $('mark');
+const poster = $('p'), num = $('num'), clock = $('clock'), mark = $('mark'), rule = $('rule');
+$('ticks').setAttribute('d', 'M23 0V1000' + Array.from({ length: 16 }, (_, i) => `M23 ${i * 1000 / 15}H${i % 5 ? 13 : 1}`).join(''));
+let last = [1, 1], box;
 function fit() {
-  const h = Math.min(innerHeight * .88, innerWidth * .88 * 1.5), w = h / 1.5;
-  frame.style.width = w + 'px'; frame.style.height = h + 'px'; poster.style.transform = `scale(${w / 1024})`;
+  const c = getComputedStyle(rule), n = (k) => parseFloat(c[k]);
+  box = { top: n('top'), height: n('height'), left: poster.offsetWidth - n('right') - n('width') };
+  const s = Math.max(innerWidth / poster.offsetWidth, innerHeight / poster.offsetHeight);
+  poster.style.transform = `scale(${s}) translate(-50%,-50%)`; draw(...last);
+}
+const WAIT = 500, RUN = 4540, HOLD = 5200, OUT = 500, ALL = WAIT + RUN + HOLD + OUT;
+function draw(p, o) {
+  last = [p, o];
+  const y = box.top + box.height * (1 - p);        // 0 m to 15 m on the ruler
+  num.style.clipPath = `inset(${p >= 1 ? 0 : y}px 0 0 0)`; num.style.opacity = o;
+  mark.style.transform = `translate(${box.left - 34}px,${y - 15}px)`;
+  clock.textContent = (4.54 * p).toFixed(2);
 }
 addEventListener('resize', fit); fit();
-const RUN = 4540, HOLD = 5200, OUT = 500, WAIT = 500, ALL = WAIT + RUN + HOLD + OUT;
-function draw(p, o) {
-  const y = 1492 - 1448 * p;                       // 0 m to 15 m on the ruler
-  num.style.clipPath = `inset(${y}px 0 0 0)`; num.style.opacity = o;
-  mark.setAttribute('transform', `translate(0 ${y - 44})`);
-  clock.textContent = (4.54 * p).toFixed(2);
-  bar.setAttribute('d', `M534 1477H${534 + 125 * p}`);
-}
-if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash === '#still') draw(1, 1);
-else document.fonts.ready.then(() => {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#still') document.fonts.ready.then(() => {
   let t0;
   requestAnimationFrame(function tick(t) {
     t0 ??= t; const c = (t - t0) % ALL;

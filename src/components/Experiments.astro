@@ -1,6 +1,7 @@
 ---
 // Small interaction studies, grouped by the kind of work so people can jump to what they are hiring for.
 // Each card is the mockup playing its own demo on a loop, with one pill for its field. No other text, no extra page.
+// A piece with a 16:9 layout too gets wide: true and a poster-wide.webp, used when it has the full row to itself.
 // To add one: put its build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line to its group.
 const groups = [
   { id: 'apps', name: 'Mobile apps', items: [
@@ -12,7 +13,7 @@ const groups = [
     { slug: 'downpour', field: 'Retail', title: 'Downpour rain jackets: tapping a swatch runs a new colour down the coat in the rain' },
   ] },
   { id: 'posters', name: 'Posters', items: [
-    { slug: 'speed-climbing', field: 'Sport', title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15' },
+    { slug: 'speed-climbing', field: 'Sport', wide: true, title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15' },
   ] },
 ];
 ---
@@ -32,7 +33,10 @@ const groups = [
           {g.items.map((x) => (
             <li class="card">
               <div class="stage">
-                <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
+                <picture>
+                  {x.wide && g.items.length === 1 && <source media="(min-width: 761px)" srcset={`/experiments/media/${x.slug}/poster-wide.webp`} />}
+                  <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
+                </picture>
                 <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
               </div>
               <div class="tags"><span class="pill">{x.field}</span></div>
