@@ -117,6 +117,7 @@ const links = [
 
   /* full-screen menu under the bar: big links, current page marked, contact at the bottom */
   .mmenu { position: fixed; z-index: 59; inset: 0; padding: 88px 26px calc(28px + env(safe-area-inset-bottom)); background: #fff; display: flex; flex-direction: column; opacity: 0; transition: opacity .24s var(--ease); }
+  .mmenu[hidden] { display: none; } /* display: flex above beats the hidden attribute, and an invisible menu would catch every tap */
   .mmenu.show { opacity: 1; }
   .mmenu ul { list-style: none; margin: 0; padding: 0; }
   .mmenu li, .mfoot { opacity: 0; transform: translateY(-6px); transition: opacity .32s var(--ease), transform .32s var(--ease); transition-delay: calc(var(--i) * 40ms + 40ms); }
