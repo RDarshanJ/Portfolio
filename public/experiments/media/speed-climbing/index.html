@@ -7,14 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speed climbing poster</title>
 <style>
-@font-face{font-family:"League Gothic";src:url(gothic.woff2) format("woff2");font-stretch:75% 100%}
 @font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 html,body{margin:0;height:100%;background:#c4200f;overflow:hidden}
 /* Two layouts, both edge to edge: 4:5 for a half card or phone, 16:9 for a full row. */
 #p{position:absolute;left:50%;top:50%;width:1024px;height:1280px;transform-origin:0 0;overflow:hidden;background:url(tall.webp) 0 0/100% 100%;color:#f7ece2;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.01em}
 #p>*{position:absolute;margin:0}
-#num{inset:0;background:url(tall-paint.webp) 0 0/1024px 1280px;background-origin:border-box;-webkit-background-clip:text;background-clip:text;color:transparent;font:400 1290px/1290px "League Gothic",sans-serif;letter-spacing:-20px;white-space:nowrap;box-sizing:border-box;padding:0 0 0 30px;text-indent:0}
-#num span{position:relative;top:var(--ny,-36px)}
+/* The painted 15 is an image: Safari does not draw photo-filled text here. */
+#num{inset:0;background:url(num-tall.webp) 0 0/100% 100%}
 #her{left:171px;top:0;width:853px;height:1280px}
 h1{left:48px;top:44px;font-size:40px;line-height:44px}
 h1 br{display:none}
@@ -24,7 +23,7 @@ h1 br{display:none}
 #rule{right:36px;top:52px;width:24px;height:1176px}
 @media (min-aspect-ratio:5/4){
   #p{width:1600px;height:900px;background-image:url(wide.webp)}
-  #num{background-image:url(wide-paint.webp);background-size:1600px 900px;font-size:1130px;line-height:1130px;letter-spacing:-17px;padding-left:66px;--ny:-117px}
+  #num{background-image:url(num-wide.webp)}
   #her{left:330px;top:-245px;width:850px;height:1275px}
   h1{left:1184px;top:50px;font-size:36px;line-height:42px}
   h1 br{display:inline}
@@ -37,7 +36,7 @@ h1 br{display:none}
 </head>
 <body>
 <div id="p">
-  <div id="num" aria-hidden="true"><span>15</span></div>
+  <div id="num"></div>
   <img id="her" src="climber.webp" alt="">
   <h1>Speed climbing, <br>15 metres</h1>
   <div id="time"><div><span id="clock">5.99</span></div><p>seconds. Women's record</p></div>
@@ -60,7 +59,7 @@ const WAIT = 500, RUN = 5990, HOLD = 5200, OUT = 500, ALL = WAIT + RUN + HOLD + 
 function draw(p, o) {
   last = [p, o];
   const y = box.top + box.height * (1 - p);        // 0 m to 15 m on the ruler
-  num.style.clipPath = `inset(${p >= 1 ? 0 : y}px 0 0 0)`; num.style.opacity = o;
+  num.style.clipPath = num.style.webkitClipPath = `inset(${p >= 1 ? 0 : y}px 0 0 0)`; num.style.opacity = o;
   mark.style.transform = `translate(${box.left - 34}px,${y - 15}px)`;
   clock.textContent = (5.99 * p).toFixed(2);
 }
@@ -68,7 +67,7 @@ addEventListener('resize', fit); fit();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#still') document.fonts.ready.then(() => {
   let t0;
   requestAnimationFrame(function tick(t) {
-    t0 ??= t; const c = (t - t0) % ALL;
+    if (t0 === undefined) t0 = t; const c = (t - t0) % ALL;
     if (c < WAIT) draw(0, 1);
     else if (c < WAIT + RUN) draw((c - WAIT) / RUN, 1);
     else if (c < WAIT + RUN + HOLD) draw(1, 1);
