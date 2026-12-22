@@ -1112,7 +1112,7 @@ $('#addS').onclick = () => {
   b.innerHTML = `<span class="plate"><small>${{ AZ: 'ARIZONA', CA: 'CALIFORNIA', NM: 'NEW MEXICO', NV: 'NEVADA' }[st]}</small><b>${fmtPlate(p)}</b></span><span class="tx"><b>${fmtPlate(p)}</b><small>${{ AZ: 'Arizona', CA: 'California', NM: 'New Mexico', NV: 'Nevada' }[st]} · just added</small></span><span class="rad"></span>`;
   $('#addV').before(b); $('#addF').classList.remove('on'); $('#addV').setAttribute('aria-expanded', false); $('#addP').value = ''; selCar(b);
 };
-$('#vOk').onclick = () => { push('s3'); requestAnimationFrame(() => setDur(dur, false, 'instant')); };
+$('#vOk').onclick = () => { delete units.wH; delete units.wM; push('s3'); requestAnimationFrame(() => setDur(dur, false, 'instant')); };
 
 // ---------- 4 time: an iOS style duration wheel (hours and minutes) ----------
 let dur = 60;
@@ -1124,10 +1124,14 @@ function buildRuler() {
   $('#wM').innerHTML = MINS.map(m => `<div class="wi" data-v="${m}">${String(m).padStart(2, '0')}</div>`).join('');
   [$('#wH'), $('#wM')].forEach(col => { col.addEventListener('scroll', () => { paintWheel(col); settle(col); }, { passive: true }); wheelDrag(col); });
 }
-const zf = () => parseFloat(ui.style.zoom) || 1; // scrollTop is reported after the kit's zoom
-const colIdx = col => Math.round(col.scrollTop / (IH * zf()));
+// scrollTop units change with the page zoom (and the preview's extra zoom), so measure one row in those units
+const units = {};
+function unit(col) { if (units[col.id]) return units[col.id]; const prev = col.scrollTop; col.scrollTop = 1e6; const max = col.scrollTop; col.scrollTop = prev; const u = max / Math.max(1, col.children.length - 1); if (u > 0) units[col.id] = u; return u || IH; }
+addEventListener('resize', () => { delete units.wH; delete units.wM; });
+const zf = () => 1;
+const colIdx = col => Math.round(col.scrollTop / unit(col));
 function paintWheel(col) {
-  const st = col.scrollTop / zf(), h = dur >= 0 ? +$('#wH').children[colIdx($('#wH'))]?.dataset.v : 0;
+  const st = col.scrollTop / unit(col) * IH, h = dur >= 0 ? +$('#wH').children[colIdx($('#wH'))]?.dataset.v : 0;
   [...col.children].forEach((it, i) => { const d = (i * IH - st) / IH, a = K.clamp(d * 18, -60, 60); it.style.transform = `rotateX(${-a}deg) scale(${1 - Math.min(.12, Math.abs(d) * .05)})`; it.style.opacity = K.clamp(1 - Math.abs(d) * .28, .15, 1);
     if (col.id === 'wM') it.classList.toggle('dis', !ok(h, +it.dataset.v)); if (col.id === 'wH') it.classList.toggle('dis', !MINS.some(m => ok(+it.dataset.v, m))); });
 }
@@ -1136,18 +1140,18 @@ function settle(col) {
   clearTimeout(settleT[col.id]); settleT[col.id] = setTimeout(() => {
     let h = HOURS[K.clamp(colIdx($('#wH')), 0, HOURS.length - 1)], m = MINS[K.clamp(colIdx($('#wM')), 0, MINS.length - 1)];
     // snap to the nearest row, and like iOS roll an impossible combination back to the nearest allowed one
-    [[$('#wH'), HOURS.indexOf(h)], [$('#wM'), MINS.indexOf(m)]].forEach(([c, i]) => { if (Math.abs(c.scrollTop - i * IH * zf()) > 1) scrollCol(c, i); });
+    [[$('#wH'), HOURS.indexOf(h)], [$('#wM'), MINS.indexOf(m)]].forEach(([c, i]) => { if (Math.abs(c.scrollTop - i * unit(c)) > 1) scrollCol(c, i); });
     let t = K.clamp(h * 60 + m, MIN, SELMAX); const nh = Math.floor(t / 60), nm = t % 60;
     if (nh !== h) scrollCol($('#wH'), HOURS.indexOf(nh)); if (nm !== m) scrollCol($('#wM'), MINS.indexOf(nm));
     setDur(t, settleT.user); settleT.user = false;
   }, 110);
 }
-function scrollCol(col, i, instant) { col.scrollTo({ top: i * IH * zf(), behavior: instant || K.reduced ? 'auto' : 'smooth' }); }
+function scrollCol(col, i, instant) { col.scrollTo({ top: i * unit(col), behavior: instant || K.reduced ? 'auto' : 'smooth' }); }
 function wheelDrag(col) {
   // touch scrolls natively; a mouse can drag the column too
   let dg = null;
   col.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dg = { y: e.clientY, t: col.scrollTop }; col.setPointerCapture(e.pointerId); col.classList.add('drag'); settleT.user = true; });
-  col.addEventListener('pointermove', e => { if (!dg) return; col.scrollTop = dg.t - (e.clientY - dg.y); });
+  col.addEventListener('pointermove', e => { if (!dg) return; col.scrollTop = dg.t - (e.clientY - dg.y) * unit(col) / (col.children[0].getBoundingClientRect().height || IH); });
   const up = () => { if (!dg) return; dg = null; col.classList.remove('drag'); scrollCol(col, colIdx(col)); };
   col.addEventListener('pointerup', up); col.addEventListener('pointercancel', up);
   col.addEventListener('touchstart', () => settleT.user = true, { passive: true });
@@ -1328,10 +1332,10 @@ const demo = K.demo({
     let q = at('#foundOk'); fin.show(q.x, q.y + 40); await tap(d, '#foundOk'); await d.wait(1300);
     await tap(d, '#vOk'); await d.wait(1000);
     const wm = at('#wM'); fin.show(wm.x, wm.y + 40); await fin.move(wm.x, wm.y, 450); d.check(); fin.down();
-    for (let i = 1; i <= 14; i++) { await fin.move(wm.x, wm.y - i * 5, 40, K.ease.lin); d.check(); $('#wM').scrollTop = i * (IH * zf() * 4 / 14); }
+    for (let i = 1; i <= 14; i++) { await fin.move(wm.x, wm.y - i * 5, 40, K.ease.lin); d.check(); $('#wM').scrollTop = i * (unit($('#wM')) * 4 / 14); }
     fin.up(); scrollCol($('#wM'), 4); await d.wait(1300);
     const wh = at('#wH'); await fin.move(wh.x, wh.y, 450); d.check(); fin.down();
-    for (let i = 1; i <= 10; i++) { await fin.move(wh.x, wh.y - i * 4, 40, K.ease.lin); d.check(); $('#wH').scrollTop = i * (IH * zf() / 10); }
+    for (let i = 1; i <= 10; i++) { await fin.move(wh.x, wh.y - i * 4, 40, K.ease.lin); d.check(); $('#wH').scrollTop = i * (unit($('#wH')) / 10); }
     fin.up(); scrollCol($('#wH'), 1); await d.wait(1700);
     await tap(d, '#tOk'); await d.wait(1600);
     await tap(d, '#pay'); fin.hide(); await d.wait(3000);

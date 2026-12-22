@@ -33,9 +33,9 @@ const items = [
       for (const e of entries) {
         const f = e.target as HTMLIFrameElement;
         if (e.isIntersecting) {
-          if (!f.src) { f.src = f.dataset.src!; f.onload = () => f.classList.add('on'); }
+          if (!f.src) { f.src = f.dataset.src!; f.onload = () => { f.classList.add('on'); f.parentElement!.classList.add('live'); }; }
         } else if (f.src) {
-          f.classList.remove('on'); f.removeAttribute('src');
+          f.classList.remove('on'); f.parentElement!.classList.remove('live'); f.removeAttribute('src');
         }
       }
     }, { rootMargin: '200px 0px' });
@@ -52,7 +52,10 @@ const items = [
   /* look only: nothing on the mockup reacts to clicks, taps, long-presses or drags */
   .stage { position: relative; aspect-ratio: 4 / 5; background: #fff; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .stage img, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  .stage img { object-fit: contain; }
+  .stage img { object-fit: contain; transition: opacity .3s var(--ease); }
+  /* once the live demo is in, hide the still so the two phones never overlap */
+  .stage:global(.live) img { opacity: 0; }
+  .stage iframe { background: #fff; color-scheme: light; }
   .stage iframe { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .stage iframe:global(.on) { opacity: 1; }
   /* mockups only; a lone experiment gets the full width */

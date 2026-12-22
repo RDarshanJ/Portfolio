@@ -138,3 +138,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Experiments show the mockups only. Removed the Refill page (/experiments/refill/) and all card text.
 
 - 2026-12-21: Added Meter (street parking: scan the sign, pay only for paid hours, reminder) to Experiments, next to Refill. Phone-only build at /experiments/media/meter/ (preview mode, noindex).
+- 2026-12-21: Experiment cards hide the still poster once the live demo loads, so two phones never overlap. Meter time wheel lines up at any zoom.
