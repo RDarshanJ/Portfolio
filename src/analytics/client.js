@@ -52,7 +52,7 @@
   let started = false;
 
   const toGa = ([name, props]) => window.gtag('event', name, props);
-  const toPh = ([name, props]) => window.posthog.capture(name, props);
+  const toPh = ([name, props, at]) => window.posthog.capture(name, props, { timestamp: new Date(at) });
   const flush = (tool, send) => { ready[tool] = true; waiting[tool].splice(0).forEach(send); };
 
   const projectOf = (path) => (path.match(/^\/work\/([^/]+)/) || [])[1] || 'none';
@@ -60,8 +60,8 @@
   const track = (name, props = {}) => {
     const s = state();
     if (s !== 'on') return;
-    const event = [name, { page: location.pathname, project: projectOf(location.pathname), ...props }];
-    if (!LIVE) { console.info('[analytics preview]', ...event); return; }
+    const event = [name, { page: location.pathname, project: projectOf(location.pathname), ...props }, Date.now()];
+    if (!LIVE) { console.info('[analytics preview]', name, event[1]); return; }
     if (GA) ready.ga ? toGa(event) : waiting.ga.push(event);
     if (PH) ready.ph ? toPh(event) : waiting.ph.push(event);
   };
@@ -79,20 +79,19 @@
     if (started || !LIVE || state() !== 'on') return;
     started = true;
 
-    // Clicks made on the last page before the tools had loaded
-    try {
-      const left = JSON.parse(sessionStorage.getItem('visits-left') || 'null');
-      sessionStorage.removeItem('visits-left');
-      if (left) { waiting.ga.unshift(...left.ga); waiting.ph.unshift(...left.ph); }
-    } catch { /* nothing to pick up */ }
-
     if (GA) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       // Nothing here runs until the visit may be counted. Ads are never allowed.
       window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       window.gtag('js', new Date());
-      window.gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      // If the visitor clicked on quickly, credit the link that brought them to the first page.
+      const first = waiting.ga.find(([name]) => name === 'page_view');
+      const q = first ? new URL(first[1].page_location).searchParams : new URLSearchParams();
+      const from = q.get('utm_source')
+        ? { campaign_source: q.get('utm_source'), campaign_medium: q.get('utm_medium') || '(not set)', campaign_name: q.get('utm_campaign') || '(not set)' }
+        : {};
+      window.gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false, ...from });
       load(`https://www.googletagmanager.com/gtag/js?id=${GA}`, () => flush('ga', toGa));
     }
 
@@ -138,10 +137,24 @@
     doc.readyState === 'complete' ? wait() : addEventListener('load', wait, { once: true });
   };
 
-  // Left before a tool loaded: hand its events to the next page on this site.
+  const byTime = (a, b) => a[2] - b[2];
+  // Left before a tool loaded: hand this page view and its events to the next page on this site,
+  // so a quick click never loses the tracked link that brought someone here.
   addEventListener('pagehide', () => {
-    if (!LIVE || state() !== 'on' || !(waiting.ga.length + waiting.ph.length)) return;
-    try { sessionStorage.setItem('visits-left', JSON.stringify(waiting)); waiting.ga = []; waiting.ph = []; } catch { /* storage blocked */ }
+    if (!LIVE || state() !== 'on') return;
+    const left = { ga: [], ph: [] };
+    const opened = Math.round(performance.timeOrigin);
+    if (GA && !ready.ga) {
+      left.ga = [['page_view', { page_location: location.href, page_referrer: doc.referrer, page_title: doc.title }, opened], ...waiting.ga];
+    }
+    if (PH && !ready.ph) {
+      const utm = {};
+      new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_')) utm[k] = v; });
+      left.ph = [['$pageview', { $current_url: location.href, $pathname: location.pathname, $referrer: doc.referrer || '$direct', title: doc.title, ...utm }, opened], ...waiting.ph];
+    }
+    if (!left.ga.length && !left.ph.length) return;
+    try { sessionStorage.setItem('visits-left', JSON.stringify({ ga: left.ga.sort(byTime).slice(0, 40), ph: left.ph.sort(byTime).slice(0, 40) })); } catch { /* storage blocked */ }
+    waiting.ga = []; waiting.ph = [];
   });
 
   /* ---------- clicks ---------- */
@@ -295,6 +308,11 @@
   function begin() {
     if (counted || state() !== 'on') return;
     counted = true;
+    try {
+      const left = JSON.parse(sessionStorage.getItem('visits-left') || 'null');
+      sessionStorage.removeItem('visits-left');
+      if (left && LIVE) { waiting.ga.unshift(...left.ga); waiting.ph.unshift(...left.ph); }
+    } catch { /* nothing to pick up */ }
     if (doc.querySelector('.nf')) track('page_not_found');
     readCaseStudy();
     startWhenIdle();
