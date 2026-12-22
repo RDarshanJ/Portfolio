@@ -49,7 +49,7 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 - Content width `--max: 1180px`, side padding `22px`.
 - Tiles: white, radius `30px`, no borders, no shadows.
 - Gaps between tiles: `16–20px`. Space between big sections: `80–120px`.
-- Case study cards stack the work above the words; nothing sits side by side.
+- Homepage bento layouts alternate sides from one case study to the next on desktop. On phones the work stacks above the words.
 - Stack to one column under `960px`.
 
 ## Components
@@ -58,7 +58,7 @@ Reuse these before making anything new. A new component gets a line here.
 
 - `Nav`: clear bar that frosts on scroll. Logo and name left; Work, Experiments, About in the middle, the current one in full ink with a short bar under it; Get in touch on the right. Phones (760px and under): logo, name and a two-line menu button top right (44px, soft grey circle so it reads as tappable). It opens a full-screen white menu: big links with the current one marked, Get in touch and LinkedIn at the bottom. The button reports open or closed, focus moves into the menu and back, Escape closes it, Tab stays inside, the page behind does not scroll. Desktop keeps the links visible, since hidden menus hurt findability most on desktop. Case study pages keep their own bar (logo, All work, Get in touch) and drop Get in touch on phones too.
 - `Hero`: giant type top and bottom, clockwork heart between, two buttons (`.btn.fill`, `.btn.outline`).
-- `CaseBento`: one card per case study on the homepage. The work on top (live phone or laptop on the soft blurred backdrop, shown whole so the prototype can be tapped), then one strip of words: category pills, the headline, a role · platform · year line, one number that matters (impact, or the first point) and "Read the case study". No second or third tile; the detail lives on the case study page.
+- `CaseBento`: a case study on the homepage. Desktop and tablet: three tiles (live phone or laptop, overview, impact). Phones (760px and under): one card in two parts, the work on top, then one strip of words with category pills, the headline, a role · platform · year line, one number and "Read the case study". Phone-only changes stay inside the 760px rule and never touch desktop.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
 - `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav and footer. The page title with filter pills beside it (All, Mobile apps, Brand campaigns, Posters), then one group per type with a small heading. White cards, each playing the piece's own demo on a loop (still poster for reduced motion, loaded only near the screen) with one grey pill under it for the field (Healthcare, AI, Retail). No titles, captions or links, and no separate page per piece. A filter can be linked, e.g. `/experiments/#campaigns`. Each piece's phone-only build lives in `public/experiments/media/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
@@ -144,3 +144,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Added Nod (AI) and Downpour (retail) to Experiments: campaign pieces that play their own taps. Experiments are grouped by type with filter pills, and each card has one field pill. Cards go back to the still poster when scrolled away.
 - 2026-12-21: Nod's dog no longer fades between photos. A mesh bends one pose into the next (WebGL), with springs for the head, ears that trail, breathing and a blink. Without WebGL or with reduced motion, the still photo stays.
 - 2026-12-21: Speed climbing poster fills its card edge to edge, like Nod and Downpour. It has a 16:9 layout for a full row and a 4:5 layout for phones and half cards, with only text that reads at card size.
+- 2026-12-21: Homepage case studies are back to three tiles on desktop and tablet. The shorter card is for phones only.
