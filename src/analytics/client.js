@@ -120,10 +120,22 @@
     }
   };
 
-  // Load after the page itself, so analytics never slows down the first view.
+  // The page and its opening animation come first. Analytics loads once the visitor
+  // does something, or 5 seconds after the page has loaded, whichever is sooner.
   const startWhenIdle = () => {
-    const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
-    doc.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
+    const signs = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'];
+    let gone = false;
+    const go = () => {
+      if (gone) return;
+      gone = true;
+      signs.forEach((t) => removeEventListener(t, go, true));
+      window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
+    };
+    const wait = () => {
+      signs.forEach((t) => addEventListener(t, go, { capture: true, passive: true }));
+      setTimeout(go, 5000);
+    };
+    doc.readyState === 'complete' ? wait() : addEventListener('load', wait, { once: true });
   };
 
   // Left before a tool loaded: hand its events to the next page on this site.

@@ -5,6 +5,8 @@ Both are on free plans. Never add a card to PostHog: without one, usage stops at
 
 - IDs: `src/analytics/config.ts`. They are public by design.
 - Code: `src/analytics/client.js`, built as `/site.js`.
+- Both tools load after the visitor first moves, scrolls or taps, or 5 seconds after the page loads, so they don't slow the hero.
+  Someone who leaves sooner without touching anything isn't counted.
 - PostHog traffic goes through `/ph` (see `vercel.json`).
 
 ## Don't count me
