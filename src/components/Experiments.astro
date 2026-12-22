@@ -4,6 +4,7 @@
 const items = [
   { slug: 'refill', title: 'Refill', line: 'Scan a pill bottle, tilt off the glare, hold to reorder.', tag: 'Healthcare' },
   { slug: 'meter', title: 'Meter', line: 'Scan the parking sign, pay only for paid hours, get reminded before time runs out.', tag: 'Parking' },
+  { slug: 'speed-climbing', title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15', line: 'The 15 paints itself up the wall in 4.54 s, the record time.', tag: 'Poster' },
 ];
 ---
 <section id="experiments" aria-labelledby="exp-h">
@@ -61,6 +62,11 @@ const items = [
   /* mockups only; a lone experiment gets the full width */
   .solo { grid-template-columns: 1fr; }
   .solo .stage { aspect-ratio: 16 / 9; }
+  /* an odd last piece takes the full row, so the grid never ends on a gap */
+  @media (min-width: 761px) {
+    .grid:not(.solo) .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .grid:not(.solo) .card:last-child:nth-child(odd) .stage { aspect-ratio: 16 / 9; }
+  }
   @media (max-width: 760px) { .solo .stage { aspect-ratio: 4 / 5; } }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>

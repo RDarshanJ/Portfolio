@@ -140,3 +140,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Added Meter (street parking: scan the sign, pay only for paid hours, reminder) to Experiments, next to Refill. Phone-only build at /experiments/media/meter/ (preview mode, noindex).
 - 2026-12-21: Experiment cards hide the still poster once the live demo loads, so two phones never overlap. Meter time wheel lines up at any zoom.
 - 2026-12-21: Embedded demos set text-size-adjust to 100% so phone browsers stop enlarging text inside the shrunken mockups.
+- 2026-12-21: Added the Speed climbing poster to Experiments. The 15 paints itself up the wall in 4.54 s, the men's record, then holds. An odd last card now takes the full row.
