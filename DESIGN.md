@@ -146,3 +146,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Speed climbing poster fills its card edge to edge, like Nod and Downpour. It has a 16:9 layout for a full row and a 4:5 layout for phones and half cards, with only text that reads at card size.
 - 2026-12-21: Homepage case studies are back to three tiles on desktop and tablet. The shorter card is for phones only.
 - 2026-12-22: Added Pith (food: a glass that shows the inside of a fruit) to Experiments, under Mobile apps. It is the real app playing its own touches (WebGL, no video), on white in the silver iPhone. As the third card it takes the full row.
+- 2026-12-22: Removed the desert painting from the footer on every page (his call). The clock and links stay. The image file is still in public/images/studio/ in case it comes back.

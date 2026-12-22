@@ -38,7 +38,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
     <div class="cell"><p class="k">Based in</p><span>Phoenix, Arizona</span><span class="muted"><time class="clock">&nbsp;</time></span></div>
   </div>
   <p class="row"><span>© {year} {site.name}. Designed and built by me.</span><a href="#top">Back to top ↑</a></p>
-  <img class="scene" src="/images/studio/footer-paint.webp" alt="" width="1536" height="1024" loading="lazy" />
 </footer>
 
 <script>
@@ -94,7 +93,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
   .brand span, .muted { color: var(--muted); }
   .k { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--text); }
   .row { max-width: var(--max); margin: 0 auto; padding: 16px 26px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); border-inline: 1px solid var(--line); }
-  .scene { display: block; width: 100%; height: min(54vw, 820px); object-fit: cover; object-position: 50% 100%; margin-top: calc(-1 * clamp(30px, 10vw, 160px)); position: relative; z-index: -1; }
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .cell.brand { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
