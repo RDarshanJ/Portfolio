@@ -136,3 +136,5 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Phones get a menu button and full-screen menu again (his call). Experiments cards stack the mockup above the words.
 - 2026-12-21: Homepage case studies go from three tiles each (device, overview, impact) to one card each: work on top, one strip of words with a single number. Shorter to scan, about 40% less scrolling on phones.
 - 2026-12-21: Experiments show the mockups only. Removed the Refill page (/experiments/refill/) and all card text.
+
+- 2026-12-21: Added Meter (street parking: scan the sign, pay only for paid hours, reminder) to Experiments, next to Refill. Phone-only build at /experiments/media/meter/ (preview mode, noindex).

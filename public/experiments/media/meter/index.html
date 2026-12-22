@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter: park from the sign</title>
+<meta name="claude:search" content="An interactive iPhone street parking prototype with the full flow: find the zone by scanning the parking sign (cross-checked with location), pick the car by plate, choose time with paid and free hours shown differently, review the fee and pay, then a live session, a reminder before paid time ends and a Lock Screen Live Activity. A design engineering portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Overpass:wght@700;800&&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#f5f5f7;--fg:#1d1d1f;--fg2:#6e6e73;--fg3:#a1a1a6;--line:#d2d2d7;
+  --eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--sheet:cubic-bezier(.32,.72,0,1);
+  --sure:#5ac8fa;--unsure:#ffb547;--low:#ff6b6b;--done:#3fdf8e;
+  --sans:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
+html{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body{min-height:100vh;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.tnum{font-variant-numeric:tabular-nums}
+.page{max-width:1160px;margin:0 auto;padding:40px 24px 72px}
+.hd .eyebrow{font-size:14px;font-weight:600;color:var(--acc)}
+.hd h1{margin-top:10px;font-size:clamp(34px,4.2vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.05;max-width:860px;text-wrap:balance}
+.hd p{margin-top:14px;font-size:17px;line-height:1.47;color:var(--fg2);max-width:620px;text-wrap:pretty}
+.stage{margin-top:30px;display:flex;justify-content:center;align-items:center;gap:72px}
+.stage>.dev{flex:0 1 auto}.stage>.side{flex:0 0 288px}
+.dev{display:flex;justify-content:center;align-items:center;min-width:0}
+.fit{flex:none;display:flex;gap:32px;align-items:center}
+.side{align-self:center}
+.side h2{font-size:13px;font-weight:600;color:var(--fg2);margin-bottom:14px}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:500 12px/24px var(--mono);text-align:center;color:var(--fg2)}
+.ctrl{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{height:36px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;background:#e8e8ed;color:var(--fg);transition:transform 140ms var(--eo),background-color 160ms var(--eo),color 160ms var(--eo)}
+.pill.pri{background:#1d1d1f;color:#fff}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed=true]{background:#1d1d1f;color:#fff}
+@media (hover:hover) and (pointer:fine){.pill:hover{background:#dcdce1}.pill.pri:hover,.pill[aria-pressed=true]:hover{background:#000}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seglabel{margin-top:22px;font-size:13px;font-weight:600;color:var(--fg2)}
+.demo-state{margin-top:16px;min-height:18px;font-size:12px;color:var(--fg3);display:flex;align-items:center;gap:8px;transition:opacity 200ms var(--eo)}
+.demo-state i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.demo-state[data-on=false]{opacity:0}
+.ft{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px}
+.ft h3{font-size:13px;font-weight:600;color:var(--fg2);margin-bottom:8px}
+.ft .why{font-size:15px;line-height:1.6;color:var(--fg);max-width:600px;text-wrap:pretty}
+.ft .why+.why{margin-top:10px;color:var(--fg2)}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font:500 12px/1.5 var(--mono);color:var(--fg2)}
+.spec dt{color:var(--fg)}
+.sample{font-size:11px;color:var(--fg3)}
+.finger{position:absolute;z-index:90;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.25) 60%,rgba(255,255,255,0) 72%);box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 2px 10px rgba(0,0,0,.25);
+  opacity:0;transition:opacity 220ms var(--eo),scale 140ms var(--eo);scale:1}
+.finger.dark{background:radial-gradient(circle,rgba(0,0,0,.22),rgba(0,0,0,.1) 60%,rgba(0,0,0,0) 72%);box-shadow:0 0 0 1.5px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.12)}
+.finger.on{opacity:1}.finger.down{scale:.86}
+.finger.cur{width:20px;height:24px;margin:-2px 0 0 -3px;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));transform-origin:0 0}.finger.cur svg{display:block;width:100%;height:100%}.finger.cur.down{scale:.9}
+@media (max-width:900px){
+  .page{padding:32px 20px 56px}
+  .stage{flex-direction:column;align-items:stretch;gap:32px;margin-top:28px}.stage>.side{flex:none}
+  .ft{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (prefers-reduced-motion:reduce){.finger{transition:opacity 200ms linear}}
+html.preview,html.preview body{background:transparent;overflow:hidden}
+html.preview .hd,html.preview .side,html.preview .ft{display:none}
+html.preview .page{max-width:none;padding:0}
+html.preview .stage{margin:0;height:100vh;pointer-events:none;display:flex;align-items:center;justify-content:center}
+html.preview .dev{width:100%}
+
+/* ---------- silver iPhone ---------- */
+.iph{--w:320px;position:relative;width:var(--w);height:calc(var(--w)*2.07);border-radius:calc(var(--w)*.155);flex:none;
+  background:linear-gradient(135deg,#f3f4f5 0%,#d4d6da 18%,#bbbdc2 55%,#d4d6da 82%,#eceef0 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 calc(var(--w)*.008) rgba(255,255,255,.45),
+    0 calc(var(--w)*.1) calc(var(--w)*.22) rgba(0,0,0,.18),0 calc(var(--w)*.012) calc(var(--w)*.03) rgba(0,0,0,.16)}
+.iph::before{content:"";position:absolute;inset:calc(var(--w)*.017);border-radius:calc(var(--w)*.138);background:#050506}
+.iph .scr{position:absolute;inset:calc(var(--w)*.038);border-radius:calc(var(--w)*.125);overflow:clip;background:#000;isolation:isolate}
+.iph .di{position:absolute;z-index:20;top:calc(var(--w)*.07);left:50%;width:calc(var(--w)*.17);height:calc(var(--w)*.05);translate:-50% 0;border-radius:99px;background:#000}
+.iph i.b{position:absolute;width:calc(var(--w)*.014);border-radius:3px;background:linear-gradient(90deg,#eef0f2,#c3c5c9 50%,#9fa1a6)}
+.iph i.b.l{left:calc(var(--w)*-.009)} .iph i.b.r{right:calc(var(--w)*-.009);background:linear-gradient(90deg,#9fa1a6,#c3c5c9 50%,#eef0f2)}
+
+/* ---------- silver iPad, landscape ---------- */
+.ipad{--w:760px;position:relative;width:var(--w);height:calc(var(--w)*.7648);border-radius:calc(var(--w)*.052);flex:none;
+  background:linear-gradient(135deg,#f3f4f5 0%,#d4d6da 18%,#bbbdc2 55%,#d4d6da 82%,#eceef0 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 calc(var(--w)*.0035) rgba(255,255,255,.45),
+    0 calc(var(--w)*.05) calc(var(--w)*.11) rgba(0,0,0,.16),0 calc(var(--w)*.006) calc(var(--w)*.015) rgba(0,0,0,.14)}
+.ipad::before{content:"";position:absolute;inset:calc(var(--w)*.0065);border-radius:calc(var(--w)*.0455);background:#050506}
+.ipad .scr{position:absolute;inset:calc(var(--w)*.0295);border-radius:calc(var(--w)*.022);overflow:clip;background:#fff;isolation:isolate}
+.ipad .cam{position:absolute;z-index:2;top:calc(var(--w)*.0145);left:50%;width:calc(var(--w)*.0065);height:calc(var(--w)*.0065);translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4256,#0b0d12 70%)}
+.ipad i.vb{position:absolute;top:calc(var(--w)*-.004);height:calc(var(--w)*.006);width:calc(var(--w)*.07);border-radius:3px 3px 0 0;background:linear-gradient(180deg,#eef0f2,#c3c5c9 50%,#9fa1a6)}
+
+/* ---------- MacBook, front, lid open ---------- */
+.mbp{--w:860px;position:relative;width:var(--w);flex:none;padding-bottom:calc(var(--w)*.03)}
+.mbp .lid{position:relative;width:100%;height:calc(var(--w)*.6822);border-radius:calc(var(--w)*.03) calc(var(--w)*.03) calc(var(--w)*.008) calc(var(--w)*.008);
+  background:linear-gradient(135deg,#eceef0 0%,#cfd1d5 30%,#b9bbc0 60%,#d6d8dc 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),inset 0 0 0 2px rgba(255,255,255,.4)}
+.mbp .lid::before{content:"";position:absolute;inset:calc(var(--w)*.0065);border-radius:calc(var(--w)*.0245) calc(var(--w)*.0245) calc(var(--w)*.004) calc(var(--w)*.004);background:#050506}
+.mbp .scr{position:absolute;left:calc(var(--w)*.0275);right:calc(var(--w)*.0275);top:calc(var(--w)*.0275);height:calc(var(--w)*.6142);border-radius:calc(var(--w)*.008) calc(var(--w)*.008) 0 0;overflow:clip;background:#fff;isolation:isolate}
+.mbp .notch{position:absolute;z-index:30;top:calc(var(--w)*.0275);left:50%;translate:-50% 0;width:calc(var(--w)*.0992);height:calc(var(--w)*.019);background:#050506;border-radius:0 0 calc(var(--w)*.007) calc(var(--w)*.007)}
+.mbp .notch::after{content:"";position:absolute;left:50%;top:38%;width:calc(var(--w)*.0055);height:calc(var(--w)*.0055);translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4256,#0b0d12 70%)}
+.mbp .base{position:absolute;left:50%;bottom:calc(var(--w)*.006);translate:-50% 0;width:calc(var(--w)*1.13);height:calc(var(--w)*.024);
+  border-radius:2px 2px calc(var(--w)*.03) calc(var(--w)*.03)/2px 2px calc(var(--w)*.016) calc(var(--w)*.016);
+  background:linear-gradient(180deg,#f4f5f6 0,#d9dbde 12%,#bfc1c5 60%,#8f9196 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.22)}
+.mbp .base::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:calc(var(--w)*.15);height:calc(var(--w)*.009);border-radius:0 0 calc(var(--w)*.012) calc(var(--w)*.012);background:linear-gradient(180deg,#a4a6ab,#c9cbcf)}
+.mbp .floor{position:absolute;left:50%;bottom:calc(var(--w)*-.012);translate:-50% 0;width:calc(var(--w)*1.18);height:calc(var(--w)*.04);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));z-index:-1}
+
+/* ---------- car center display ---------- */
+.car{--w:900px;position:relative;width:var(--w);flex:none;padding-bottom:70px}
+.car .slab{position:relative;width:100%;height:calc(var(--w)*.4375);border-radius:22px;
+  background:linear-gradient(160deg,#3a3b3f 0%,#2a2b2e 30%,#151618 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.18),0 40px 80px rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.22)}
+.car .scr{position:absolute;inset:18px;border-radius:8px;overflow:clip;background:#000;isolation:isolate}
+.car .stem{position:absolute;left:50%;bottom:0;translate:-50% 0;width:120px;height:74px;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);background:linear-gradient(180deg,#1a1b1d,#2c2d31 40%,#1b1c1e)}
+.car .stem::after{content:"";position:absolute;left:-60px;right:-60px;bottom:-14px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.25),transparent)}
+
+/* ---------- Apple Watch ---------- */
+.watch{--w:240px;position:relative;width:var(--w);height:calc(var(--w)*1.22);flex:none;margin:calc(var(--w)*.34) calc(var(--w)*.06)}
+.watch .band{position:absolute;left:14%;right:14%;height:calc(var(--w)*.36);background:linear-gradient(90deg,#5f6168,#787a82 50%,#5f6168);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.22),transparent 18%,transparent 82%,rgba(0,0,0,.22)),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),linear-gradient(#6b6d74,#6b6d74)}
+.watch .band.t{bottom:96%;border-radius:calc(var(--w)*.06) calc(var(--w)*.06) 0 0;-webkit-mask:linear-gradient(0deg,#000 40%,transparent);mask:linear-gradient(0deg,#000 40%,transparent)}
+.watch .band.btm{top:96%;border-radius:0 0 calc(var(--w)*.06) calc(var(--w)*.06);-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
+.watch .body{position:absolute;inset:0;border-radius:calc(var(--w)*.28);
+  background:linear-gradient(135deg,#f3f4f5 0%,#d4d6da 18%,#bbbdc2 55%,#d4d6da 82%,#eceef0 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 calc(var(--w)*.012) rgba(255,255,255,.45),0 calc(var(--w)*.1) calc(var(--w)*.2) rgba(0,0,0,.2),0 calc(var(--w)*.015) calc(var(--w)*.03) rgba(0,0,0,.16)}
+.watch .body::before{content:"";position:absolute;inset:calc(var(--w)*.035);border-radius:calc(var(--w)*.245);background:#050506}
+.watch .scr{position:absolute;inset:calc(var(--w)*.09);border-radius:calc(var(--w)*.2);overflow:clip;background:#000;isolation:isolate}
+.watch .crown{position:absolute;right:calc(var(--w)*-.075);top:30%;translate:0 -50%;width:calc(var(--w)*.09);height:calc(var(--w)*.2);border-radius:calc(var(--w)*.025);
+  background:repeating-linear-gradient(180deg,#e9eaec 0 2px,#a9abb0 2px 3.5px),#c8cace;box-shadow:inset -2px 0 3px rgba(0,0,0,.25),inset 2px 0 2px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.2)}
+.watch .sbtn{position:absolute;right:calc(var(--w)*-.03);top:56%;width:calc(var(--w)*.035);height:calc(var(--w)*.22);border-radius:3px;background:linear-gradient(90deg,#9fa1a6,#c3c5c9 50%,#eef0f2)}
+
+:root{--acc:#0b7a55;--acc2:#e7f4ee;--ink:#14171c;--mut:#6b707a;--line:#e9ebee;--bg:#f3f4f6;--sg:#1d6a3e;--free:#a7d9bf;--blue:#2563eb}
+.iph{--w:304px}.iph .di{display:none}
+.ui{position:absolute;left:0;top:0;width:305px;height:658px;overflow:clip;background:#000;color:var(--ink);font-family:var(--sans);user-select:none;-webkit-user-select:none}
+/* navigation stack: every screen is a column, header / scrolling body / pinned footer */
+.sc{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;translate:100% 0;visibility:hidden;transition:translate 420ms cubic-bezier(.32,.72,0,1),filter 420ms,visibility 0s 420ms}
+.sc.cur{translate:0 0;visibility:visible;transition:translate 420ms cubic-bezier(.32,.72,0,1),filter 420ms,visibility 0s}
+.sc.past{translate:-28% 0;filter:brightness(.82)}
+.nav{flex:none;height:48px;display:flex;align-items:center;padding:0 8px;position:relative}
+.nav h2{position:absolute;left:70px;right:70px;text-align:center;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{position:relative;z-index:1;height:36px;padding:0 6px;display:flex;align-items:center;gap:1px;color:var(--acc);font-size:15px;font-weight:500}
+.back svg{width:20px;height:20px}
+.bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.bd::-webkit-scrollbar{display:none}
+.bd>*{flex:none}
+.ft2{flex:none;padding:10px 14px 28px;display:flex;flex-direction:column;gap:7px;background:var(--bg);box-shadow:0 -1px 0 var(--line)}
+.cta{height:50px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;font-variant-numeric:tabular-nums;transition:opacity 200ms}
+.cta.g{background:var(--acc)}
+.cta[aria-disabled=true]{opacity:.32;pointer-events:none}
+.cta2{height:46px;border-radius:13px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;gap:8px}
+.card{background:#fff;border-radius:16px;padding:12px 14px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--mut)}
+.fine{font-size:11.5px;line-height:1.4;color:var(--mut)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
+.row+.row{border-top:1px solid var(--line)}
+.row span{font-size:13px;color:var(--mut)}
+.row b{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+/* home */
+.big{font-size:28px;font-weight:700;letter-spacing:-.02em;padding:6px 2px 0}
+.loc{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mut);padding:0 2px}
+.loc i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.rec{display:flex;align-items:center;gap:11px;min-height:50px;width:100%;text-align:left}
+.rec+.rec{border-top:1px solid var(--line)}
+.rec .ic{width:38px;height:30px;border-radius:7px;background:var(--sg);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:none;font-family:Overpass,var(--sans)}
+.rec b{display:block;font-size:13px;font-weight:600}
+.rec small{font-size:11.5px;color:var(--mut)}
+/* camera */
+.cam{position:absolute;inset:0;background:#111;overflow:clip}
+.photo{position:absolute;left:0;top:0;width:600px;height:800px;transform-origin:0 0;transform:translate(-94.25px,0) scale(.8225);isolation:isolate;will-change:transform;backface-visibility:hidden}
+.photo>img{position:absolute;inset:0;width:600px;height:800px}
+.sign{position:absolute;left:0;top:0;width:180px;height:274px;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform;backface-visibility:hidden}
+.sign svg{filter:blur(.35px)}
+.sign svg{width:180px;height:274px;display:block}
+.sign text{font-family:Overpass,"Arial Narrow",Arial,sans-serif;font-weight:800;fill:var(--sg)}
+.hl{fill:#ffd60a;opacity:0;transition:opacity 220ms}
+.hl.on{opacity:.6}
+.reticle{position:absolute;left:186px;top:228px;width:220px;height:314px;pointer-events:none;overflow:visible}
+.reticle path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.reticle .rs{stroke:rgba(0,0,0,.28);stroke-width:9}
+.reticle .rf{stroke:#fff;stroke-width:5}
+.reticle.locked .rf{stroke:#ffd60a}
+.camtop{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.xbtn{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:#fff}
+.chip{height:30px;padding:0 12px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp 700ms linear infinite;flex:none}
+@keyframes sp{to{rotate:360deg}}
+.camfoot{position:absolute;left:0;right:0;bottom:0;padding:0 16px 34px;text-align:center;transition:opacity 200ms}
+.camfoot p{color:#fff;font-size:12.5px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6);margin-bottom:10px}
+.typeit{height:36px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600}
+.found{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:24px;padding:14px 14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35);translate:0 115%;transition:translate 460ms cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;gap:10px}
+.found.on{translate:0 0}
+.fz{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fz small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.fz b{font-size:28px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ok{height:24px;padding:0 8px;border-radius:7px;background:var(--acc2);color:#0b5d41;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap;margin-top:2px}
+.rules{display:flex;flex-wrap:wrap;gap:6px}
+.rules span{height:26px;padding:0 9px;border-radius:8px;background:var(--bg);font-size:12px;font-weight:600;display:flex;align-items:center}
+.btns{display:flex;gap:8px}
+.btns>*{flex:1}
+/* zone entry */
+.zin input{width:100%;height:60px;border:0;border-radius:14px;background:#fff;text-align:center;font:700 30px var(--sans);letter-spacing:.2em;font-variant-numeric:tabular-nums;outline:none;color:var(--ink);user-select:text;-webkit-user-select:text}
+.zin input:focus{box-shadow:0 0 0 2px var(--acc)}
+/* car */
+.zc{display:flex;gap:11px;align-items:center}
+.zc .sq{width:46px;height:44px;border-radius:9px;background:var(--sg);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Overpass,var(--sans);flex:none;line-height:1.05}
+.zc .sq small{font-size:8px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.zc .sq b{font-size:15px;font-weight:800}
+.zc p{font-size:13px;font-weight:600}
+.zc span{font-size:11.5px;color:var(--mut)}
+.veh{display:flex;align-items:center;gap:11px;min-height:58px;width:100%;text-align:left}
+.veh+.veh,.veh+.add{border-top:1px solid var(--line)}
+.plate{width:66px;height:34px;border-radius:5px;background:linear-gradient(#fff,#f2efe6);box-shadow:inset 0 0 0 1.5px #2a3a5a;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.plate small{font-size:6px;font-weight:800;letter-spacing:.14em;color:#a5462a}
+.plate b{font-family:Overpass,var(--sans);font-size:13px;font-weight:800;color:#24324f;letter-spacing:.03em}
+.veh .tx{flex:1;min-width:0}
+.veh .tx b{display:block;font-size:13px;font-weight:600}
+.veh .tx small{font-size:11.5px;color:var(--mut)}
+.rad{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c5c9d1;flex:none;transition:box-shadow 160ms}
+.veh[aria-checked=true] .rad{box-shadow:inset 0 0 0 7px var(--acc)}
+.add{display:none;gap:6px;padding:10px 0}
+.add.on{display:flex}
+.add select,.add input{height:38px;border:0;border-radius:10px;background:var(--bg);font:600 14px var(--sans);padding:0 10px;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text}
+.add input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
+.add input:focus,.add select:focus{box-shadow:0 0 0 2px var(--acc)}
+.add button{height:38px;padding:0 13px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+/* time */
+.tbig{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 2px 0}
+.tbig b{font-size:36px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.tbig span{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;line-height:1.35}
+.tbig span strong{color:var(--ink);font-weight:600;font-size:13.5px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.quick button{height:44px;border-radius:11px;background:#fff;font-size:12.5px;font-weight:600;line-height:1.15;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);transition:background-color 160ms,color 160ms}
+.quick button small{display:block;font-size:9.5px;font-weight:600;color:var(--acc)}
+.quick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.quick button[aria-pressed=true] small{color:#8fe2bd}
+.trk{position:relative;height:40px;touch-action:none;cursor:pointer;outline:none}
+.trk:focus-visible .rail{box-shadow:0 0 0 2px var(--acc)}
+.rail{position:absolute;left:0;right:0;top:14px;height:12px;border-radius:6px;background:#e3e6ea;overflow:clip}
+.rail .paid{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.rail .free{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--free) 0 4px,#d6efe2 4px 8px)}
+.rail .six{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
+.knob{position:absolute;top:6px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08)}
+.ticks{position:relative;height:14px;font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0;translate:-50% 0;white-space:nowrap}
+.ticks span:first-child{translate:0 0}.ticks span:last-child{translate:-100% 0}
+.note{font-size:12px;line-height:1.42;color:#334;background:var(--acc2);border-radius:11px;padding:9px 11px}
+.note b{color:#0b5d41}
+/* review */
+.sw{width:44px;height:26px;border-radius:99px;background:#d9dbe0;position:relative;flex:none;transition:background-color 200ms}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:translate 220ms var(--eo)}
+[aria-checked=true]>.sw{background:var(--acc)}
+[aria-checked=true]>.sw::after{translate:18px 0}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;text-align:left}
+.tg b{display:block;font-size:13px;font-weight:600}
+.tg small{font-size:11.5px;color:var(--mut)}
+.tot span{color:var(--ink)!important;font-weight:600}
+.tot b{font-size:15px!important}
+.visa{display:flex;align-items:center;gap:8px}
+.visa i{width:28px;height:19px;border-radius:4px;background:linear-gradient(135deg,#1f3b8a,#3557c4);flex:none}
+/* active */
+.ring{position:relative;width:196px;height:196px;margin:2px auto 0}
+.ring svg{width:196px;height:196px;rotate:-90deg}
+.ring .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .ct small{font-size:11.5px;color:var(--mut);font-weight:500}
+.ring .ct b{font-size:36px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.ring .ct span{font-size:11.5px;color:var(--acc);font-weight:600}
+.banner{display:flex;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.35;color:#3a3f48}
+.banner svg{flex:none}
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:8}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:8px 16px 30px;translate:0 105%;transition:translate 440ms cubic-bezier(.32,.72,0,1);z-index:9;display:flex;flex-direction:column;gap:10px}
+.sheet.on{translate:0 0}
+.grab{width:36px;height:5px;border-radius:3px;background:#d8dbe1;margin:0 auto 4px}
+.sheet h3{font-size:17px;font-weight:700}
+/* lock screen */
+.lock{position:absolute;inset:0;z-index:12;opacity:0;pointer-events:none;transition:opacity 400ms;overflow:clip;background:#0b1830;color:#fff}
+.lock.on{opacity:1;pointer-events:auto}
+.lock .wp{position:absolute;inset:0;background:#0b1830 url(wallpaper.webp) center/cover}
+.lock .lk{position:relative;display:flex;justify-content:center;padding-top:24px;opacity:.9}
+.lock .dt{position:relative;text-align:center;margin-top:6px;font-size:15px;font-weight:600;opacity:.92}
+.lock .tm{position:relative;text-align:center;font-size:80px;font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stack{position:absolute;left:9px;right:9px;bottom:96px;display:flex;flex-direction:column;gap:8px}
+.glass{background:rgba(250,250,252,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);color:#111;border-radius:21px}
+.ntf{position:relative;padding:11px 12px 11px;display:block;width:100%;text-align:left;translate:0 16px;opacity:0;transition:opacity 300ms,translate 420ms cubic-bezier(.32,.72,0,1)}
+.ntf.on{translate:0 0;opacity:1}
+.ntf .t1{display:flex;gap:10px}
+.ntf .ai{width:36px;height:36px;border-radius:9px;flex:none}
+.ntf .h{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.ntf .from{display:none}
+.ntf .h span{font-weight:400;color:#5d6068;font-size:12px}
+.ntf p{font-size:13px;line-height:1.35;color:#1d1f24;margin-top:1px}
+.ntf .peek{position:absolute;left:12px;right:12px;bottom:-7px;height:14px;border-radius:0 0 16px 16px;background:rgba(250,250,252,.42);z-index:-1}
+.nacts{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--eo)}
+.nacts>div{overflow:clip;min-height:0}
+.ntf.open .nacts{grid-template-rows:1fr}
+.nacts .in{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.nacts button{height:38px;text-align:left;font-size:13.5px;font-weight:500;color:#111;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.nacts button+button{border-top:1px solid rgba(0,0,0,.08)}
+.nacts button svg{opacity:.55}
+.reply{font-size:12.5px;line-height:1.35;color:#0b5d41;background:rgba(11,122,85,.1);border-radius:10px;padding:7px 9px;margin-top:8px;display:none}
+.reply.on{display:block}
+.la{background:rgba(20,22,26,.62);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-radius:22px;padding:12px 14px 13px;display:flex;gap:11px;align-items:center}
+.la .zs{width:44px;height:50px;border-radius:7px;background:#fff;color:var(--sg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Overpass,var(--sans);line-height:1;flex:none;box-shadow:inset 0 0 0 2px var(--sg)}
+.la .zs small{font-size:6.5px;font-weight:800;letter-spacing:.1em}
+.la .zs b{font-size:13px;font-weight:800;margin-top:2px}
+.la .zs i{font-style:normal;font-size:6.5px;font-weight:800;background:var(--sg);color:#fff;border-radius:2px;padding:1px 3px;margin-top:3px}
+.la .mid{flex:1;min-width:0}
+.la .mid b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la .mid small{display:block;font-size:11.5px;opacity:.7;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la .bar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:8px;overflow:clip}
+.la .bar .p{position:absolute;left:0;top:0;bottom:0;background:#4cd49a;border-radius:3px}
+.la .bar .f{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(76,212,154,.6) 0 3px,rgba(76,212,154,.2) 3px 6px)}
+.la .cd{text-align:right;flex:none}
+.la .cd b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;color:#7be0b3}
+.la .cd small{font-size:10.5px;opacity:.65}
+.qk{position:absolute;bottom:32px;width:46px;height:46px;border-radius:50%;background:rgba(30,32,36,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center}
+.qk.l{left:34px}.qk.r{right:34px}
+.lock .home{position:absolute;left:50%;bottom:9px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:#fff;opacity:.9}
+/* home + map */
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;padding:0 2px}
+.hrow .big{padding:4px 0 0;display:flex;align-items:center;gap:9px}
+.appic{width:30px;height:30px;border-radius:7.5px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.avt{width:32px;height:32px;border-radius:50%;background:#dfe7f6;color:#2b4a8f;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:6px}
+.mapc{background:#fff;border-radius:18px;padding:6px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.map{position:relative;height:206px;border-radius:13px;overflow:clip;background:#5d5f58}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.st{font:700 19px Inter,sans-serif;fill:#fff;letter-spacing:.1em;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:5px;stroke-linejoin:round}
+.seg{cursor:pointer;outline:none}
+.seg .hit{stroke:transparent;stroke-width:56;fill:none}
+.seg .ln{fill:none;stroke-width:11;stroke-linecap:round;opacity:.8;filter:drop-shadow(0 0 3px rgba(0,0,0,.5));transition:opacity 180ms,stroke-width 180ms}
+.seg.sel .ln{opacity:1;stroke-width:17}
+.seg:focus-visible .ln{opacity:1;stroke-width:17;filter:drop-shadow(0 0 6px #fff)}
+.tag rect{fill:#fff;stroke:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));transition:fill 180ms,stroke 180ms}
+.tag text{font:800 24px Overpass,sans-serif;fill:var(--sg);text-anchor:middle}
+.tag.sel rect{fill:var(--sg);stroke:var(--sg)}.tag.sel text{fill:#fff}
+#me .acc{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{scale:.6;opacity:1}80%,100%{scale:1.5;opacity:0}}
+.recenter{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:9px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);display:grid;place-items:center;color:#2563eb}
+.recenter svg{width:14px;height:14px}
+.legend{display:flex;gap:10px;align-items:center;font-size:10.5px;color:var(--mut);padding:7px 6px 2px}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:4px;vertical-align:2px}
+.legend .lg-r{margin-left:auto;font-weight:600;color:#9aa0a8}
+.pick{display:flex;align-items:center;gap:10px;padding:8px 6px 4px;min-height:54px}
+.pick .sq2{width:40px;height:36px;border-radius:8px;background:var(--sg);color:#fff;display:grid;place-items:center;font:800 13px Overpass,var(--sans);flex:none}
+.pick .sq2.w{background:#fdf0d6;color:#8a5a00}.pick .sq2.r{background:#fde6e2;color:#a3301e}
+.pick .tx{flex:1;min-width:0}
+.pick .tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .tx small{font-size:11.5px;color:var(--mut)}
+.pick .go{height:34px;padding:0 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.pick .go[disabled]{opacity:.3}
+/* progress under the header */
+.prog{position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:2px;background:#e3e6ea;overflow:clip}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width 420ms var(--eo)}
+/* parked mini map */
+.mini{position:relative;height:96px;border-radius:12px;overflow:clip;background:#eceee8;margin:-2px -4px 8px}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.editrow{cursor:pointer}
+.editrow b::after{content:"Edit";margin-left:8px;font-size:11.5px;font-weight:600;color:var(--acc)}
+/* ---- app layout v3 ---- */
+.nav .stp{font-size:12.5px;font-weight:600;color:var(--mut)}
+.lt{font-size:26px;font-weight:700;letter-spacing:-.02em;padding:2px 2px 0;line-height:1.15}
+.sech{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);padding:4px 4px 0;margin-bottom:-4px}
+.pad{padding:0 4px}
+.card.list{padding:0 14px}
+/* zone card */
+.zsel{background:#fff;border-radius:18px;overflow:clip}
+.zstrip{position:relative;height:84px;overflow:clip}
+.zstrip svg{position:absolute;inset:0;width:100%;height:100%}
+.zstrip .zbadge.zon{left:10px;bottom:10px}
+.zchg{position:absolute;right:8px;top:8px;height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.94);font-size:12px;font-weight:600;color:var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.zhd{padding:10px 14px 0}
+.zhd b{display:block;font-size:15px;font-weight:700}
+.zhd small{font-size:12px;color:var(--mut)}
+.zstats{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 14px 0;background:var(--bg);border-radius:12px}
+.zstats div{padding:8px 10px}
+.zstats div+div{box-shadow:-1px 0 0 #e2e4e8}
+.zstats small{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
+.zstats b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.zstats em{font-style:normal;font-size:11px;font-weight:600;color:var(--mut)}
+.zrules{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 14px;margin-top:8px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:left}
+.zrules span{flex:1;text-align:right;font-size:11.5px;font-weight:500;color:var(--mut)}
+.plate.add0{background:#fff;box-shadow:inset 0 0 0 1.5px #d2d5db;font-size:18px;color:#8d939c;font-weight:500}
+.zone{position:relative;background:#fff;border-radius:18px;overflow:clip;display:flex;flex-wrap:wrap;padding:10px 10px 0;gap:0 12px}
+.zmap{width:84px;height:84px;flex:none;position:relative;overflow:clip;border-radius:12px}
+.zbadge.zon{position:absolute;left:5px;bottom:5px;z-index:1;width:36px;height:34px;box-shadow:inset 0 0 0 2px var(--sg),0 1px 4px rgba(0,0,0,.35)}.zbadge.zon b{font-size:11.5px}
+.zmap svg{position:absolute;inset:0;width:100%;height:100%}
+.zinfo{flex:1;min-width:0;padding:2px 0 10px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.zt{display:flex;gap:9px;align-items:center}
+.zt b{display:block;font-size:13.5px;font-weight:700;line-height:1.2}
+.zt small{font-size:11.5px;color:var(--mut)}
+.zbadge{width:40px;height:40px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px var(--sg);color:var(--sg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Overpass,var(--sans);line-height:1;flex:none}
+.zbadge small{font-size:6.5px;font-weight:800;letter-spacing:.12em}
+.zbadge b{font-size:13.5px;font-weight:800;margin-top:2px}
+.zbadge.sm{width:34px;height:34px;border-radius:6px}.zbadge.sm b{font-size:11.5px}.zbadge.sm small{font-size:5.5px}
+.zchips{display:flex;flex-wrap:wrap;gap:5px}
+.zchips span{height:22px;padding:0 7px;border-radius:6px;background:var(--bg);font-size:11px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.zchips span.g{background:var(--acc2);color:#0b5d41}
+.zmore{width:calc(100% + 20px);margin:0 -10px;height:40px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--acc);display:flex;align-items:center;justify-content:center;gap:6px}
+.zbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px 8px 8px;text-align:left;width:100%}
+.zbt{flex:1;min-width:0}
+.zbt b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbt small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* cars */
+.veh{display:flex;align-items:center;gap:12px;min-height:64px;width:100%;text-align:left}
+.cimg{width:64px;height:40px;border-radius:9px;background:#f4f5f7 url(cars.webp) 0 0/200% 100% no-repeat;flex:none}
+.cimg.sm{width:46px;height:30px;border-radius:7px}
+.cimg.add0{background:#fff;box-shadow:inset 0 0 0 1.5px #d2d5db;display:grid;place-items:center;font-size:20px;color:#8d939c}
+.veh .tx b{display:block;font-size:13.5px;font-weight:600}
+.pl{display:inline-flex;margin-top:3px;height:19px;padding:0 6px;border-radius:4px;box-shadow:inset 0 0 0 1.2px #2a3a5a;font:800 10.5px Overpass,var(--sans);color:#24324f;align-items:center;letter-spacing:.04em;background:#fbfaf6}
+/* time */
+.tcard{background:#fff;border-radius:18px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:12px}
+.thero{display:flex;align-items:center;justify-content:space-between}
+.tmid{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tmid small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.tmid b{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tmid span{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stepb{width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:22px;font-weight:500;display:grid;place-items:center;color:var(--ink);transition:scale 120ms,opacity 160ms}
+.stepb:active{scale:.92}.stepb[disabled]{opacity:.3}
+.ruler{position:relative;height:56px;overflow:clip;touch-action:none;cursor:ew-resize;outline:none;border-radius:10px;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.ruler:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.rtrack{position:absolute;left:0;top:0;height:56px;will-change:transform}
+.rtrack .band{position:absolute;top:26px;height:6px;border-radius:3px}
+.rtrack .band.p{background:var(--acc)}
+.rtrack .band.f{background:repeating-linear-gradient(135deg,#7fcfa9 0 3px,#d6efe2 3px 6px)}
+.rtrack i{position:absolute;top:8px;width:1.5px;height:10px;margin-left:-.75px;background:#c3c7ce;border-radius:1px}
+.rtrack i.mj{height:15px;top:5px;background:#7d828b}
+.rtrack span{position:absolute;top:37px;translate:-50% 0;font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rtrack span.six{color:#0b5d41;font-weight:800}
+.needle{position:absolute;left:50%;top:2px;width:3px;height:34px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.cta .sep{width:1px;height:18px;background:rgba(255,255,255,.3)}
+/* review */
+.rrow{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;text-align:left;padding:8px 0}
+.rrow+.rrow,.rrow+.row{border-top:1px solid var(--line)}
+.rt{flex:1;min-width:0}
+.rt small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.rt b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt small.gr{color:#0b5d41;font-weight:600;margin-top:1px}
+.ed{font-size:12.5px;font-weight:600;color:var(--acc);flex:none}
+.ricon{width:34px;height:34px;border-radius:9px;background:var(--acc2);display:grid;place-items:center;flex:none}
+.cc{position:relative;width:50px;height:32px;border-radius:5px;background:#1b2433 url(card.webp) center/cover;box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(255,255,255,.15);flex:none}
+.cc::after{content:attr(data-l);position:absolute;right:4px;bottom:2px;font:600 6.5px Inter,sans-serif;color:rgba(255,255,255,.85);letter-spacing:.08em}
+.shb{font-size:13px;line-height:1.45;color:#3a3f48;display:flex;flex-direction:column;gap:8px}
+.shb .row span{font-size:13px}
+.copt{display:flex;align-items:center;gap:11px;min-height:54px;width:100%;text-align:left;border-radius:12px;padding:0 10px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.copt[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.signph{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:14px;padding:12px}
+.signph .sg{width:92px;height:140px;flex:none;background:#fff;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sg),0 2px 8px rgba(0,0,0,.12);padding:4px}
+.signph .sg svg{width:100%;height:100%}.signph .sg .hl{display:none}.signph .sg text{font-family:Overpass,Arial,sans-serif;font-weight:800;fill:var(--sg)}
+.signph p{font-size:12px;line-height:1.4;color:var(--mut)}
+/* parked */
+#s5{background:#d9dcd6}
+.pmap{position:absolute;left:0;right:0;top:0;height:300px;overflow:clip}
+.pmap svg{position:absolute;inset:0;width:100%;height:100%}
+.ptop{position:absolute;left:12px;right:12px;top:14px;display:flex;justify-content:center}
+.pill{height:30px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c47f;box-shadow:0 0 0 3px rgba(34,196,127,.25)}
+.psheet{position:absolute;left:0;right:0;bottom:0;top:250px;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:8px 14px 26px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none}
+.psheet::-webkit-scrollbar{display:none}
+.toast{position:absolute;left:14px;right:14px;top:-48px;height:36px;border-radius:12px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;opacity:0;translate:0 8px;transition:opacity 260ms,translate 320ms var(--eo);pointer-events:none}
+.toast.on{opacity:1;translate:0 0}
+.ptime{display:flex;justify-content:space-between;align-items:flex-end;padding:0 2px}
+.ptime small{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
+.ptime b{font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ptime .pe{text-align:right}.ptime .pe b{font-size:17px;letter-spacing:-.01em}
+.pbar{position:relative;height:10px;border-radius:5px;background:#e1e4e8;overflow:clip;margin-top:-2px}
+.pbar i{position:absolute;top:0;bottom:0}
+.pbar .p{left:0;background:var(--acc)}
+.pbar .f{background:repeating-linear-gradient(135deg,#7fcfa9 0 4px,#d6efe2 4px 8px)}
+.pbar .now{width:2px;background:#fff}
+.plab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:-5px;font-variant-numeric:tabular-nums}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts3 button{height:64px;border-radius:14px;background:#fff;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink)}
+.acts3 button span{color:var(--acc);display:grid}
+.acts3 button[aria-pressed=true]{background:var(--acc2)}
+.endp{height:42px;font-size:14px;font-weight:600;color:#c0392b;flex:none}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px Overpass,var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.avt{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#22c47f,#0b7a55,#7be0b3,#22c47f);display:grid;place-items:center;margin:0}
+.avt span{width:30px;height:30px;border-radius:50%;background:#fff;color:#0b5d41;font-size:11.5px;font-weight:800;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #fff}
+.hello{padding:4px 2px 0}
+.hello small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.hello h1{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:1px}
+.locpill{align-self:flex-start;height:32px;padding:0 12px 0 10px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:-2px}
+.locpill small{color:var(--mut);font-weight:500}
+.fwhere{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#2f343c}
+.fwhere span{flex:1}
+.info{width:22px;height:22px;border-radius:50%;background:var(--bg);font:700 12px Georgia,serif;font-style:italic;color:var(--mut);display:grid;place-items:center}
+.info[aria-expanded=true]{background:var(--ink);color:#fff}
+.srcnote{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:-4px}
+.nobuy{position:absolute;top:0;height:22px;display:flex;align-items:flex-start;justify-content:center}
+.nobuy em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#0b5d41;background:var(--acc2);border-radius:5px;padding:2px 6px;margin-top:-1px}
+.rtrack i.off{background:#dfe2e6}.rtrack span.off{color:#c3c7ce}
+.tix{background:#fff;border-radius:18px;overflow:clip}
+.tstrip{position:relative;height:70px;overflow:clip}
+.tstrip svg{position:absolute;inset:0;width:100%;height:100%}
+.tstrip .zbadge.zon{left:12px;bottom:8px}
+.tsec{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;text-align:left}
+.tsec+.tsec{border-top:1px dashed #dfe2e6}
+.tsec .span{display:flex;align-items:center;gap:10px;margin:2px 0}
+.tsec .span>span b{font-size:17px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tsec .span>span small{display:block;font-size:10.5px;color:var(--mut);font-weight:500}
+.tsec .span i{flex:1;max-width:40px;height:2px;background:linear-gradient(90deg,var(--acc),#7fcfa9);border-radius:1px;position:relative}
+.tsec .span i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left-color:#7fcfa9;border-right:0}
+.tsec .rt b{white-space:normal}
+.endhero{text-align:center;display:flex;flex-direction:column;align-items:center;padding:8px 0 6px}
+.endic{width:62px;height:62px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 8px 20px rgba(11,122,85,.3)}
+.endhero h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:14px}
+.endhero p{font-size:13px;color:var(--mut);margin-top:3px}
+.cta.dang{background:#c0392b;margin-top:8px}
+/* ---- uniform header ---- */
+.nav{height:50px;padding:0 10px;justify-content:space-between}
+.nav .back,.nav .cls{width:36px;height:36px;padding:0;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);display:grid;place-items:center;color:var(--ink);position:relative;z-index:1}
+.nav .back svg,.nav .cls svg{width:18px;height:18px}
+.nav h2.stp{font-size:13px;font-weight:600;color:var(--ink);left:56px;right:56px}
+.segs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 16px 8px}
+.segs i{height:4px;border-radius:2px;background:#dfe2e6;overflow:clip;position:relative}
+.segs i.on{background:var(--acc)}
+.tl{position:relative;height:66px;touch-action:none;cursor:pointer;outline:none;margin:0 6px}
+.tl:focus-visible .tlbar{box-shadow:0 0 0 2px var(--acc)}
+.tlbar{position:absolute;left:0;right:0;top:14px;height:24px;border-radius:12px;background:#e8eaee;overflow:clip}
+.tlpaid{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:12px 0 0 12px}
+.tlfree{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#bfe6d2 0 5px,#e3f4ea 5px 10px);display:grid;place-items:center;transition:filter 200ms}
+.tlfree span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#0b5d41;text-transform:uppercase}
+.tl.over .tlfree{filter:brightness(.94) saturate(1.4)}
+.tlh{position:absolute;top:8px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08);display:grid;place-items:center;transition:scale 160ms}
+.tlh span{width:4px;height:14px;border-radius:2px;background:var(--acc);box-shadow:-5px 0 0 -0.5px #c9cdd3,5px 0 0 -0.5px #c9cdd3}
+.tl.drag .tlh{scale:1.12}
+.tl.anim .tlh{transition:left 240ms var(--eo),scale 160ms}.tl.anim .tlpaid{transition:width 240ms var(--eo)}
+.tlticks{position:absolute;left:0;right:0;top:46px;height:16px;font-size:10.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.tlticks span{position:absolute;translate:-50% 0;white-space:nowrap}
+.tlticks span.now{translate:0 0}
+.tlticks span:last-child{translate:-100% 0}
+.tlticks span.six{color:#0b5d41;font-weight:800}
+.mbar{position:relative;display:block;height:8px;border-radius:4px;background:#e8eaee;overflow:clip;margin:6px 0 5px;max-width:210px}
+.mbar i{position:absolute;top:0;bottom:0}
+.mbar .p{left:0;background:var(--acc)}
+.mbar .f{background:repeating-linear-gradient(135deg,#bfe6d2 0 3px,#e3f4ea 3px 6px)}
+.sheet{max-height:92%;overflow-y:auto;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet h3:empty{display:none}
+.rcpt{position:relative;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 1px 0 rgba(0,0,0,.04),0 0 0 1px #eceef1;padding:14px 14px 18px;margin-bottom:10px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/12px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle 6px at 50% 100%,transparent 5.5px,#000 6px) bottom/12px 8px repeat-x}
+.rh{display:flex;align-items:center;gap:9px}
+.rh img{width:30px;height:30px;border-radius:8px}
+.rh b{display:block;font:800 14px Overpass,var(--sans)}
+.rh small{font-size:11px;color:var(--mut)}
+.rh .paid{margin-left:auto;height:22px;padding:0 8px;border-radius:6px;border:1.5px solid var(--acc);color:var(--acc);font-size:10.5px;font-weight:800;letter-spacing:.1em;display:grid;place-items:center;rotate:-4deg}
+.ramt{text-align:center;padding:14px 0 12px;border-bottom:1.5px dashed #e1e4e8}
+.ramt small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.ramt b{font-size:32px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ramt span{display:block;font-size:11.5px;color:var(--mut)}
+.rsec{padding:8px 0;border-bottom:1.5px dashed #e1e4e8}
+.rsec div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0}
+.rsec span{color:var(--mut)}
+.rsec b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.rsec .rt2 span{color:var(--ink);font-weight:700}.rsec .rt2 b{font-weight:800}
+.rbar{display:flex;justify-content:center;gap:1.6px;height:34px;margin-top:12px}
+.rbar i{display:block;height:100%;background:#1d2027}
+.rid{text-align:center;font-size:9.5px;color:var(--mut);margin-top:5px;letter-spacing:.02em}
+.opts{background:#fff;border-radius:18px;padding:4px 0}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;text-align:left;cursor:pointer}
+.opt+.opt{border-top:1px solid var(--line)}
+.opt .rd{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c5c9d1;flex:none;transition:box-shadow 160ms}
+.opt[aria-checked=true] .rd{box-shadow:inset 0 0 0 7px var(--acc)}
+.opt[aria-checked=true]{background:linear-gradient(90deg,rgba(11,122,85,.06),transparent 70%)}
+.ot{flex:1;min-width:0}
+.ot b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ot b em{font-style:normal;font-size:10px;font-weight:700;color:#0b5d41;background:var(--acc2);border-radius:5px;padding:2px 6px;letter-spacing:.02em}
+.ot small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
+.op{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;background:var(--bg);border-radius:11px;height:36px}
+.stepper button{width:34px;height:36px;font-size:18px;font-weight:500;display:grid;place-items:center;color:var(--ink)}
+.stepper button[disabled]{opacity:.3}
+.stepper b{min-width:40px;text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.wcard{background:#fff;border-radius:18px;padding:14px 12px 12px}
+.whead{text-align:center}
+.whead small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+.whead b{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.whead span{display:block;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.wheel{position:relative;height:180px;display:grid;grid-template-columns:1fr 34px 1fr 40px;align-items:center;margin:8px 6px 4px;perspective:600px;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wband{position:absolute;left:0;right:0;top:72px;height:36px;border-radius:10px;background:#eef0f3;pointer-events:none}
+.wcol{position:relative;height:180px;overflow-y:scroll;scrollbar-width:none;padding:72px 0;outline:none;transform-style:preserve-3d;cursor:grab;overscroll-behavior:contain}
+.wcol::-webkit-scrollbar{display:none}
+.wcol.drag{cursor:grabbing;scroll-snap-type:none}
+.wcol:focus-visible{box-shadow:inset 0 0 0 2px var(--acc);border-radius:10px}
+.wi{height:36px;display:grid;place-items:center end;padding-right:12px;scroll-snap-align:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);backface-visibility:hidden;transform-origin:center center}
+#wM .wi{place-items:center start;padding:0 0 0 12px}
+.wi.dis{color:#c3c7ce}
+.wlab{font-size:15px;font-weight:600;color:var(--ink);position:relative;z-index:1}
+.wfoot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);padding:2px 4px 0}
+.wfoot i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.dotp{background:var(--acc)}.dotf{background:repeating-linear-gradient(135deg,#7fcfa9 0 2px,#d6efe2 2px 4px)}
+/* flow rail beside the phone */
+.flow{display:flex;flex-direction:column;gap:2px;margin:12px 0 6px}
+.flow button{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:10px;font-size:13.5px;color:#5b5f69;text-align:left;transition:background-color 160ms,color 160ms}
+.flow button:hover{background:rgba(0,0,0,.04)}
+.flow button i{width:22px;height:22px;border-radius:50%;background:#eceef1;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none;transition:background-color 160ms,color 160ms}
+.flow button.done i{background:#d8efe4;color:#0b5d41}
+.flow button[aria-current=step]{background:#fff;color:#14171c;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.flow button[aria-current=step] i{background:var(--acc);color:#fff}
+@media (prefers-reduced-motion:reduce){.sc,.sc.cur,.found,.sheet,.lock,.ntf,.hl,.reticle{transition:none}.spin{animation:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hd">
+    <div class="eyebrow"><img src="app-icon.webp" alt="" style="width:18px;height:18px;border-radius:4.5px;vertical-align:-4px;margin-right:6px">Parking · Meter</div>
+    <h1>Point at the sign. Pay only for the time that costs.</h1>
+    <p>The whole street parking flow: find the zone by scanning the sign, pick the car by plate, choose a time that never charges for free hours, pay, and get a reminder before paid time runs out.</p>
+  </header>
+
+  <section class="stage">
+    <div class="dev"><div class="fit">
+      <div class="iph">
+        <i class="b l" style="top:18%;height:4%"></i><i class="b l" style="top:25%;height:7%"></i><i class="b l" style="top:34%;height:7%"></i><i class="b r" style="top:26%;height:10%"></i>
+        <div class="scr"><div class="di"></div>
+        <div class="ui" id="ui" data-w="305">
+
+          <section class="sc cur" id="s0" aria-label="Park">
+            <div class="bd" style="padding-top:10px">
+              <div class="appbar"><span class="brand"><img src="app-icon.webp" alt="">Meter</span><button class="avt" aria-label="Account, Darshan"><span>DR</span></button></div>
+              <div class="hello"><small>Good afternoon, Darshan</small><h1>Park near you</h1></div>
+              <button class="locpill" id="locpill"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M6 13.5S1 8.6 1 5.4a5 5 0 0 1 10 0C11 8.6 6 13.5 6 13.5z" fill="#2563eb"/><circle cx="6" cy="5.3" r="1.9" fill="#fff"/></svg><span>Central Ave &amp; Roosevelt St</span><small>Phoenix</small></button>
+              <div class="mapc">
+                <div class="map" id="map">
+                  <svg viewBox="0 0 900 675" preserveAspectRatio="xMidYMid slice" aria-label="Aerial map of the block around you. Tap a curb to see its rules." role="group">
+                    <image href="map-aerial.webp" x="0" y="0" width="900" height="675"/>
+                    <rect width="900" height="675" fill="rgba(255,255,255,.08)"/>
+                    <text x="300" y="181" class="st">ROOSEVELT ST</text><text x="300" y="594" class="st">PORTLAND ST</text>
+                    <text x="557" y="70" class="st" transform="rotate(-90 557 70)">CENTRAL AVE</text>
+                    <g class="seg" data-z="4519" tabindex="0" role="button" aria-label="Zone 4519, west side of Central Ave"><path class="hit" d="M486 222V530"/><path class="ln" d="M486 222V530" stroke="#22c47f"/></g>
+                    <g class="seg" data-z="4521" tabindex="0" role="button" aria-label="Zone 4521, east side of Central Ave, your side"><path class="hit" d="M626 222V530"/><path class="ln" d="M626 222V530" stroke="#22c47f"/></g>
+                    <g class="seg" data-z="LOAD" tabindex="0" role="button" aria-label="Loading zone on Roosevelt St"><path class="hit" d="M150 201H458"/><path class="ln" d="M150 201H458" stroke="#f2b233"/></g>
+                    <g class="seg" data-z="NOPK" tabindex="0" role="button" aria-label="No parking on Roosevelt St"><path class="hit" d="M668 142H888"/><path class="ln" d="M668 142H888" stroke="#ff5a43" stroke-dasharray="18 12"/></g>
+                    <g class="tag" id="tag4521" transform="translate(642 292)"><rect width="88" height="40" rx="11"/><text x="44" y="28">4521</text></g>
+                    <g class="tag" id="tag4519" transform="translate(382 392)"><rect width="88" height="40" rx="11"/><text x="44" y="28">4519</text></g>
+                    <g id="me" transform="translate(648 442)"><circle class="acc" r="48" fill="rgba(37,99,235,.22)"/><path d="M0 0 -26 -60A66 66 0 0 1 26 -60Z" fill="rgba(37,99,235,.3)" transform="rotate(-30)"/><circle r="17" fill="#2563eb" stroke="#fff" stroke-width="7"/></g>
+                  </svg>
+                  <button class="recenter" id="recenter" aria-label="Show the curb nearest you"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 1.5 1.8 7l5.4 1.8L9 14.2z"/></svg></button>
+                </div>
+                <div class="legend"><span><i style="background:#22c47f"></i>Paid</span><span><i style="background:#f2b233"></i>Loading</span><span><i style="background:repeating-linear-gradient(90deg,#ff5a43 0 4px,transparent 4px 7px)"></i>No parking</span><span class="lg-r">Tap a curb</span></div>
+                <div class="pick" id="pick" aria-live="polite"></div>
+              </div>
+              <div class="card" style="padding:4px 14px">
+                <div class="lab" style="padding-top:8px">RECENT ZONES</div>
+                <button class="rec" data-z="4510"><span class="ic">4510</span><span><b>Washington St at 1st Ave</b><small>$1.50 an hour · 3 hour max</small></span></button>
+                <button class="rec" data-z="4732"><span class="ic">4732</span><span><b>Roosevelt Row</b><small>$2.00 an hour · 2 hour max</small></span></button>
+              </div>
+            </div>
+            <div class="ft2">
+              <button class="cta g" id="goScan"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2H6M12 2h2.5A1.5 1.5 0 0 1 16 3.5V6M16 12v2.5a1.5 1.5 0 0 1-1.5 1.5H12M6 16H3.5A1.5 1.5 0 0 1 2 14.5V12M5 9h8"/></svg>Scan the parking sign</button>
+              <button class="cta2" id="goType">Enter the zone number</button>
+            </div>
+          </section>
+
+          <section class="sc" id="s1" aria-label="Scan the sign" style="background:#000">
+            <div class="cam">
+              <div class="photo">
+                <img src="photo-sign.webp" alt="Camera view of a parking sign at the curb">
+                <div class="sign" id="sign" aria-hidden="true">
+                  <svg viewBox="0 0 180 274">
+                    <rect class="hl" x="12" y="10" width="156" height="68" rx="4"/>
+                    <rect class="hl" x="12" y="82" width="156" height="50" rx="4"/>
+                    <rect class="hl" x="9" y="176" width="162" height="90" rx="7"/>
+                    <text x="90" y="42" font-size="34" text-anchor="middle" textLength="118" lengthAdjust="spacingAndGlyphs">2 HOUR</text>
+                    <text x="90" y="73" font-size="29" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs">PARKING</text>
+                    <text x="90" y="103" font-size="19" text-anchor="middle" textLength="134" lengthAdjust="spacingAndGlyphs">8 AM TO 6 PM</text>
+                    <text x="90" y="126" font-size="16" text-anchor="middle" textLength="120" lengthAdjust="spacingAndGlyphs">MON THRU SAT</text>
+                    <path d="M30 153h120M30 153l11-8M30 153l11 8M150 153l-11-8M150 153l-11 8" stroke="var(--sg)" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="14" y="180" width="152" height="82" rx="5" fill="var(--sg)"/>
+                    <text x="90" y="201" font-size="14" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs" style="fill:#fff">PAY BY APP</text>
+                    <text x="90" y="216" font-size="10" text-anchor="middle" style="fill:#fff;letter-spacing:.24em">ZONE</text>
+                    <text x="90" y="252" font-size="40" text-anchor="middle" textLength="106" lengthAdjust="spacingAndGlyphs" style="fill:#fff">4521</text>
+                  </svg>
+                </div>
+                <svg class="reticle" id="ret" viewBox="0 0 220 314" aria-hidden="true"><path class="rs" d="M3 31V13A10 10 0 0 1 13 3H31M189 3H207A10 10 0 0 1 217 13V31M217 283V301A10 10 0 0 1 207 311H189M31 311H13A10 10 0 0 1 3 301V283"/><path class="rf" d="M3 31V13A10 10 0 0 1 13 3H31M189 3H207A10 10 0 0 1 217 13V31M217 283V301A10 10 0 0 1 207 311H189M31 311H13A10 10 0 0 1 3 301V283"/></svg>
+              </div>
+              <div class="camtop"><button class="xbtn" id="camX" aria-label="Close camera"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button><span class="chip" id="camChip" role="status" aria-live="polite">Point at the parking sign</span><span style="width:34px"></span></div>
+              <div class="camfoot" id="camFoot"><p>Fit the whole sign in the frame</p><button class="typeit" id="camType">Type the zone instead</button></div>
+              <div class="found" id="found" role="dialog" aria-label="Zone found">
+                <div class="fz"><div><small>Zone on the sign</small><b>4521</b></div><span class="ok"><svg width="11" height="11" viewBox="0 0 11 11"><path d="M2 5.7 4.4 8 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Matches where you are</span></div>
+                <div class="rules"><span>2 hour max</span><span>8 AM to 6 PM</span><span>Mon to Sat</span><span>$1.50 an hour</span></div>
+                <div class="fwhere"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M6 13.5S1 8.6 1 5.4a5 5 0 0 1 10 0C11 8.6 6 13.5 6 13.5z" fill="var(--acc)"/><circle cx="6" cy="5.3" r="1.9" fill="#fff"/></svg><span>Central Ave, east side</span><button class="info" id="srcInfo" aria-expanded="false" aria-label="Where this comes from">i</button></div>
+                <div class="fine srcnote" id="srcNote" hidden>The zone and hours are read from the sign. The rate comes from the city's list for zone 4521.</div>
+                <div class="btns"><button class="cta2" id="foundRe">Scan again</button><button class="cta g" id="foundOk">Use 4521</button></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sc" id="s1b" aria-label="Enter zone">
+            <div class="nav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><h2 class="stp">Enter zone</h2><button class="cls" data-close aria-label="Cancel and go home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div>
+            <div class="bd">
+              <div class="fine" style="padding:0 2px">It's the big number on the green panel at the bottom of the sign.</div>
+              <div class="zin"><input id="zIn" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Zone number" autocomplete="off"></div>
+              <div class="card" id="zRes" style="display:none" aria-live="polite"></div>
+            </div>
+            <div class="ft2"><button class="cta g" id="zOk" aria-disabled="true">Continue</button></div>
+          </section>
+
+          <section class="sc" id="s2" aria-label="Choose your car">
+            <div class="nav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><h2 class="stp">Step 1 of 3 · Car</h2><button class="cls" data-close aria-label="Cancel and go home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div><div class="segs" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i></div>
+            <div class="bd">
+              <h1 class="lt">Which car?</h1>
+              <div class="zsel" id="zoneCard">
+                <div class="zstrip" aria-hidden="true"><svg viewBox="400 236 450 150" preserveAspectRatio="xMidYMid slice"><image href="map-aerial.webp" x="0" y="0" width="900" height="675"/><path id="zCurb" d="M626 222V530" stroke="#22c47f" stroke-width="10" stroke-linecap="round"/></svg>
+                  <span class="zbadge zon"><small>ZONE</small><b id="zNum">4521</b></span>
+                  <button class="zchg" data-to="s0">Change</button></div>
+                <div class="zhd"><b id="zName">Central Ave, east side</b><small id="zSub">Roosevelt St to Portland St</small></div>
+                <div class="zstats"><div><small>Rate</small><b>$1.50<em>/h</em></b></div><div><small>Max stay</small><b>2 h</b></div><div><small>Paid until</small><b>6 PM</b></div></div>
+                <button class="zrules" data-sheet="rules"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--acc)" stroke-width="1.6"><rect x="3" y="1.5" width="10" height="13" rx="2"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3" stroke-linecap="round"/></svg>Rules and sign<span>Free after 6 PM</span><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#a4a8b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l5 5-5 5"/></svg></button>
+              </div>
+              <div class="sech">YOUR CARS</div>
+              <div class="card list" role="radiogroup" aria-label="Car" id="cars">
+                <button class="veh" role="radio" aria-checked="true" data-p="8KF2391"><span class="plate"><small>ARIZONA</small><b>8KF 2391</b></span><span class="tx"><b>8KF 2391</b><small>Arizona · used last time</small></span><span class="rad"></span></button>
+                <button class="veh" role="radio" aria-checked="false" data-p="CRT5510"><span class="plate"><small>ARIZONA</small><b>CRT 5510</b></span><span class="tx"><b>CRT 5510</b><small>Arizona</small></span><span class="rad"></span></button>
+                <button class="veh" id="addV" aria-expanded="false"><span class="plate add0">+</span><span class="tx"><b>Add a car</b><small>Plate and state</small></span></button>
+                <div class="add" id="addF"><select aria-label="State"><option>AZ</option><option>CA</option><option>NM</option><option>NV</option></select><input id="addP" maxlength="8" placeholder="Plate" aria-label="Plate number" autocomplete="off"><button id="addS">Add</button></div>
+              </div>
+              <div class="fine pad">Officers check the plate, so it has to match the car at the curb.</div>
+            </div>
+            <div class="ft2"><button class="cta" id="vOk">Continue</button></div>
+          </section>
+
+          <section class="sc" id="s3" aria-label="How long">
+            <div class="nav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><h2 class="stp">Step 2 of 3 · Time</h2><button class="cls" data-close aria-label="Cancel and go home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div><div class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i></div>
+            <div class="bd">
+              <h1 class="lt">Back by when?</h1>
+              <button class="zbar" data-sheet="rules"><span class="zbadge sm"><small>ZONE</small><b class="zN">4521</b></span><span class="zbt"><b class="zNm">Central Ave, east side</b><small>$1.50/h · 2 h max · free after 6 PM</small></span><svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#a4a8b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5l-5 5"/></svg></button>
+              <div class="wcard">
+                <div class="whead"><small>Back by</small><b id="wEnd">5:40 PM</b><span id="wDur">1 h · $1.50</span></div>
+                <div class="wheel" aria-label="How long you'll park">
+                  <div class="wband" aria-hidden="true"></div>
+                  <div class="wcol" id="wH" tabindex="0" role="spinbutton" aria-label="Hours" data-unit="h"></div>
+                  <div class="wlab" aria-hidden="true">h</div>
+                  <div class="wcol" id="wM" tabindex="0" role="spinbutton" aria-label="Minutes" data-unit="min"></div>
+                  <div class="wlab" aria-hidden="true">min</div>
+                </div>
+                <div class="wfoot"><span><i class="dotp"></i>Paid until 6 PM</span><span><i class="dotf"></i>Free after</span><span>2 h limit</span></div>
+              </div>
+              <div class="note" id="note" aria-live="polite"></div>
+            </div>
+            <div class="ft2"><div class="fine" style="text-align:center"><span id="cPark">$1.50</span> parking + $0.35 service fee = <b id="cTot" style="color:var(--ink)">$1.85</b></div><button class="cta" id="tOk"><span>Review</span><span class="sep"></span><span id="tP">$1.85</span></button></div>
+          </section>
+
+          <section class="sc" id="s4" aria-label="Review and pay">
+            <div class="nav"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><h2 class="stp">Step 3 of 3 · Pay</h2><button class="cls" data-close aria-label="Cancel and go home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div><div class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <div class="bd">
+              <h1 class="lt">Review and pay</h1>
+              <div class="tix">
+                <div class="tstrip" aria-hidden="true"><svg viewBox="400 236 450 130" preserveAspectRatio="xMidYMid slice"><image href="map-aerial.webp" x="0" y="0" width="900" height="675"/><path class="tCurb" d="M626 222V530" stroke="#22c47f" stroke-width="10" stroke-linecap="round"/></svg><span class="zbadge zon"><small>ZONE</small><b class="zN">4521</b></span></div>
+                <button class="tsec" data-to="s0"><span class="rt"><small>Where</small><b class="zNm">Central Ave, east side</b><small class="zS2">Roosevelt St to Portland St</small></span><span class="ed">Edit</span></button>
+                <button class="tsec" data-to="s3"><span class="rt"><small>When · Today</small><span class="span"><span><b id="rStart">4:40 PM</b><small>Start</small></span><i></i><span><b id="rEnd">6:00 PM</b><small>Paid until</small></span></span><span class="mbar" aria-hidden="true"><i class="p" id="mbP"></i><i class="f" id="mbF"></i></span><small id="rFree" class="gr">1 h 20 min paid, then free until 8 AM</small></span><span class="ed">Edit</span></button>
+                <button class="tsec" data-to="s2"><span class="plate" id="rPlate"><small>ARIZONA</small><b>8KF 2391</b></span><span class="rt"><small>Car</small><b id="rCar">8KF 2391</b><small id="rSt">Arizona plate</small></span><span class="ed">Edit</span></button>
+              </div>
+              <div class="card list">
+                <button class="tg" id="remind" role="switch" aria-checked="true"><span><b>Remind me 15 min before</b><small id="remS">At 5:45 PM, on your Lock Screen</small></span><span class="sw"></span></button>
+              </div>
+              <div class="sech">PAYMENT</div>
+              <div class="card list">
+                <button class="rrow" data-sheet="cards"><span class="cc" id="ccImg" data-l="•• 4417"></span><span class="rt"><b id="ccName">Visa ending 4417</b><small id="ccSub">Expires 08/29</small></span><span class="ed">Change</span></button>
+                <div class="row"><span id="rPLab">Parking, 1 h 20 min</span><b id="rPark">$2.00</b></div>
+                <div class="row"><span>Service fee</span><b>$0.35</b></div>
+                <div class="row tot"><span>Total</span><b id="rTot">$2.35</b></div>
+              </div>
+              <div class="fine pad">You can end parking early at any time. Paid time you don't use isn't refunded.</div>
+            </div>
+            <div class="ft2"><button class="cta g" id="pay"><span>Pay and start</span><span class="sep"></span><span id="payP">$2.35</span></button></div>
+          </section>
+
+          <section class="sc" id="s5" aria-label="Parking session">
+            <div class="pmap" aria-label="Map: your car on Central Ave, east side, and you" role="img">
+              <svg viewBox="520 170 360 354" preserveAspectRatio="xMidYMid slice"><image href="map-aerial.webp" x="0" y="0" width="900" height="675"/><rect x="470" y="150" width="430" height="420" fill="rgba(0,0,0,.08)"/><path d="M626 222V530" stroke="#22c47f" stroke-width="9" stroke-linecap="round" opacity=".9"/><path id="route" d="M780 300C720 300 660 300 648 340S640 384 630 392" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" opacity="0"/><g transform="translate(613 396) scale(.8)"><path d="M0 0c-24-24-34-36-34-52a34 34 0 0 1 68 0c0 16-10 28-34 52z" fill="#14171c" stroke="#fff" stroke-width="5"/><path d="M-15 -60h30l5 12v13h-40v-13z" fill="#fff"/></g><g transform="translate(790 300)"><circle r="34" fill="rgba(37,99,235,.2)"/><circle r="13" fill="#2563eb" stroke="#fff" stroke-width="5"/></g></svg>
+              <div class="ptop"><span class="pill"><i></i>Parked · Zone 4521</span></div>
+            </div>
+            <div class="psheet">
+              <div class="grab"></div>
+              <div class="toast" id="aBan" role="status">Paid $2.35. Receipt emailed.</div>
+              <div class="ptime"><div><small>Paid time left</small><b id="aLeft">1:20:00</b></div><div class="pe"><small id="aEndL">Paid until</small><b id="aEnd">6:00 PM</b></div></div>
+              <div class="pbar"><i class="p" id="pbP"></i><i class="f" id="pbF"></i><i class="now" id="pbN"></i></div>
+              <div class="plab"><span>4:40</span><span id="pbMid">6 PM, free after</span><span id="pbEnd">6:40</span></div>
+              <div class="acts3">
+                <button id="ext"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.5v7M6.5 10h7"/></svg></span>Add time</button>
+                <button id="dir"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M17 3 3 9.2l6 2 2 6z"/></svg></span>Directions</button>
+                <button data-sheet="receipt"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h10v15l-2.5-1.6L10 17.5l-2.5-1.6L5 17.5z"/><path d="M7.5 7h5M7.5 10h5" stroke-linecap="round"/></svg></span>Receipt</button>
+              </div>
+              <div class="card list in2">
+                <div class="row"><span>Car</span><b id="aCar">AZ 8KF 2391</b></div>
+                <div class="row"><span>Reminder</span><b id="aRem">5:45 PM</b></div>
+                <div class="row"><span>Walk back</span><b id="aWalk">4 min · 290 m</b></div>
+              </div>
+              <button class="endp" id="endE">End parking</button>
+            </div>
+          </section>
+
+          <section class="sc" id="s6" aria-label="Parking ended">
+            <div class="bd" style="padding-top:34px">
+              <div class="endhero"><span class="endic"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 15.5l5 5L23 10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>Parking ended</h1><p id="eSub">You parked for 12 min on Central Ave.</p></div>
+              <div class="tix">
+                <div class="tsec" style="cursor:default"><span class="rt"><small>Session</small><span class="span"><span><b>4:40 PM</b><small>Started</small></span><i></i><span><b id="eEnd">4:52 PM</b><small>Ended</small></span></span></span></div>
+                <div class="tsec" style="cursor:default"><span class="plate"><small>ARIZONA</small><b id="ePlate">8KF 2391</b></span><span class="rt"><small>Zone 4521</small><b>Central Ave, east side</b></span></div>
+              </div>
+              <div class="card list">
+                <div class="row"><span>Paid</span><b id="ePaid">$2.35</b></div>
+                <div class="row"><span>Paid time not used</span><b id="eLeft">1 h 8 min</b></div>
+                <div class="row"><span>Reminder</span><b>Canceled</b></div>
+              </div>
+              <div class="fine pad" id="eNote">Unused paid time isn't refunded. Your receipt is in your email and in History.</div>
+            </div>
+            <div class="ft2"><button class="cta" id="eDone">Done</button></div>
+          </section>
+
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="extS" role="dialog" aria-label="Details"><div class="grab"></div><h3 id="extH"></h3><div id="extP" class="shb"></div><button class="cta" id="extX">Done</button></div>
+
+          <div class="lock" id="lock" aria-hidden="true">
+            <div class="wp"></div>
+            <div class="lk"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#fff" stroke-width="1.8"><rect x="1" y="8" width="12" height="9" rx="2.5" fill="#fff" stroke="none"/><path d="M3.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg></div>
+            <div class="dt">Tuesday, August 18</div>
+            <div class="tm" id="lt">5:45</div>
+            <div class="stack">
+              <div class="ntf glass" id="ntf" role="button" tabindex="0" aria-expanded="false" aria-label="Parking notification. Tap for actions.">
+                <div class="t1"><img class="ai" src="app-icon.webp" alt="Meter"><div style="flex:1;min-width:0"><div class="h">Paid parking ends at 6 PM<span>now</span></div><div class="from">METER</div><p id="ntfP"></p></div></div>
+                <div class="reply" id="reply" role="status"></div>
+                <div class="nacts"><div><div class="in">
+                  <button data-n="add">Add 15 min <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="6"/><path d="M7.5 4.5v3l2 1.5"/></svg></button>
+                  <button data-n="car">Walk back to my car <svg width="15" height="15" viewBox="0 0 15 15" fill="#111"><path d="M13.5 1.5 1.8 6.6l5 1.6L8.4 13.2z"/></svg></button>
+                  <button data-n="end">I've left, end parking <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l9 9M12 3l-9 9"/></svg></button>
+                </div></div></div>
+                <span class="peek"></span>
+              </div>
+              <div class="la" role="group" aria-label="Parking Live Activity">
+                <div class="zs" aria-hidden="true"><small>ZONE</small><b>4521</b><i>2 HR</i></div>
+                <div class="mid"><b>Central Ave</b><small><span id="laCar" hidden>8KF 2391</span><span id="laS">free from 6 PM</span></small><div class="bar"><div class="p" id="lp"></div><div class="f" id="lf"></div></div></div>
+                <div class="cd"><b id="laB">15:00</b><small><img src="app-icon.webp" alt="" style="width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px">paid left</small></div>
+              </div>
+            </div>
+            <span class="qk l" aria-hidden="true"><svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1h8v4l-2 3v11H6V8L4 5z"/></svg></span>
+            <span class="qk r" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M2 4.5h3.5L7 2h6l1.5 2.5H18V14H2z"/><circle cx="10" cy="9" r="3"/></svg></span>
+            <div class="home"></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div></div>
+
+    <aside class="side">
+      <h2>The flow</h2>
+      <nav class="flow" id="flow" aria-label="Jump to a step">
+        <button data-go="0"><i>1</i>Park near you</button>
+        <button data-go="1"><i>2</i>Scan the sign</button>
+        <button data-go="2"><i>3</i>Pick the car</button>
+        <button data-go="3"><i>4</i>Choose the time</button>
+        <button data-go="4"><i>5</i>Review and pay</button>
+        <button data-go="5"><i>6</i>Parked</button>
+        <button data-go="6"><i>7</i>Reminder, Lock Screen</button>
+        <button data-go="7"><i>8</i>End parking</button>
+      </nav>
+      <div class="ctrl"><button class="pill pri" data-replay>Watch it again</button><button class="pill" id="reset">Start over</button></div>
+      <div class="demo-state" data-on="false"><i></i>Playing the demo. Touch anything to take over.</div>
+    </aside>
+  </section>
+
+  <footer class="ft">
+    <div>
+      <h3>The sign already has the answer</h3>
+      <p class="why">People get tickets from misreading signs and overpay by buying two hours at 4:40 when paid parking ends at 6. So the camera reads the green zone panel, checks it against where you're standing, and shows what the sign says before you commit. The time step treats free time as a different material: the price stops climbing at 6 PM, and "Until 6, then free" is offered as a choice of its own.</p>
+      <p class="why">The car is picked by plate because that's what officers check. The fee is shown before paying, the reminder is on by default, and when it fires during free time it says you can stay instead of selling you more.</p>
+    </div>
+    <div>
+      <h3>Motion values</h3>
+      <dl class="spec">
+        <dt>push</dt><dd>420ms (.32,.72,0,1), back screen moves 28%</dd>
+        <dt>sign reading</dt><dd>3 regions, 260ms apart</dd>
+        <dt>result card</dt><dd>460ms (.32,.72,0,1)</dd>
+        <dt>slider</dt><dd>5 minute steps, tick every 15</dd>
+      </dl>
+      <p class="sample" style="margin-top:14px">Sample zone, rates and plates. The street photo is generated with a blank sign; the sign is drawn onto it in perspective.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* motion-series kit: springs, tweens, demo runner, device fitting, demo finger */
+const K = (() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const K = { get reduced() { return mq.matches; } };
+  // #preview: device only, demo loops (used by the hub's live cards)
+  K.preview = true;
+  if (K.preview) document.documentElement.classList.add('preview');
+  K.clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  K.lerp = (a, b, t) => a + (b - a) * t;
+  K.inv = (a, b, v) => (v - a) / (b - a);
+  // cubic-bezier easing (Newton + bisection)
+  K.bezier = (x1, y1, x2, y2) => {
+    const A = (a, b) => 1 - 3 * b + 3 * a, B = (a, b) => 3 * b - 6 * a, C = a => 3 * a;
+    const f = (t, a, b) => ((A(a, b) * t + B(a, b)) * t + C(a)) * t;
+    const d = (t, a, b) => 3 * A(a, b) * t * t + 2 * B(a, b) * t + C(a);
+    return x => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) { const s = d(t, x1, x2); if (Math.abs(s) < 1e-6) break; t -= (f(t, x1, x2) - x) / s; }
+      if (t < 0 || t > 1 || Math.abs(f(t, x1, x2) - x) > 1e-4) { let lo = 0, hi = 1; t = x; for (let i = 0; i < 30; i++) { const v = f(t, x1, x2); if (Math.abs(v - x) < 1e-5) break; v > x ? hi = t : lo = t; t = (lo + hi) / 2; } }
+      return f(t, y1, y2);
+    };
+  };
+  K.ease = { out: K.bezier(.23, 1, .32, 1), io: K.bezier(.77, 0, .175, 1), sheet: K.bezier(.32, .72, 0, 1), lin: t => t };
+
+  // frame loop shared by springs and tweens
+  const jobs = new Set(); let raf = 0, last = 0;
+  const tick = now => {
+    const dt = Math.min(1 / 30, (now - (last || now)) / 1000) || 1 / 60; last = now;
+    for (const j of [...jobs]) if (j(dt, now) === false) jobs.delete(j);
+    raf = jobs.size ? requestAnimationFrame(tick) : (last = 0, 0);
+  };
+  K.loop = fn => { jobs.add(fn); if (!raf) raf = requestAnimationFrame(tick); return () => jobs.delete(fn); };
+
+  // spring with velocity carry; 8 substeps per frame
+  K.Spring = class {
+    constructor(x = 0, o = {}) { this.x = x; this.t = x; this.v = 0; this.k = o.k ?? 380; this.c = o.c ?? 30; this.eps = o.eps ?? .01; this.on = o.on; this.run = null; }
+    set(t, snap) { this.t = t; if (snap || K.reduced) { this.x = t; this.v = 0; this.on?.(this.x, this); return; } this.go(); }
+    jump(x) { this.x = this.t = x; this.v = 0; this.on?.(x, this); }
+    go() { if (this.run) return; this.run = K.loop(dt => {
+      const n = 8, h = dt / n;
+      for (let i = 0; i < n; i++) { const a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; }
+      const done = Math.abs(this.v) < this.eps * 4 && Math.abs(this.x - this.t) < this.eps;
+      if (done) { this.x = this.t; this.v = 0; }
+      this.on?.(this.x, this);
+      if (done) { this.run = null; return false; }
+    }); }
+  };
+
+  // tween returns a promise; cancel by token
+  K.tween = (dur, fn, ease = K.ease.out) => new Promise(res => {
+    if (K.reduced || dur <= 0) { fn(1); return res(); }
+    const t0 = performance.now();
+    K.loop((dt, now) => { const p = K.clamp((now - t0) / dur, 0, 1); fn(ease(p)); if (p >= 1) { res(); return false; } });
+  });
+
+  // auto-demo: plays once on load, any real input stops it
+  K.demo = ({ script, reset, el }) => {
+    let tok = 0; const stop = Symbol('stop');
+    const st = document.querySelector('.demo-state');
+    const show = on => { if (st) { st.dataset.on = on; } };
+    const ctx = () => {
+      const my = tok;
+      const alive = () => my === tok;
+      return {
+        alive,
+        wait: ms => new Promise((res, rej) => setTimeout(() => alive() ? res() : rej(stop), K.reduced ? Math.min(ms, 900) : ms)),
+        check: () => { if (!alive()) throw stop; },
+      };
+    };
+    const api = {
+      playing: false,
+      async play() {
+        tok++; api.playing = true; show(true); reset?.();
+        try { await script(ctx()); } catch (e) { if (e !== stop) console.error(e); }
+        if (api.playing) { api.playing = false; show(false); K.fingers.forEach(f => f.hide()); if (K.preview) setTimeout(() => api.play(), 2600); }
+      },
+      stop() { if (!api.playing) return; tok++; api.playing = false; show(false); K.fingers.forEach(f => f.hide()); el?.dispatchEvent(new CustomEvent('demostop')); },
+    };
+    const kill = e => { if (K.preview || !e.isTrusted || !api.playing) return; if (e.target.closest?.('[data-replay]')) return; if (e.type === 'keydown' && ['Shift', 'Meta', 'Control', 'Alt'].includes(e.key)) return; api.stop(); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, kill, { capture: true, passive: true }));
+    document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => api.play()));
+    return api;
+  };
+
+  // demo finger (a visible touch point inside a device screen)
+  K.fingers = [];
+  K.Finger = class {
+    constructor(host, dark, cursor) {
+      this.el = document.createElement('div'); this.el.className = 'finger' + (dark ? ' dark' : '') + (cursor ? ' cur' : '');
+      if (cursor) this.el.innerHTML = '<svg viewBox="0 0 20 24"><path d="M2 1.5v18.2l4.6-4.3 3 6.8 3.2-1.4-3-6.6h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+      this.el.setAttribute('aria-hidden', 'true'); host.appendChild(this.el); this.x = 0; this.y = 0; K.fingers.push(this);
+    }
+    place(x, y) { this.x = x; this.y = y; this.el.style.transition = 'none'; this.el.style.transform = `translate(${x}px,${y}px)`; this.el.offsetWidth; this.el.style.transition = ''; }
+    show(x, y) { if (x != null) this.place(x, y); this.el.classList.add('on'); }
+    hide() { this.el.classList.remove('on', 'down'); }
+    down() { this.el.classList.add('down'); } up() { this.el.classList.remove('down'); }
+    move(x, y, ms = 500, ease = K.ease.io, step) {
+      const x0 = this.x, y0 = this.y;
+      return K.tween(ms, p => { this.x = K.lerp(x0, x, p); this.y = K.lerp(y0, y, p); this.el.style.transform = `translate(${this.x}px,${this.y}px)`; step?.(this.x, this.y, p); }, ease);
+    }
+  };
+
+  // scale devices with CSS zoom on narrow screens
+  K.zoom = 1;
+  K.fit = () => {
+    document.querySelectorAll('.fit').forEach(f => {
+      f.style.zoom = 1;
+      const avail = f.parentElement.clientWidth - 40, need = f.scrollWidth;
+      let z = need > avail && innerWidth <= 900 ? Math.max(.3, avail / need) : 1;
+      if (K.preview) { const r = f.getBoundingClientRect(); z = Math.min((innerWidth - 32) / r.width, (innerHeight - 32) / r.height); }
+      f.style.zoom = z; K.zoom = z;
+    });
+  };
+  addEventListener('resize', K.fit); addEventListener('DOMContentLoaded', K.fit); K.fit();
+  // pointer helpers for drag code: local coords inside an element, corrected for zoom
+  K.scaleOf = el => { const r = el.getBoundingClientRect(); return el.offsetWidth ? r.width / el.offsetWidth : 1; };
+  K.local = (el, e) => { const r = el.getBoundingClientRect(), s = K.scaleOf(el); return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s }; };
+  // position of an element's centre inside a host, in the host's own CSS px
+  K.within = (host, el, fx = .5, fy = .5) => { const h = host.getBoundingClientRect(), r = el.getBoundingClientRect(), s = K.scaleOf(host); return { x: (r.left - h.left + r.width * fx) / s, y: (r.top - h.top + r.height * fy) / s }; };
+  // fixed design-size UI layer inside a device screen: <div class="ui" data-w="305">
+  K.ui = () => document.querySelectorAll('.ui[data-w]').forEach(u => { u.style.zoom = u.parentElement.clientWidth / +u.dataset.w; });
+  addEventListener('DOMContentLoaded', K.ui);
+  K.rubber = (d, lim, pow = .7) => Math.sign(d) * Math.pow(Math.abs(d), pow) * (lim ? 1 : 1);
+  return K;
+})();
+
+{
+const $ = s => document.querySelector(s);
+const ui = $('#ui');
+const NOW = 16 * 60 + 40, PAID_END = 18 * 60, RATE = 1.5, FEE = .35, MAX = 120, MIN = 15;
+const SELMAX = Math.min(MAX, PAID_END - NOW); // no point paying past 6 PM, and never past the 2 hour limit
+const clock = m => { m = ((m % 1440) + 1440) % 1440; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`; };
+const ap = m => clock(m) + ((((m % 1440) + 1440) % 1440) < 720 ? ' AM' : ' PM');
+const hm = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+const paidMin = d => Math.max(0, Math.min(NOW + d, PAID_END) - NOW);
+const parkCost = d => Math.round(paidMin(d) / 60 * RATE * 100) / 100;
+const money = v => '$' + v.toFixed(2);
+const wait = ms => new Promise(r => setTimeout(r, K.reduced ? 0 : ms));
+
+// ---------- the sign, mapped onto the blank panel with a homography ----------
+const QUAD = [[207, 249], [384, 247], [385, 520], [204, 519]]; // panel corners in the 600x800 photo
+const adj = m => [m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4], m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5], m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]];
+const mm = (a, b) => { const c = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let s = 0; for (let k = 0; k < 3; k++) s += a[3 * i + k] * b[3 * k + j]; c[3 * i + j] = s; } return c; };
+const mv = (m, v) => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]];
+const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mv(adj(m), [p[3][0], p[3][1], 1]); return mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); };
+function project(w, h, q) { const t = mm(basis(q), adj(basis([[0, 0], [w, 0], [w, h], [0, h]]))); for (let i = 0; i < 9; i++) t[i] /= t[8]; return `matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`; }
+$('#sign').style.transform = project(180, 274, QUAD);
+
+// ---------- navigation stack ----------
+let stack = ['s0'];
+function paintStack() {
+  const top = stack[stack.length - 1];
+  document.querySelectorAll('.sc').forEach(s => { s.classList.toggle('cur', s.id === top); s.classList.toggle('past', stack.includes(s.id) && s.id !== top); });
+  rail();
+}
+const push = id => { stack.push(id); paintStack(); };
+const pop = () => { if (stack.length > 1) stack.pop(); paintStack(); };
+ui.addEventListener('click', e => { if (e.target.closest('[data-back]')) pop(); if (e.target.closest('[data-close]')) { stack = ['s0']; paintStack(); } const ed = e.target.closest('[data-to]'); if (ed) { const i = stack.indexOf(ed.dataset.to); if (i >= 0) { stack = stack.slice(0, i + 1); paintStack(); } } });
+function rail() {
+  const top = stack[stack.length - 1], step = $('#lock').classList.contains('on') ? 6 : { s0: 0, s1: 1, s1b: 1, s2: 2, s3: 3, s4: 4, s5: 5, s6: 7 }[top];
+  document.querySelectorAll('#flow button').forEach((b, i) => { if (i === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', i < step); });
+}
+
+// ---------- 2 scan ----------
+let readGen = 0;
+function camIdle() { readGen++; $('#found').classList.remove('on'); $('#ret').classList.remove('locked'); document.querySelectorAll('.hl').forEach(h => h.classList.remove('on')); $('#camChip').textContent = 'Point at the parking sign'; $('#camFoot').style.opacity = 1; }
+async function readSign() {
+  const g = ++readGen; await wait(800); if (g !== readGen) return;
+  $('#camChip').innerHTML = '<i class="spin"></i>Reading the sign…'; $('#ret').classList.add('locked');
+  for (const h of document.querySelectorAll('.hl')) { await wait(260); if (g !== readGen) return; h.classList.add('on'); }
+  await wait(360); if (g !== readGen) return;
+  $('#camChip').textContent = 'Zone 4521'; $('#camFoot').style.opacity = 0; $('#found').classList.add('on');
+}
+$('#goScan').onclick = () => { camIdle(); push('s1'); readSign(); };
+$('#srcInfo').onclick = () => { const o = $('#srcNote').hidden; $('#srcNote').hidden = !o; $('#srcInfo').setAttribute('aria-expanded', o); };
+$('#foundRe').onclick = () => { camIdle(); readSign(); };
+$('#camX').onclick = () => { camIdle(); pop(); };
+$('#camType').onclick = () => { camIdle(); stack.pop(); openType(''); };
+$('#foundOk').onclick = () => { setZone('4521'); push('s2'); };
+// ---------- typing the zone instead ----------
+const ZONES = { 4519: ['Central Ave, west side', '$1.50 an hour · 2 hour max · free after 6 PM'], 4521: ['Central Ave, east side', '$1.50 an hour · 2 hour max · free after 6 PM'], 4510: ['Washington St at 1st Ave', '$1.50 an hour · 3 hour max · free after 6 PM'], 4732: ['Roosevelt Row', '$2.00 an hour · 2 hour max · free after 6 PM'] };
+function openType(v) { $('#zIn').value = v; zCheck(); push('s1b'); if (!v) setTimeout(() => $('#zIn').focus({ preventScroll: true }), 450); }
+$('#goType').onclick = () => openType('');
+document.querySelectorAll('.rec').forEach(b => b.onclick = () => openType(b.dataset.z));
+function zCheck() {
+  const v = $('#zIn').value.replace(/\D/g, ''); $('#zIn').value = v; const z = ZONES[v], r = $('#zRes');
+  if (v.length < 4) { r.style.display = 'none'; $('#zOk').setAttribute('aria-disabled', true); return; }
+  r.style.display = '';
+  if (z) { r.className = 'card zc'; r.innerHTML = `<div class="sq"><small>ZONE</small><b>${v}</b></div><div><p>${z[0]}</p><span>${z[1]}</span></div>`; $('#zOk').setAttribute('aria-disabled', false); }
+  else { r.className = 'card'; r.innerHTML = `<div class="fine" style="color:#a3301e">No zone ${v} near you. Check the number on the green panel.</div>`; $('#zOk').setAttribute('aria-disabled', true); }
+}
+$('#zIn').addEventListener('input', zCheck);
+$('#zOk').onclick = () => { setZone($('#zIn').value); push('s2'); };
+const CURBX = { 4521: 626, 4519: 486 };
+function setZone(z) { $('#zNum').textContent = z; $('#zName').textContent = ZONES[z][0]; document.querySelectorAll('.zN').forEach(e => e.textContent = z); document.querySelectorAll('.zNm').forEach(e => e.textContent = ZONES[z][0]); document.querySelectorAll('.zS2').forEach(e => e.textContent = CURBX[z] ? 'Roosevelt St to Portland St' : 'Recent zone'); const x = CURBX[z]; $('#zCurb').style.display = x ? '' : 'none'; if (x) { $('#zCurb').setAttribute('d', `M${x} 222V530`); document.querySelectorAll('.tCurb').forEach(c => c.setAttribute('d', `M${x} 222V530`)); $('.tstrip svg').setAttribute('viewBox', `${x - 226} 236 450 130`); $('.zstrip svg').setAttribute('viewBox', `${x - 226} 236 450 150`); } $('#zSub').textContent = z === '4521' || z === '4519' ? 'Roosevelt St to Portland St' : 'Recent zone'; }
+// ---------- the curb map ----------
+const CURB = {
+  4521: { sq: '4521', t: 'Your side', d: '$1.50/h · 2 h max · 20 m away', ok: true },
+  4519: { sq: '4519', t: 'Across the street', d: '$1.50/h · 2 h max · 35 m away', ok: true },
+  LOAD: { sq: 'LOAD', t: 'Loading zone', d: 'Trucks only', ok: false, c: 'w' },
+  NOPK: { sq: 'NO P', t: 'No parking any time', d: 'Tow away zone', ok: false, c: 'r' },
+};
+let curb = '4521';
+function pickCurb(z, user) {
+  curb = z; const c = CURB[z];
+  document.querySelectorAll('.seg').forEach(g => g.classList.toggle('sel', g.dataset.z === z));
+  document.querySelectorAll('.tag').forEach(g => g.classList.toggle('sel', g.id === 'tag' + z));
+  $('#pick').innerHTML = `<span class="sq2 ${c.c || ''}">${c.sq}</span><span class="tx"><b>${c.t}</b><small>${c.d}</small></span><button class="go" id="parkHere" ${c.ok ? '' : 'disabled'}>${c.ok ? 'Park here' : 'Not here'}</button>`;
+  if (user) navigator.vibrate?.(3);
+}
+$('#map').addEventListener('click', e => { const g = e.target.closest('.seg'); if (g) pickCurb(g.dataset.z, e.isTrusted); });
+$('#map').addEventListener('keydown', e => { const g = e.target.closest('.seg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickCurb(g.dataset.z, true); } });
+$('#pick').addEventListener('click', e => { if (e.target.id === 'parkHere') { setZone(curb); push('s2'); } });
+$('#locpill').onclick = () => $('#recenter').click();
+$('#recenter').onclick = () => { pickCurb('4521', true); if (!K.reduced) $('#me').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 400 }); };
+
+// ---------- 3 car ----------
+let plate = '8KF2391', plState = 'Arizona';
+const fmtPlate = p => p.length > 3 ? p.slice(0, 3) + ' ' + p.slice(3) : p;
+function selCar(v) { plate = v.dataset.p; plState = v.querySelector('.plate small').textContent; document.querySelectorAll('.veh[role=radio]').forEach(x => x.setAttribute('aria-checked', x === v)); }
+$('#cars').addEventListener('click', e => { const v = e.target.closest('.veh[role=radio]'); if (v) selCar(v); });
+$('#addV').onclick = () => { const on = !$('#addF').classList.contains('on'); $('#addF').classList.toggle('on', on); $('#addV').setAttribute('aria-expanded', on); if (on) $('#addP').focus({ preventScroll: true }); };
+$('#addP').addEventListener('keydown', e => { if (e.key === 'Enter') $('#addS').click(); });
+$('#addS').onclick = () => {
+  const p = $('#addP').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (p.length < 4) { $('#addP').focus(); return; }
+  const st = $('#addF select').value, b = document.createElement('button'); b.className = 'veh'; b.setAttribute('role', 'radio'); b.dataset.p = p;
+  b.innerHTML = `<span class="plate"><small>${{ AZ: 'ARIZONA', CA: 'CALIFORNIA', NM: 'NEW MEXICO', NV: 'NEVADA' }[st]}</small><b>${fmtPlate(p)}</b></span><span class="tx"><b>${fmtPlate(p)}</b><small>${{ AZ: 'Arizona', CA: 'California', NM: 'New Mexico', NV: 'Nevada' }[st]} · just added</small></span><span class="rad"></span>`;
+  $('#addV').before(b); $('#addF').classList.remove('on'); $('#addV').setAttribute('aria-expanded', false); $('#addP').value = ''; selCar(b);
+};
+$('#vOk').onclick = () => { push('s3'); requestAnimationFrame(() => setDur(dur, false, 'instant')); };
+
+// ---------- 4 time: an iOS style duration wheel (hours and minutes) ----------
+let dur = 60;
+const tlx = m => m / (19 * 60 - NOW) * 100; // used by the review timeline
+const IH = 36, HOURS = Array.from({ length: Math.floor(SELMAX / 60) + 1 }, (_, i) => i), MINS = Array.from({ length: 12 }, (_, i) => i * 5);
+const ok = (h, m) => { const t = h * 60 + m; return t >= MIN && t <= SELMAX; };
+function buildRuler() {
+  $('#wH').innerHTML = HOURS.map(h => `<div class="wi" data-v="${h}">${h}</div>`).join('');
+  $('#wM').innerHTML = MINS.map(m => `<div class="wi" data-v="${m}">${String(m).padStart(2, '0')}</div>`).join('');
+  [$('#wH'), $('#wM')].forEach(col => { col.addEventListener('scroll', () => { paintWheel(col); settle(col); }, { passive: true }); wheelDrag(col); });
+}
+const zf = () => parseFloat(ui.style.zoom) || 1; // scrollTop is reported after the kit's zoom
+const colIdx = col => Math.round(col.scrollTop / (IH * zf()));
+function paintWheel(col) {
+  const st = col.scrollTop / zf(), h = dur >= 0 ? +$('#wH').children[colIdx($('#wH'))]?.dataset.v : 0;
+  [...col.children].forEach((it, i) => { const d = (i * IH - st) / IH, a = K.clamp(d * 18, -60, 60); it.style.transform = `rotateX(${-a}deg) scale(${1 - Math.min(.12, Math.abs(d) * .05)})`; it.style.opacity = K.clamp(1 - Math.abs(d) * .28, .15, 1);
+    if (col.id === 'wM') it.classList.toggle('dis', !ok(h, +it.dataset.v)); if (col.id === 'wH') it.classList.toggle('dis', !MINS.some(m => ok(+it.dataset.v, m))); });
+}
+let settleT = {};
+function settle(col) {
+  clearTimeout(settleT[col.id]); settleT[col.id] = setTimeout(() => {
+    let h = HOURS[K.clamp(colIdx($('#wH')), 0, HOURS.length - 1)], m = MINS[K.clamp(colIdx($('#wM')), 0, MINS.length - 1)];
+    // snap to the nearest row, and like iOS roll an impossible combination back to the nearest allowed one
+    [[$('#wH'), HOURS.indexOf(h)], [$('#wM'), MINS.indexOf(m)]].forEach(([c, i]) => { if (Math.abs(c.scrollTop - i * IH * zf()) > 1) scrollCol(c, i); });
+    let t = K.clamp(h * 60 + m, MIN, SELMAX); const nh = Math.floor(t / 60), nm = t % 60;
+    if (nh !== h) scrollCol($('#wH'), HOURS.indexOf(nh)); if (nm !== m) scrollCol($('#wM'), MINS.indexOf(nm));
+    setDur(t, settleT.user); settleT.user = false;
+  }, 110);
+}
+function scrollCol(col, i, instant) { col.scrollTo({ top: i * IH * zf(), behavior: instant || K.reduced ? 'auto' : 'smooth' }); }
+function wheelDrag(col) {
+  // touch scrolls natively; a mouse can drag the column too
+  let dg = null;
+  col.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dg = { y: e.clientY, t: col.scrollTop }; col.setPointerCapture(e.pointerId); col.classList.add('drag'); settleT.user = true; });
+  col.addEventListener('pointermove', e => { if (!dg) return; col.scrollTop = dg.t - (e.clientY - dg.y); });
+  const up = () => { if (!dg) return; dg = null; col.classList.remove('drag'); scrollCol(col, colIdx(col)); };
+  col.addEventListener('pointerup', up); col.addEventListener('pointercancel', up);
+  col.addEventListener('touchstart', () => settleT.user = true, { passive: true });
+  col.addEventListener('wheel', () => settleT.user = true, { passive: true });
+  col.addEventListener('keydown', e => { const k = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); settleT.user = true; scrollCol(col, K.clamp(colIdx(col) + k, 0, col.children.length - 1)); } });
+  col.addEventListener('click', e => { const it = e.target.closest('.wi'); if (it && !dg) { settleT.user = true; scrollCol(col, [...col.children].indexOf(it)); } });
+}
+function setDur(d, user, toWheel) {
+  d = K.clamp(Math.round(d / 5) * 5, MIN, SELMAX); if (user && d !== dur) navigator.vibrate?.(2); dur = d;
+  const total = parkCost(d) + FEE, freeFrom = PAID_END - NOW;
+  if (toWheel) { scrollCol($('#wH'), HOURS.indexOf(Math.floor(d / 60)), toWheel === 'instant'); scrollCol($('#wM'), MINS.indexOf(d % 60), toWheel === 'instant'); }
+  $('#wEnd').textContent = ap(NOW + d); $('#wDur').textContent = `${hm(d)} · ${money(parkCost(d))}`;
+  $('#wH').setAttribute('aria-valuenow', Math.floor(d / 60)); $('#wM').setAttribute('aria-valuenow', d % 60);
+  $('#wH').setAttribute('aria-valuetext', `${hm(d)}, back by ${ap(NOW + d)}`); $('#wM').setAttribute('aria-valuetext', `${hm(d)}, back by ${ap(NOW + d)}`);
+  $('#cPark').textContent = money(parkCost(d)); $('#cTot').textContent = $('#tP').textContent = money(total);
+  $('#note').innerHTML = d === freeFrom ? '<b>Covered for the night.</b> Paid hours end at 6 PM, then parking is free until 8 AM. Nothing to pay after that.' : `<b>Back by ${ap(NOW + d)}?</b> You can add time from your phone later, up to 6 PM. Unused time isn't refunded.`;
+  paintWheel($('#wH')); paintWheel($('#wM'));
+}
+$('#tOk').onclick = () => { review(); push('s4'); };
+
+// ---------- 5 review and pay ----------
+let remind = true, card = 0;
+const CARDS = [['Visa ending 4417', 'Expires 08/29', 'none', '4417'], ['Debit ending 0921', 'Expires 02/28', 'hue-rotate(150deg) saturate(.7)', '0921']];
+const remindAt = () => Math.min(NOW + dur, PAID_END) - 15;
+function review() {
+  const paid = paidMin(dur), end = NOW + dur;
+  $('#rCar').textContent = fmtPlate(plate); $('#rSt').textContent = plState.charAt(0) + plState.slice(1).toLowerCase() + ' plate'; $('#rPlate').querySelector('b').textContent = fmtPlate(plate); $('#rPlate').querySelector('small').textContent = plState;
+  $('#rStart').textContent = ap(NOW); $('#rEnd').textContent = ap(Math.min(end, PAID_END)); $('#mbP').style.width = tlx(paid) + '%'; $('#mbF').style.left = tlx(SELMAX) + '%'; $('#mbF').style.width = (100 - tlx(SELMAX)) + '%';
+  $('#rFree').textContent = end >= PAID_END ? `${hm(paid)} paid, then free until 8 AM` : `${hm(paid)} paid. You can add time up to 6 PM`;
+  $('#remS').textContent = remind ? `At ${ap(remindAt())}, on your Lock Screen` : 'Off';
+  $('#rPLab').textContent = `Parking, ${hm(paid)}`; $('#rPark').textContent = money(parkCost(dur)); $('#rTot').textContent = $('#payP').textContent = money(parkCost(dur) + FEE);
+  $('#ccName').textContent = CARDS[card][0]; $('#ccSub').textContent = CARDS[card][1]; $('#ccImg').style.filter = CARDS[card][2]; $('#ccImg').dataset.l = '•• ' + CARDS[card][3];
+}
+$('#remind').onclick = () => { remind = !remind; $('#remind').setAttribute('aria-checked', remind); review(); };
+$('#pay').onclick = async () => {
+  const b = $('#pay'); if (b.dataset.busy) return; b.dataset.busy = 1; const old = b.innerHTML; b.innerHTML = '<i class="spin"></i>Paying…';
+  await wait(900); b.innerHTML = old; delete b.dataset.busy;
+  startSession(true); stack = ['s5']; paintStack(); document.querySelectorAll('.sc').forEach(s => { if (s.id !== 's5') s.classList.add('past'); });
+};
+
+// ---------- 6 parked ----------
+let t0 = 0, simMin = 0, live = false;
+function startSession(fresh) {
+  t0 = performance.now(); const end = NOW + dur, paid = paidMin(dur);
+  $('#aCar').textContent = 'AZ ' + fmtPlate(plate); $('#laCar').textContent = fmtPlate(plate);
+  $('#aRem').textContent = remind ? ap(remindAt()) : 'Off';
+  $('#aEndL').textContent = end > PAID_END ? 'Paid until' : end === PAID_END ? 'Paid until' : 'Ends'; $('#aEnd').textContent = ap(Math.min(end, PAID_END));
+  $('#pbP').style.width = paid / dur * 100 + '%'; $('#pbF').style.left = paid / dur * 100 + '%'; $('#pbF').style.width = (dur - paid) / dur * 100 + '%';
+  $('#pbMid').textContent = end >= PAID_END ? '6 PM, then free' : ''; $('#pbEnd').textContent = clock(end);
+  if (fresh) { const tb = $('#aBan'); tb.innerHTML = `<svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="7.5" fill="#22c47f"/><path d="M4.2 7.8 6.4 10 10.8 5.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid ${money(parkCost(dur) + FEE)}. Receipt emailed.`; setTimeout(() => tb.classList.add('on'), 350); setTimeout(() => tb.classList.remove('on'), 3200); }
+  if (!live) { live = true; K.loop(tick); }
+}
+function tick() {
+  if (!live) return false;
+  const paid = paidMin(dur), el = (performance.now() - t0) / 1000 + simMin * 60, s = Math.max(0, paid * 60 - el);
+  $('#aLeft').textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  $('#pbN').style.left = Math.min(100, el / 60 / dur * 100) + '%';
+}
+function extInfo() {
+  const end = NOW + dur;
+  if (end >= PAID_END) return ['No need to add time', 'Parking here is free from 6 PM until 8 AM, and the 2 hour limit doesn\'t apply then. You\'re covered.'];
+  if (dur + 15 > MAX) return ['You\'re at the 2 hour limit', `This block allows 2 hours. Move the car by ${ap(end)} to avoid a ticket.`];
+  return null;
+}
+function sheet(title, html, done = 'Done') { $('#extH').textContent = title; $('#extP').innerHTML = html; $('#extX').textContent = done; $('#scrim').classList.add('on'); $('#extS').classList.add('on'); }
+function extend() {
+  const info = extInfo();
+  if (!info) { dur = Math.min(SELMAX, dur + 15); startSession(); sheet('Added 15 min', `<div>Now until ${ap(NOW + dur)}. ${money(.38)} was charged to ${CARDS[card][0]}.</div>`); return; }
+  sheet(info[0], `<div>${info[1]}</div>`);
+}
+const closeExt = () => { $('#scrim').classList.remove('on'); $('#extS').classList.remove('on'); };
+$('#ext').onclick = extend; $('#extX').onclick = closeExt; $('#scrim').onclick = closeExt;
+$('#dir').onclick = () => { const on = $('#dir').getAttribute('aria-pressed') !== 'true'; $('#dir').setAttribute('aria-pressed', on); $('#route').style.opacity = on ? 1 : 0; $('#aWalk').textContent = on ? '4 min · route on the map' : '4 min · 290 m'; };
+const usedMin = () => Math.max(1, Math.round(((performance.now() - t0) / 1000) / 60 + simMin));
+$('#endE').onclick = () => { const u = usedMin(), left = Math.max(0, paidMin(dur) - u); sheet('End parking now?', `<div>You've parked for ${hm(u)}. ${left ? `The ${hm(left)} of paid time left won't be refunded.` : ''} Your reminder will be canceled.</div><button class="cta dang" id="endYes">End parking</button>`, 'Keep parking'); };
+function endSession() {
+  const u = usedMin(), left = Math.max(0, paidMin(dur) - u); live = false; closeExt();
+  $('#eSub').textContent = `You parked for ${hm(u)} on Central Ave.`; $('#eEnd').textContent = ap(NOW + u); $('#ePlate').textContent = fmtPlate(plate);
+  $('#ePaid').textContent = money(parkCost(dur) + FEE); $('#eLeft').textContent = left ? hm(left) : 'None';
+  stack = ['s6']; paintStack(); document.querySelectorAll('.sc').forEach(x => { if (x.id !== 's6') x.classList.add('past'); });
+  if (!K.reduced) $('.endic').animate([{ scale: .4, opacity: 0 }, { scale: 1.08, opacity: 1 }, { scale: 1 }], { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)' });
+}
+$('#extP').addEventListener('click', e => {
+  if (e.target.id === 'endYes') endSession();
+  if (e.target.id === 'rShare') { const t = `Meter receipt: zone 4521, AZ ${fmtPlate(plate)}, ${money(parkCost(dur) + FEE)}`; try { if (navigator.share) navigator.share({ title: 'Parking receipt', text: t }).catch(() => {}); else navigator.clipboard?.writeText(t).catch(() => {}); } catch (_) {} e.target.textContent = navigator.share ? 'Share' : 'Copied'; }
+  if (e.target.id === 'rMail') { e.target.textContent = 'Sent'; e.target.disabled = true; }
+});
+$('#eDone').onclick = () => { stack = ['s0']; paintStack(); };
+// sheets: zone rules, payment cards, receipt
+ui.addEventListener('click', e => {
+  const b = e.target.closest('[data-sheet]'); if (!b) return; const k = b.dataset.sheet;
+  if (k === 'rules') sheet('Rules for this curb', `<div class="signph"><div class="sg" role="img" aria-label="The parking sign">${$('#sign svg').outerHTML}</div><p>Read from the sign at 4:40 PM. The rate comes from the city's zone list.</p></div><div class="card list" style="padding:0;background:none"><div class="row"><span>Rate</span><b>$1.50 an hour</b></div><div class="row"><span>Limit</span><b>2 hours</b></div><div class="row"><span>Paid</span><b>8 AM to 6 PM, Mon to Sat</b></div><div class="row"><span>Free</span><b>6 PM to 8 AM, Sundays</b></div></div>`);
+  if (k === 'cards') { sheet('Pay with', CARDS.map((c, i) => `<button class="copt" role="radio" aria-checked="${i === card}" data-card="${i}"><span class="cc" style="filter:${c[2]}" data-l="•• ${c[3]}"></span><span class="rt"><b>${c[0]}</b><small>${c[1]}</small></span></button>`).join('')); }
+  if (k === 'receipt') {
+    const paidTo = Math.min(NOW + dur, PAID_END), tot = parkCost(dur) + FEE;
+    sheet('', `<div class="rcpt" id="rcpt">
+      <div class="rh"><img src="app-icon.webp" alt=""><div><b>Meter</b><small>Parking receipt</small></div><span class="paid">PAID</span></div>
+      <div class="ramt"><small>Total</small><b>${money(tot)}</b><span>Tue, Aug 18 · ${ap(NOW)}</span></div>
+      <div class="rsec">
+        <div><span>Zone</span><b>4521</b></div><div><span>Location</span><b>Central Ave, east side</b></div><div><span>Plate</span><b>AZ ${fmtPlate(plate)}</b></div>
+        <div><span>Start</span><b>${ap(NOW)}</b></div><div><span>Paid until</span><b>${ap(paidTo)}</b></div><div><span>Paid time</span><b>${hm(paidMin(dur))}</b></div>
+      </div>
+      <div class="rsec">
+        <div><span>Parking, $1.50 an hour</span><b>${money(parkCost(dur))}</b></div><div><span>Service fee</span><b>$0.35</b></div><div class="rt2"><span>Total</span><b>${money(tot)}</b></div>
+        <div><span>Paid with</span><b><span class="cc" style="width:26px;height:17px;filter:${CARDS[card][2]}" data-l=""></span>${CARDS[card][0]}</b></div>
+      </div>
+      <div class="rbar"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></div>
+      <div class="rid">Receipt MTR-0818-4521-7730 · City of Phoenix parking</div>
+    </div>
+    <div class="btns"><button class="cta2" id="rShare">Share</button><button class="cta2" id="rMail">Email me a copy</button></div>`, 'Done');
+  }
+});
+$('#extP').addEventListener('click', e => { const c = e.target.closest('[data-card]'); if (!c) return; card = +c.dataset.card; review(); closeExt(); });
+
+// ---------- 7 reminder on the Lock Screen ----------
+function lockAt() {
+  const paid = paidMin(dur), at = remindAt(); simMin = at - NOW; t0 = performance.now();
+  $('#lt').textContent = clock(at); $('#lock').classList.add('on'); $('#lock').setAttribute('aria-hidden', false);
+  const free = NOW + dur >= PAID_END;
+  $('#ntfP').textContent = free ? `15 min of paid time left in zone 4521. It's free after 6 PM, so you can stay.` : `15 min left in zone 4521. Add time or move the car by ${ap(NOW + dur)}.`;
+  $('#ntf').querySelector('.h').firstChild.textContent = free ? 'Paid parking ends at 6 PM' : `Parking ends at ${ap(NOW + dur)}`;
+  $('#laS').textContent = free ? 'Free at 6 PM, stay put' : `ends ${ap(NOW + dur)}`;
+  $('#lp').style.width = 15 / dur * 100 + '%'; $('#lf').style.left = paid / dur * 100 + '%'; $('#lf').style.width = (dur - paid) / dur * 100 + '%';
+  $('#ntf').classList.remove('on', 'open'); $('#ntf').setAttribute('aria-expanded', false); $('#reply').classList.remove('on');
+  setTimeout(() => $('#ntf').classList.add('on'), K.reduced ? 0 : 500); rail();
+  if (!lockLive) { lockLive = true; K.loop(lockTick); }
+}
+let lockLive = false;
+function lockTick() {
+  if (!$('#lock').classList.contains('on')) { lockLive = false; return false; }
+  const s = Math.max(0, 15 * 60 - (performance.now() - t0) / 1000);
+  $('#laB').textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+}
+// the notification opens to its actions, like a long press
+$('#ntf').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'ntf') { e.preventDefault(); $('#ntf').click(); } });
+$('#ntf').addEventListener('click', e => {
+  const act = e.target.closest('[data-n]');
+  if (!act) { const o = !$('#ntf').classList.contains('open'); $('#ntf').classList.toggle('open', o); $('#ntf').setAttribute('aria-expanded', o); return; }
+  const r = $('#reply'), info = extInfo();
+  if (act.dataset.n === 'add') r.textContent = info ? info[1] : 'Added 15 min.';
+  if (act.dataset.n === 'car') r.textContent = 'Your car is 4 min away, Central Ave east side near Portland St.';
+  if (act.dataset.n === 'end') r.textContent = 'Parking ended at 5:45 PM. Nothing more to pay.';
+  r.classList.add('on'); $('#ntf').classList.remove('open'); $('#ntf').setAttribute('aria-expanded', false);
+});
+
+// ---------- start over, and jump to any step from the rail ----------
+function resetAll() {
+  closeExt(); camIdle(); live = false; simMin = 0; $('#lock').classList.remove('on'); $('#lock').setAttribute('aria-hidden', true); $('#ntf').classList.remove('on');
+  selCar(document.querySelector('.veh[data-p="8KF2391"]')); card = 0; $('#dir').setAttribute('aria-pressed', false); $('#route').style.opacity = 0; setZone('4521');
+  remind = true; $('#remind').setAttribute('aria-checked', true); setDur(60, false, 'instant'); pickCurb('4521');
+  stack = ['s0']; paintStack();
+}
+function jump(step) {
+  resetAll(); if (!step) return;
+  if (step >= 4) setDur(80, false, 'instant');
+  review();
+  stack = ['s0', 's1', 's2', 's3', 's4', 's5'].slice(0, Math.min(step, 5) + 1); if (step >= 5) stack = ['s5'];
+  paintStack();
+  if (step === 1) readSign();
+  if (step >= 5) startSession();
+  if (step === 6) lockAt();
+  if (step === 7) { simMin = 12; endSession(); }
+}
+$('#flow').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) jump(+b.dataset.go); });
+$('#reset').onclick = resetAll;
+
+// ---------- demo ----------
+const fin = new K.Finger(ui);
+const at = (q, fx = .5, fy = .5) => K.within(ui, document.querySelector(q), fx, fy);
+async function tap(d, q, click = true) { const p = at(q); await fin.move(p.x, p.y, 520); d.check(); fin.down(); await d.wait(100); fin.up(); if (click) document.querySelector(q).click(); }
+const demo = K.demo({
+  el: ui,
+  reset: () => { resetAll(); fin.hide(); },
+  async script(d) {
+    await d.wait(1200);
+    const p = at('#goScan'); fin.show(p.x + 30, p.y + 50); await tap(d, '#goScan'); fin.hide();
+    await d.wait(3300);
+    let q = at('#foundOk'); fin.show(q.x, q.y + 40); await tap(d, '#foundOk'); await d.wait(1300);
+    await tap(d, '#vOk'); await d.wait(1000);
+    const wm = at('#wM'); fin.show(wm.x, wm.y + 40); await fin.move(wm.x, wm.y, 450); d.check(); fin.down();
+    for (let i = 1; i <= 14; i++) { await fin.move(wm.x, wm.y - i * 5, 40, K.ease.lin); d.check(); $('#wM').scrollTop = i * (IH * zf() * 4 / 14); }
+    fin.up(); scrollCol($('#wM'), 4); await d.wait(1300);
+    const wh = at('#wH'); await fin.move(wh.x, wh.y, 450); d.check(); fin.down();
+    for (let i = 1; i <= 10; i++) { await fin.move(wh.x, wh.y - i * 4, 40, K.ease.lin); d.check(); $('#wH').scrollTop = i * (IH * zf() / 10); }
+    fin.up(); scrollCol($('#wH'), 1); await d.wait(1700);
+    await tap(d, '#tOk'); await d.wait(1600);
+    await tap(d, '#pay'); fin.hide(); await d.wait(3000);
+    lockAt(); await d.wait(2300);
+    q = at('#ntf', .5, .3); fin.show(q.x, q.y + 60); await fin.move(q.x, q.y, 500); d.check(); fin.down(); await d.wait(420); fin.up(); $('#ntf').click(); await d.wait(1300);
+    await tap(d, '#ntf [data-n="add"]'); fin.hide();
+    await d.wait(2800);
+  },
+});
+addEventListener('load', () => { K.ui(); buildRuler(); resetAll(); demo.play(); });
+window.__meter = { set: v => setDur(v), price: () => $('#tP').textContent, total: () => $('#rTot').textContent, note: () => $('#note').textContent, top: () => stack[stack.length - 1], lockMsg: () => $('#reply').textContent, ntf: () => $('#ntfP').textContent, jump };
+}
+</script>
+</body>
+</html>
