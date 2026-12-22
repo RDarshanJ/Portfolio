@@ -20,4 +20,5 @@ const work = (await getCollection('work', ({ data }) => !data.draft))
   .work-head p { margin: 0; color: var(--muted); font-size: 17px; max-width: 36ch; }
   /* Live-site grey ground so the white bento tiles read cleanly */
   #work { background: #f5f5f7; margin-top: 40px; padding: 70px 0 110px; }
+  @media (max-width: 820px) { #work { margin-top: 8px; padding-top: 32px; } }
 </style>
