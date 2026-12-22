@@ -148,3 +148,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-22: Added Pith (food: a glass that shows the inside of a fruit) to Experiments, under Mobile apps. It is the real app playing its own touches (WebGL, no video), on white in the silver iPhone. As the third card it takes the full row.
 - 2026-12-22: Removed the desert painting from the footer on every page (his call). The clock and links stay. The image file is still in public/images/studio/ in case it comes back.
 - 2026-12-22: Added Plume (habits: a day-100 celebration) to Experiments, under Mobile apps. An egg cracks along the same lines it breaks on, the peacock bursts out, and his late feather rolls 99 to 100. All drawn in code on one canvas, no video. Four phones now sit two by two.
+- 2026-12-22: Speed climbing poster now uses the women's record, 5.99 s (Kraków, 4 July 2026), because the climber is a woman. It showed the men's 4.54 s by mistake. Text about a person in a picture must match that person.

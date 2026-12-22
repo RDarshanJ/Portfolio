@@ -30,7 +30,7 @@ h1 br{display:none}
   h1 br{display:inline}
   #time{left:1184px;right:auto;bottom:52px;text-align:left}
   #clock{font-size:136px;line-height:112px;margin-left:-4px}
-  #time p{margin-top:12px;font-size:27px;line-height:32px;white-space:nowrap}
+  #time p{margin-top:12px;font-size:24px;line-height:30px;white-space:nowrap}
   #rule{right:50px;top:56px;width:24px;height:788px}
 }
 </style>
@@ -40,12 +40,12 @@ h1 br{display:none}
   <div id="num" aria-hidden="true"><span>15</span></div>
   <img id="her" src="climber.webp" alt="">
   <h1>Speed climbing, <br>15 metres</h1>
-  <div id="time"><div><span id="clock">4.54</span></div><p>seconds. Men's record</p></div>
+  <div id="time"><div><span id="clock">5.99</span></div><p>seconds. Women's record</p></div>
   <svg id="rule" aria-hidden="true" viewBox="0 0 24 1000" preserveAspectRatio="none" fill="none" stroke="#f7ece2"><path id="ticks" vector-effect="non-scaling-stroke" stroke-width="3"></path></svg>
   <svg id="mark" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path d="M30 15 2 3v24z" fill="#f7ece2"></path></svg>
 </div>
 <script>
-// The 15 is painted up the wall in 4.54 s, the men's record for the real 15 m, then the poster holds.
+// The 15 is painted up the wall in 5.99 s, the women's record (Kraków, 4 July 2026) for the real 15 m, then the poster holds.
 const $ = (i) => document.getElementById(i);
 const poster = $('p'), num = $('num'), clock = $('clock'), mark = $('mark'), rule = $('rule');
 $('ticks').setAttribute('d', 'M23 0V1000' + Array.from({ length: 16 }, (_, i) => `M23 ${i * 1000 / 15}H${i % 5 ? 13 : 1}`).join(''));
@@ -56,13 +56,13 @@ function fit() {
   const s = Math.max(innerWidth / poster.offsetWidth, innerHeight / poster.offsetHeight);
   poster.style.transform = `scale(${s}) translate(-50%,-50%)`; draw(...last);
 }
-const WAIT = 500, RUN = 4540, HOLD = 5200, OUT = 500, ALL = WAIT + RUN + HOLD + OUT;
+const WAIT = 500, RUN = 5990, HOLD = 5200, OUT = 500, ALL = WAIT + RUN + HOLD + OUT;
 function draw(p, o) {
   last = [p, o];
   const y = box.top + box.height * (1 - p);        // 0 m to 15 m on the ruler
   num.style.clipPath = `inset(${p >= 1 ? 0 : y}px 0 0 0)`; num.style.opacity = o;
   mark.style.transform = `translate(${box.left - 34}px,${y - 15}px)`;
-  clock.textContent = (4.54 * p).toFixed(2);
+  clock.textContent = (5.99 * p).toFixed(2);
 }
 addEventListener('resize', fit); fit();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#still') document.fonts.ready.then(() => {
