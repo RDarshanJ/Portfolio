@@ -16,10 +16,11 @@ html,body{margin:0;height:100%;background:#1740f3;overflow:hidden}
 h1{position:absolute;left:56px;top:112px;margin:0;font-size:206px;line-height:166px;font-weight:800;letter-spacing:-8px;white-space:nowrap}
 #dog{position:absolute;inset:0;transform-origin:50% 100%}
 #dog img{position:absolute;left:0;top:-100px;width:1080px;height:1620px;opacity:0}
+#gl{position:absolute;inset:0;width:1080px;height:1350px;opacity:0;pointer-events:none}
 #letter{position:absolute;left:320px;top:970px;width:572px;height:310px;opacity:0;will-change:transform}
 .card{position:absolute;left:64px;right:64px;bottom:56px;height:136px;padding:0 28px 0 36px;background:#fff;color:#0b1440;border-radius:32px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 24px 48px rgba(6,14,70,.28)}
 .msg{position:relative;flex:1;height:80px}
-.msg div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;opacity:0;transform:translateY(14px);transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+.msg div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;opacity:0;transform:translateY(16px);transition:opacity .26s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .msg div.past{transform:translateY(-14px)}
 .msg div.on{opacity:1;transform:none;transition-delay:.1s}
 .msg b{font-size:34px;line-height:40px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
@@ -32,7 +33,7 @@ button.down{transform:scale(.94)}
 #undo{position:absolute;right:0;top:0;padding:0 34px;background:#e8ebfa;opacity:0;transform:scale(.96)}
 .sent #no,.sent #yes{opacity:0;transform:scale(.96)}
 .sent #undo{opacity:1;transform:none;transition-delay:.12s}
-#tap{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.24),rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 72%);box-shadow:0 0 0 2.5px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.14)}
+#tap{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;opacity:0;transition:opacity .3s ease;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.24),rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 72%);box-shadow:0 0 0 2.5px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.14)}
 </style>
 </head>
 <body>
@@ -44,6 +45,7 @@ button.down{transform:scale(.94)}
     <img id="tilt" src="tilt.webp" alt="">
     <img id="happy" src="happy.webp" alt="">
   </div>
+  <canvas id="gl" aria-hidden="true"></canvas>
   <img id="letter" src="letter.webp" alt="">
   <div class="card" id="card">
     <div class="msg" aria-live="off">
@@ -56,88 +58,217 @@ button.down{transform:scale(.94)}
   <div id="tap"></div>
 </div>
 <script>
-const $ = id => document.getElementById(id), stage = $('stage'), dog = $('dog'), letter = $('letter'), tap = $('tap');
-const fit = () => { stage.style.transform = `scale(${Math.max(innerWidth / 1080, innerHeight / 1350)})`; };
-fit(); addEventListener('resize', fit);
+const $ = id => document.getElementById(id), stage = $('stage'), letter = $('letter'), tap = $('tap'), card = $('card'), cv = $('gl');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), step = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const OUT = 'cubic-bezier(.2,.8,.2,1)', SOFT = 'cubic-bezier(.45,0,.2,1)';
 
-let pose = 'wait';
-// New pose fades in over the old one, then the old one leaves, so the dog never turns see-through.
-async function setPose(next, ms = 130) {
-  if (next === pose) return;
-  const a = $(next), b = $(pose); pose = next;
-  a.style.zIndex = 2; b.style.zIndex = 1;
-  await a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, fill: 'forwards' }).finished;
-  a.style.opacity = 1; a.getAnimations().forEach(x => x.cancel());
-  await b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).finished;
-  b.style.opacity = 0; b.getAnimations().forEach(x => x.cancel());
+/* The dog is three photos (waiting, head tilt, happy) with the same points marked on each.
+   A mesh bends between them, so the head really turns; the ears trail behind and it breathes and blinks. */
+const K = 1080 / 1024, TOP = -100, W = 1024, H = 1536, NX = 64, NY = 96;
+// [waiting, tilt, happy] in photo px
+const PTS = [
+  [438,808, 491,686, 437,808], [643,758, 677,791, 645,757], [587,960, 558,930, 588,958],                       // eyes, nose
+  [530,570, 715,570, 530,570], [400,615, 596,520, 400,612],                                                    // crown
+  [315,725, 465,560, 315,700], [140,835, 240,545, 140,770], [235,985, 242,708, 212,930], [300,800, 395,632, 298,790],   // left ear
+  [705,640, 790,752, 705,626], [885,700, 935,880, 890,660], [835,875, 810,1003, 845,835], [750,770, 775,880, 750,765], [700,540, 850,680, 700,532], // right ear
+  [445,1030, 440,1022, 455,1015], [700,1020, 705,1020, 690,1012], [315,940, 305,850, 312,935], [800,985, 800,995, 800,985],
+  ...[[303,1060],[846,1060],[575,1160],[303,1310],[846,1306],[575,1320],[200,1200],[900,1200],[120,1400],[930,1400],[575,1440],
+      [0,1536],[256,1536],[512,1536],[768,1536],[1024,1536],[0,1200],[1024,1200],[0,1000],[1024,1050],[0,300],[1024,300],[0,0],[512,0],[1024,0],[300,250],[760,250]].map(q => [...q, ...q, ...q])
+];
+function warp(k) {                                    // thin-plate spline: waiting pose -> pose k
+  const n = PTS.length, U = r2 => r2 < 1e-9 ? 0 : r2 * Math.log(r2), S = 1000, A = [];
+  for (let i = 0; i < n + 3; i++) A.push(new Float64Array(n + 5));
+  PTS.forEach((a, i) => {
+    PTS.forEach((b, j) => { const dx = (a[0] - b[0]) / S, dy = (a[1] - b[1]) / S; A[i][j] = U(dx * dx + dy * dy) + (i === j ? 2e-4 : 0); });
+    A[i][n] = A[n][i] = 1; A[i][n + 1] = A[n + 1][i] = a[0] / S; A[i][n + 2] = A[n + 2][i] = a[1] / S;
+    A[i][n + 3] = a[k * 2] - a[0]; A[i][n + 4] = a[k * 2 + 1] - a[1];
+  });
+  const m = n + 3;
+  for (let c = 0; c < m; c++) {
+    let p = c; for (let r = c + 1; r < m; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < m; r++) if (r !== c) { const f = A[r][c] / A[c][c]; if (f) for (let q = c; q < m + 2; q++) A[r][q] -= f * A[c][q]; }
+  }
+  return (x, y) => {
+    let ox = 0, oy = 0; const px = x / S, py = y / S;
+    const add = (v, r) => { ox += v * A[r][m] / A[r][r]; oy += v * A[r][m + 1] / A[r][r]; };
+    PTS.forEach((b, j) => { const dx = px - b[0] / S, dy = py - b[1] / S; add(U(dx * dx + dy * dy), j); });
+    add(1, n); add(px, n + 1); add(py, n + 2);
+    return [x + ox, y + oy];
+  };
 }
-function say(name) {
-  const order = ['ask', 'hold', 'sent'];
-  document.querySelectorAll('.msg div').forEach(d => {
-    d.classList.toggle('past', order.indexOf(d.dataset.m) < order.indexOf(name));
-    d.classList.toggle('on', d.dataset.m === name);
+
+const NV = (NX + 1) * (NY + 1), P = [0, 1, 2].map(() => new Float32Array(NV * 2)), arc = new Float32Array(NV * 2), out = new Float32Array(NV * 2), mask = new Float32Array(NV * 4);
+{
+  const w1 = warp(1), w2 = warp(2);
+  // half of the head turn as a true rotation, so the head keeps its size on the way over
+  const a = Math.atan2(105, 186) - Math.atan2(-50, 205), sc = Math.sqrt(Math.hypot(186, 105) / Math.hypot(205, -50)), ch = Math.cos(a / 2) * sc, sh = Math.sin(a / 2) * sc;
+  const g = (x, y, cx, cy, r) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r));
+  for (let j = 0, v = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, v++) {
+    const x = i * W / NX, y = j * H / NY, pin = step(1085, 1012, y), q1 = w1(x, y).map((c, n) => [x, y][n] + (c - [x, y][n]) * pin), q2 = w2(x, y).map((c, n) => [x, y][n] + (c - [x, y][n]) * pin);  // the envelope and body stay put
+    P[0].set([x, y], v * 2); P[1].set(q1, v * 2); P[2].set(q2, v * 2);
+    const mx = 562 + (x - 540) * ch - (y - 783) * sh, my = 760 + (x - 540) * sh + (y - 783) * ch;
+    const head = step(1010, 860, y) * step(420, 560, y) * step(90, 190, x) * step(960, 880, x);
+    arc[v * 2] = head * (mx - (x + q1[0]) / 2); arc[v * 2 + 1] = head * (my - (y + q1[1]) / 2);
+    mask.set([clamp(g(x, y, 185, 900, 95) * 1.15) * step(320, 250, x), clamp(g(x, y, 862, 790, 95) * 1.15) * step(730, 800, x), step(1060, 850, y), step(1536, 1290, y)], v * 4);
+  }
+}
+
+const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
+let prog, U = {};
+function initGL() {
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); gl.attachShader(prog, o); };
+  prog = gl.createProgram();
+  sh(gl.VERTEX_SHADER, `#version 300 es
+  layout(location=0) in vec2 pos; layout(location=1) in vec2 a; layout(location=2) in vec2 b; layout(location=3) in vec2 c;
+  out vec2 ua, ub, uc, sp;
+  void main(){ ua=a; ub=b; uc=c; sp=pos; vec2 s=vec2(pos.x*${K.toFixed(6)}, pos.y*${K.toFixed(6)}+${TOP.toFixed(1)}); gl_Position=vec4(s.x/540.-1., 1.-s.y/675., 0., 1.); }`);
+  sh(gl.FRAGMENT_SHADER, `#version 300 es
+  precision highp float; in vec2 ua, ub, uc, sp; out vec4 o; uniform sampler2D A,B,C; uniform vec3 m; uniform float gone, blink;
+  const vec2 Z=vec2(1024.,1536.);
+  // blink: the eye squeezes to a thin line and the fur around it stretches to close the gap
+  vec2 lid(vec2 p, vec2 e, float an, float k){
+    vec2 d=p-e-vec2(0.,7.*k); float cs=cos(an), sn=sin(an); vec2 q=vec2(cs*d.x+sn*d.y, -sn*d.x+cs*d.y)/vec2(66.,62.);
+    float r=1.-q.x*q.x; if(k<.002||r<=0.) return p;
+    float c=sqrt(r), n=abs(q.y)/c; if(n>=1.) return p;
+    float b=.56, a=mix(b,.06,k*smoothstep(0.,.45,r)), g=n<a ? n*b/a : b+(n-a)*(1.-b)/(1.-a);
+    q.y=sign(q.y)*c*g; q*=vec2(66.,62.); return e+vec2(0.,7.*k*(1.-g))+vec2(cs*q.x-sn*q.y, sn*q.x+cs*q.y);
+  }
+  vec4 tx(sampler2D t, vec2 p, vec2 e1, vec2 e2, float an){ vec2 q=lid(lid(p,e1,an,blink),e2,an,blink); return textureGrad(t,q/Z,dFdx(p)/Z,dFdy(p)/Z); }
+  void main(){
+    vec3 w=m; w=mix(w, vec3(0.,0.,1.), gone*smoothstep(262.,300.,sp.x)*smoothstep(888.,848.,sp.x)*smoothstep(925.,1012.,sp.y)*smoothstep(1360.,1312.,sp.y));
+    o=vec4(0.);
+    if(w.x>.001) o+=w.x*tx(A,ua,vec2(438.,808.),vec2(643.,758.),-.24);
+    if(w.y>.001) o+=w.y*tx(B,ub,vec2(491.,686.),vec2(677.,791.),.51);
+    if(w.z>.001) o+=w.z*tx(C,uc,vec2(437.,808.),vec2(645.,757.),-.24);
+  }`);
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog); gl.useProgram(prog);
+  ['A', 'B', 'C', 'm', 'gone', 'blink'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  [[1, P[0]], [2, P[1]], [3, P[2]]].forEach(([l, d]) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); });
+  const idx = new Uint16Array(NX * NY * 6);
+  for (let j = 0, n = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const v = j * (NX + 1) + i; idx.set([v, v + 1, v + NX + 1, v + 1, v + NX + 2, v + NX + 1], n); n += 6; }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, out.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  ['wait', 'tilt', 'happy'].forEach((id, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, $(id)); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U['ABC'[i]], i);
   });
 }
-const nudge = (from, ms = 620) => dog.animate(from, { duration: ms, easing: OUT });
-
-let fx = 900, fy = 1420;
-function spot(el) { let x = el.offsetWidth / 2, y = el.offsetHeight * .62, n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; }
-async function moveTo(el, ms) {
-  const [x, y] = spot(el);
-  await tap.animate([{ transform: `translate(${fx}px,${fy}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: ms, easing: SOFT, fill: 'forwards' }).finished;
-  fx = x; fy = y; tap.style.transform = `translate(${x}px,${y}px)`; tap.getAnimations().forEach(a => a.cancel()); }
-async function press(el, act) {
-  tap.animate([{ scale: 1 }, { scale: .8, offset: .4 }, { scale: 1 }], { duration: 300 });
-  await wait(90); el.classList.add('down'); await wait(130); el.classList.remove('down'); act();
+function fit() {
+  const s = Math.max(innerWidth / 1080, innerHeight / 1350); stage.style.transform = `scale(${s})`;
+  const r = Math.min(1.5, s * (devicePixelRatio || 1)); cv.width = Math.round(1080 * r); cv.height = Math.round(1350 * r); if (gl) gl.viewport(0, 0, cv.width, cv.height);
 }
-const show = on => { tap.style.opacity = on ? 1 : 0; tap.animate([{ opacity: on ? 0 : 1 }, { opacity: on ? 1 : 0 }], { duration: 220 }); };
+fit(); addEventListener('resize', fit);
 
-function hold() {
-  say('hold'); setPose('tilt');
-  nudge([{ transform: 'rotate(-2.2deg) scale(.992,1.006)' }, { transform: 'rotate(.5deg)', offset: .55 }, { transform: 'none' }], 760);
+/* everything that moves is a spring, so nothing starts or stops abruptly */
+const spring = (w, z) => ({ x: 0, v: 0, to: 0, w, z });
+const run1 = (s, dt) => { s.v += (s.w * s.w * (s.to - s.x) - 2 * s.z * s.w * s.v) * dt; s.x += s.v * dt; };
+const tiltS = spring(7.2, .74), happyS = spring(8.5, .8), earL = spring(11, .24), earR = spring(10, .24), dip = spring(13, .42);
+let gone = 0, squint = 0, squintTo = 0, blinkAt = 1.2, blinkT = 9, clock = 0, last = 0, fly = null;
+
+function pose(dt) {
+  const n = Math.max(1, Math.ceil(dt / .004)), h = dt / n;
+  for (let i = 0; i < n; i++) {
+    run1(tiltS, h); run1(happyS, h);
+    const push = tiltS.v * 1.5 + happyS.v * .5;
+    earL.v -= (push * 2.6 - dip.v * .028) * h * 11; earR.v -= (push * 2.6 + dip.v * .028) * h * 11;
+    run1(earL, h); run1(earR, h); run1(dip, h);
+  }
+  clock += dt; blinkT += dt; if (clock > blinkAt) { blinkT = 0; blinkAt = clock + 2.3 + Math.random() * 2.2; }
+  squint += (squintTo - squint) * Math.min(1, dt * 7);
 }
+const blinkNow = () => { blinkT = 0; blinkAt = clock + 2.6; };
+function draw() {
+  const t = tiltS.x, u = happyS.x, bump = 4 * t * (1 - t) * (t > 0 && t < 1 ? 1 : .5);
+  const br = Math.sin(clock * 1.9), sway = Math.sin(clock * .83) * .011 + Math.sin(clock * 1.31 + 1) * .005, cs = Math.cos(sway), sn = Math.sin(sway);
+  const mix2 = (a, b, c) => a + t * (b - a) + u * (c - a);
+  const e = [[315, 725, 465, 560, 315, 700, earL.x], [705, 640, 790, 752, 705, 626, earR.x]].map(q => { const g = clamp(q[6] * .16, -.3, .3); return [mix2(q[0], q[2], q[4]), mix2(q[1], q[3], q[5]), g]; });
+  for (let v = 0; v < NV; v++) {
+    const a = v * 2, b = a + 1, k = v * 4;
+    let x = P[0][a] + t * (P[1][a] - P[0][a]) + u * (P[2][a] - P[0][a]) + bump * arc[a], y = P[0][b] + t * (P[1][b] - P[0][b]) + u * (P[2][b] - P[0][b]) + bump * arc[b];
+    for (let s = 0; s < 2; s++) { const m = mask[k + s]; if (m > .01) { const g = e[s][2] * m, c = Math.cos(g), d = Math.sin(g), dx = x - e[s][0], dy = y - e[s][1]; x = e[s][0] + dx * c - dy * d; y = e[s][1] + dx * d + dy * c; } }
+    const hd = mask[k + 2]; if (hd) { const dx = x - 560, dy = y - 1060; x += hd * (dx * cs - dy * sn - dx); y += hd * (dx * sn + dy * cs - dy); }
+    const bd = mask[k + 3]; y += bd * (dip.x - 3.2 * br); x += (P[0][a] - 512) * .0045 * br * bd * (1 - hd);
+    out[a] = x; out[b] = y;
+  }
+  letter.style.setProperty('--b', ((dip.x - 3.2 * br) * K).toFixed(2) + 'px');
+  if (!gl) return;
+  const mt = step(.22, .78, t), mu = step(.15, .7, u) , mh = Math.min(1, mu), md = Math.min(1 - mh, mt), bl = blinkT < .26 ? Math.sin(Math.PI * Math.pow(blinkT / .26, .8)) : 0;
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, out); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform3f(U.m, 1 - mh - md, md, mh); gl.uniform1f(U.gone, gone); gl.uniform1f(U.blink, clamp(Math.max(bl, squint)));
+  gl.drawElements(gl.TRIANGLES, NX * NY * 6, gl.UNSIGNED_SHORT, 0);
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  pose(dt); if (fly) fly(dt); draw(); requestAnimationFrame(frame);
+}
+
+/* the letter follows one curve with one speed profile, no stops in between */
+const bez = (s, p1, p2) => [0, 1].map(i => 2 * s * (1 - s) * p1[i] + s * s * p2[i]);
+const place = (x, y, r, k, ry) => { letter.style.transform = `translate(${x.toFixed(2)}px,calc(${y.toFixed(2)}px + var(--b,0px))) perspective(1400px) rotate(${r.toFixed(3)}deg) rotateY(${ry.toFixed(2)}deg) scale(${k.toFixed(4)})`; };
+const flight = (sec, fn) => new Promise(done => { let t = 0; fly = dt => { t = Math.min(1, t + dt / sec); fn(t); if (t >= 1) { fly = null; done(); } }; });
+
+function say(name) {
+  const order = ['ask', 'hold', 'sent'];
+  document.querySelectorAll('.msg div').forEach(d => { d.classList.toggle('past', order.indexOf(d.dataset.m) < order.indexOf(name)); d.classList.toggle('on', d.dataset.m === name); });
+}
+function hold() { say('hold'); tiltS.to = 1; setTimeout(blinkNow, 620); }
 async function send() {
-  $('card').classList.add('sent'); say('sent');
-  letter.style.opacity = 1; setPose('happy', 110);
-  nudge([{ transform: 'scale(1.004,.982)' }, { transform: 'scale(.996,1.02) translateY(-6px)', offset: .3 }, { transform: 'scale(1.002,.994)', offset: .62 }, { transform: 'none' }], 780);
-  await letter.animate([
-    { transform: 'none', easing: 'cubic-bezier(.3,0,.6,1)' },
-    { transform: 'translate(-14px,-4px) rotate(-3deg) scale(.98)', offset: .16, easing: 'cubic-bezier(.4,0,.75,.6)' },
-    { transform: 'translate(150px,-430px) rotate(13deg) scale(.8)', offset: .55, easing: 'cubic-bezier(.3,.3,.6,1)' },
-    { transform: 'translate(760px,-1250px) rotate(34deg) scale(.42)' }
-  ], { duration: 1050, fill: 'forwards' }).finished;
-  letter.style.opacity = 0; letter.getAnimations().forEach(a => a.cancel());
+  card.classList.add('sent'); say('sent');
+  place(0, 0, 0, 1, 0); letter.style.opacity = 1; await wait(70); gone = 1;
+  tiltS.to = 0; happyS.to = 1; squintTo = .16; setTimeout(() => { dip.v -= 170; }, 230);
+  await flight(1.15, t => {
+    const s = 1.5 * t * t * t - .5 * t * t, [x, y] = bez(s, [60, -560], [900, -1420]);
+    place(x, y, 32 * s + Math.sin(t * 9) * 5 * t * (1 - t) * 4, 1 - .5 * Math.max(0, s), Math.sin(t * 7.5) * 26 * t);
+  });
+  letter.style.opacity = 0;
 }
 async function nextLetter() {
-  $('card').classList.remove('sent'); say('ask');
-  letter.style.opacity = 1;
-  await letter.animate([
-    { transform: 'translate(-620px,-1180px) rotate(-38deg) scale(.42)', easing: 'cubic-bezier(.3,.2,.5,1)' },
-    { transform: 'translate(-70px,-250px) rotate(-9deg) scale(.9)', offset: .62, easing: 'cubic-bezier(.5,0,.8,.6)' },
-    { transform: 'none' }
-  ], { duration: 780, fill: 'forwards' }).finished;
-  setPose('wait', 60);
-  nudge([{ transform: 'none' }, { transform: 'scale(1.006,.976)', offset: .22 }, { transform: 'scale(.998,1.008)', offset: .58 }, { transform: 'none' }], 620);
-  await wait(70); letter.style.opacity = 0; letter.getAnimations().forEach(a => a.cancel());
+  card.classList.remove('sent'); say('ask');
+  place(-900, -1400, -30, .5, 0); letter.style.opacity = 1; setTimeout(() => { happyS.to = 0; squintTo = 0; }, 520);
+  await flight(1.05, t => {
+    const q = 1 - t, s = q * q * (1.25 * q - .25 * q * q), [x, y] = bez(s, [-110, -520], [-900, -1400]);
+    place(x, y, -30 * s - Math.sin(t * 8) * 5 * q * t * 3, 1 - .5 * s, -Math.sin(q * 7) * 24 * q);
+  });
+  dip.v += 210; await wait(110); gone = 0; blinkNow();
+  letter.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in-out' }); letter.style.opacity = 0;
 }
+
+/* the demo hand: a slightly curved path, eased at both ends */
+let fx = 980, fy = 1440;
+function spot(el) { let x = el.offsetWidth / 2, y = el.offsetHeight * .62, n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; }
+const setTap = (x, y) => { tap.style.transform = `translate(${x}px,${y}px)`; };
+async function moveTo(el, ms) {
+  const [x, y] = spot(el), x0 = fx, y0 = fy, bow = Math.min(46, Math.hypot(x - x0, y - y0) * .16), t0 = performance.now();
+  await new Promise(r => (function go(t) { const k = clamp((t - t0) / ms), e = k * k * k * (k * (6 * k - 15) + 10); setTap(x0 + (x - x0) * e, y0 + (y - y0) * e - Math.sin(Math.PI * e) * bow); k < 1 ? requestAnimationFrame(go) : r(); })(t0));
+  fx = x; fy = y;
+}
+async function press(el, act) {
+  tap.animate([{ scale: 1 }, { scale: .8, offset: .42 }, { scale: 1 }], { duration: 380, easing: 'ease-in-out' });
+  await wait(110); el.classList.add('down'); await wait(130); el.classList.remove('down'); act();
+}
+const show = on => { tap.style.opacity = on ? 1 : 0; };
 
 async function run() {
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   if (document.fonts) await document.fonts.ready;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  dog.style.willChange = 'transform';
+  if (!gl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // the still photo stays
+  try { initGL(); } catch (e) { console.warn(e); return; }
+  fit(); draw(); cv.style.opacity = 1; $('dog').style.visibility = 'hidden';
+  requestAnimationFrame(t => { last = t; frame(t); });
+  if (window.HOLD) return;
   for (;;) {
-    await wait(1300);
-    fx = 980; fy = 1440; tap.style.transform = `translate(${fx}px,${fy}px)`; show(true);
-    await moveTo($('no'), 800); await wait(160); await press($('no'), hold);
-    await wait(1900);
-    await moveTo($('yes'), 560); await wait(200); await press($('yes'), send);
-    await wait(260); show(false);
-    await wait(2700);
+    await wait(1500);
+    fx = 980; fy = 1440; setTap(fx, fy); show(true);
+    await moveTo($('no'), 950); await wait(140); await press($('no'), hold);
+    await wait(2100);
+    await moveTo($('yes'), 640); await wait(160); await press($('yes'), send);
+    await wait(320); show(false);
+    await wait(2500);
     await nextLetter();
-    await wait(700);
+    await wait(500);
   }
 }
 run();

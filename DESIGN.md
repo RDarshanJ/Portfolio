@@ -142,3 +142,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Embedded demos set text-size-adjust to 100% so phone browsers stop enlarging text inside the shrunken mockups.
 - 2026-12-21: Added the Speed climbing poster to Experiments. The 15 paints itself up the wall in 4.54 s, the men's record, then holds. An odd last card now takes the full row.
 - 2026-12-21: Added Nod (AI) and Downpour (retail) to Experiments: campaign pieces that play their own taps. Experiments are grouped by type with filter pills, and each card has one field pill. Cards go back to the still poster when scrolled away.
+- 2026-12-21: Nod's dog no longer fades between photos. A mesh bends one pose into the next (WebGL), with springs for the head, ears that trail, breathing and a blink. Without WebGL or with reduced motion, the still photo stays.
