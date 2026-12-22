@@ -145,3 +145,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Nod's dog no longer fades between photos. A mesh bends one pose into the next (WebGL), with springs for the head, ears that trail, breathing and a blink. Without WebGL or with reduced motion, the still photo stays.
 - 2026-12-21: Speed climbing poster fills its card edge to edge, like Nod and Downpour. It has a 16:9 layout for a full row and a 4:5 layout for phones and half cards, with only text that reads at card size.
 - 2026-12-21: Homepage case studies are back to three tiles on desktop and tablet. The shorter card is for phones only.
+- 2026-12-22: Added Pith (food: a glass that shows the inside of a fruit) to Experiments, under Mobile apps. It is the real app playing its own touches (WebGL, no video), on white in the silver iPhone. As the third card it takes the full row.
