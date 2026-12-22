@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style>
+<title>Downpour rain jackets</title>
+<style>
+@font-face{font-family:"Anton";src:url(anton.woff2) format("woff2")}
+@font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#aedaf3;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1350px;margin:-675px 0 0 -540px;overflow:hidden;background:#aedaf3;color:#0a1830;font-family:Archivo,sans-serif;font-weight:500}
+.pic{position:absolute;left:-84px;top:-56px;width:1180px;height:1770px}
+h1{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap}
+.good{position:absolute;left:48px;top:96px;font-size:470px;line-height:470px;letter-spacing:-6px}
+.rains{position:absolute;left:56px;top:1170px;font-size:132px;line-height:140px;color:#fff;transition:color .35s ease}
+.yellow .rains{color:#0a1830}
+.top{position:absolute;left:56px;right:56px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:26px}
+.top b{font-size:36px;font-weight:700;letter-spacing:-1px}
+#rain{position:absolute;inset:0;width:1080px;height:1350px}
+.sw{position:absolute;left:56px;top:690px;display:flex;flex-direction:column;gap:20px}
+.sw button{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none}
+.sw i{position:absolute;inset:11px;border-radius:50%;transition:inset .28s cubic-bezier(.2,.8,.2,1)}
+.sw button::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #0a1830;opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.sw .on::after{opacity:1;transform:none}
+.sw .down i{inset:16px}
+#bag{position:absolute;right:56px;bottom:52px;width:260px;height:80px;border:0;background:#0a1830;color:#fff;font:inherit;font-size:28px;font-weight:700;overflow:hidden;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+#bag.down{transform:scale(.95)}
+#bag span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .36s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+#bag .b{transform:translateY(100%);opacity:0}
+#bag.added .a{transform:translateY(-100%);opacity:0}
+#bag.added .b{transform:none;opacity:1}
+#tap{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,.34) 60%,rgba(255,255,255,0) 72%);box-shadow:0 0 0 2.5px rgba(10,24,48,.4),0 4px 16px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="pic" src="scene.webp" alt="Woman laughing in heavy rain in a glossy hooded rain jacket">
+  <img class="pic coat" id="yellow" src="yellow.webp" alt="" style="visibility:hidden">
+  <img class="pic coat" id="green" src="green.webp" alt="" style="visibility:hidden">
+  <h1>
+    <span class="good">Good.</span>
+    <img class="pic" src="hood.webp" alt="">
+    <img class="pic coat top2" id="yellow2" src="yellow.webp" alt="" style="visibility:hidden">
+    <img class="pic coat top2" id="green2" src="green.webp" alt="" style="visibility:hidden">
+    <canvas id="rain" width="1080" height="1350"></canvas>
+    <span class="rains">It’s raining.</span>
+  </h1>
+  <div class="top"><b>Downpour</b><span>Rain jackets</span></div>
+  <div class="sw">
+    <button type="button" class="on" data-c="red" aria-label="Red"><i style="background:#e3271b"></i></button>
+    <button type="button" data-c="yellow" aria-label="Yellow"><i style="background:#fcc400"></i></button>
+    <button type="button" data-c="green" aria-label="Green"><i style="background:#0b8451"></i></button>
+  </div>
+  <button type="button" id="bag"><span class="a">Add to bag</span><span class="b"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 16l7 7L25 8"/></svg>Added</span></button>
+  <div id="tap"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id), stage = $('stage'), tap = $('tap'), bag = $('bag');
+const fit = () => { stage.style.transform = `scale(${Math.max(innerWidth / 1080, innerHeight / 1350)})`; };
+fit(); addEventListener('resize', fit);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- rain: falling streaks, plus droplets bouncing off the coat ---- */
+// first solid pixel of the figure from above, every 16 image px
+const EDGE = [1287,1261,1237,1213,1173,1121,1103,1088,1066,1057,1043,1035,1021,1012,1008,1002,992,986,767,710,692,669,645,626,607,588,572,556,540,523,506,492,477,458,446,433,425,416,410,403,402,398,397,394,393,393,392,396,397,403,410,418,424,434,447,468,492,525,558,589,628,704,783,925];
+const S = 1180 / 1024, edgeY = x => { const i = (x + 84) / S / 16; return i < 0 || i > 63 ? 9999 : EDGE[Math.round(i)] * S - 56; };
+const cv = $('rain'), cx = cv.getContext('2d'), rnd = (a, b) => a + Math.random() * (b - a);
+const SL = -.13; let power = 1, goal = 1, last = 0;
+const drop = (o = {}, any) => { o.z = Math.random(); o.x = rnd(-20, 1260); o.y = any ? rnd(-200, 1350) : rnd(-260, -40); o.v = 1500 + o.z * 1500; o.l = 34 + o.z * 74; o.front = Math.random() < .3; return o; };
+const drops = Array.from({ length: 230 }, () => drop({}, true)), bits = [];
+function frame(t) {
+  const dt = Math.min(.04, (t - last) / 1000 || .016); last = t; power += (goal - power) * Math.min(1, dt * 5);
+  cx.clearRect(0, 0, 1080, 1350); cx.lineCap = 'round'; cx.strokeStyle = '#fff';
+  const n = Math.min(drops.length, 105 * power | 0);
+  for (let i = 0; i < n; i++) {
+    const d = drops[i]; d.y += d.v * dt; d.x += d.v * SL * dt;
+    const e = edgeY(d.x);
+    if (!d.front && d.y > e && d.y < e + d.v * dt + 40) {
+      for (let k = 0; k < 3; k++) if (bits.length < 260) bits.push({ x: d.x, y: e, vx: rnd(-150, 130), vy: rnd(-330, -90), r: rnd(1, 3.2), a: 1 });
+      drop(d); continue;
+    }
+    if (d.y > 1420) { drop(d); continue; }
+    cx.globalAlpha = .2 + d.z * .42; cx.lineWidth = 1.2 + d.z * 2;
+    cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * SL, d.y - d.l); cx.stroke();
+  }
+  cx.fillStyle = '#fff';
+  for (let i = bits.length - 1; i >= 0; i--) {
+    const b = bits[i]; b.vy += 1150 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a -= dt * 2.1;
+    if (b.a <= 0) { bits.splice(i, 1); continue; }
+    cx.globalAlpha = Math.min(1, b.a * 1.3); cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1; requestAnimationFrame(frame);
+}
+
+/* ---- colour change: the new colour runs down the coat like water ---- */
+let colour = 'red', busy = false;
+const both = c => c === 'red' ? [] : [$(c), $(c + '2')];
+function curve(p, seed) {          // where the colour front is, across the picture, in image px
+  const pts = [];
+  for (let x = 0; x <= 1024; x += 16) {
+    const lag = 170 + 95 * Math.sin(x / 61 + seed) + 70 * Math.sin(x / 27 + seed * 2.3) + 45 * Math.sin(x / 13.7 + seed * 4.1);
+    pts.push([x / 10.24, (330 + p * (1206 + 400) - lag) / 15.36]);
+  }
+  return pts;
+}
+const above = pts => `polygon(0% 0%,100% 0%,${pts.slice().reverse().map(q => q[0].toFixed(2) + '% ' + q[1].toFixed(2) + '%').join(',')})`;
+const below = pts => `polygon(0% 100%,100% 100%,${pts.slice().reverse().map(q => q[0].toFixed(2) + '% ' + q[1].toFixed(2) + '%').join(',')})`;
+function paint(next) {
+  if (busy || next === colour) return; busy = true;
+  document.querySelectorAll('.sw button').forEach(b => b.classList.toggle('on', b.dataset.c === next));
+  const from = both(colour), to = both(next), seed = Math.random() * 6, t0 = performance.now(), D = 1250; goal = 2.1;
+  to.forEach(e => { e.style.visibility = 'visible'; });
+  let flipped = false;
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / D), p = k < .5 ? 1.7 * k * k : 1 - Math.pow(1 - k, 1.8) * 2 ** 1.8 * .575, pts = curve(Math.max(0, p), seed);
+    to.forEach(e => { e.style.clipPath = above(pts); }); from.forEach(e => { e.style.clipPath = below(pts); });
+    if (k > .72 && !flipped) { flipped = true; stage.classList.toggle('yellow', next === 'yellow'); }
+    if (k < 1) return requestAnimationFrame(step);
+    to.forEach(e => { e.style.clipPath = 'none'; }); from.forEach(e => { e.style.visibility = 'hidden'; e.style.clipPath = 'none'; });
+    colour = next; busy = false; goal = 1;
+  })(t0);
+}
+
+/* ---- the demo hand ---- */
+let fx = 300, fy = 1440;
+function spot(el) { let x = el.offsetWidth / 2, y = el.offsetHeight * .6, n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; }
+async function moveTo(el, ms) {
+  const [x, y] = spot(el);
+  await tap.animate([{ transform: `translate(${fx}px,${fy}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: ms, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).finished;
+  fx = x; fy = y; tap.style.transform = `translate(${x}px,${y}px)`; tap.getAnimations().forEach(a => a.cancel()); tap.style.opacity = 1;
+}
+async function press(el, act) {
+  tap.animate([{ scale: 1 }, { scale: .8, offset: .4 }, { scale: 1 }], { duration: 300 });
+  await wait(90); el.classList.add('down'); await wait(130); el.classList.remove('down'); act();
+}
+const sw = c => document.querySelector(`[data-c=${c}]`);
+const hide = () => tap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240 }).finished.then(() => { tap.style.opacity = 0; });
+
+async function run() {
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  if (document.fonts) await document.fonts.ready;
+  if (still) return;
+  requestAnimationFrame(frame);
+  for (;;) {
+    await wait(1500);
+    fx = 230; fy = 1010; tap.style.transform = `translate(${fx}px,${fy}px)`; tap.style.opacity = 1; tap.animate([{ opacity: 0 }, { opacity: 1 }], 240);
+    await moveTo(sw('yellow'), 700); await wait(120); await press(sw('yellow'), () => paint('yellow'));
+    await wait(2500);
+    await moveTo(sw('green'), 420); await wait(120); await press(sw('green'), () => paint('green'));
+    await wait(2100);
+    await moveTo(bag, 900); await wait(160); await press(bag, () => bag.classList.add('added'));
+    await wait(1700);
+    await moveTo(sw('red'), 950); await wait(120); await press(sw('red'), () => { paint('red'); bag.classList.remove('added'); });
+    await wait(300); await hide();
+    await wait(1500);
+  }
+}
+run();
+</script>
+</body>
+</html>

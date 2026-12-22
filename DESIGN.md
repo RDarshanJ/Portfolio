@@ -60,7 +60,7 @@ Reuse these before making anything new. A new component gets a line here.
 - `Hero`: text left, character right, two buttons (`.btn.fill`, `.btn.outline`).
 - `CaseBento`: one card per case study on the homepage. The work on top (live phone or laptop on the soft blurred backdrop, shown whole so the prototype can be tapped), then one strip of words: category pills, the headline, a role · platform · year line, one number that matters (impact, or the first point) and "Read the case study". No second or third tile; the detail lives on the case study page.
 - `Phone`: silver iPhone frame (`/images/frame.webp`). Holds a live prototype in an iframe or a still screen.
-- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav and footer. The page title, then the mockups only: white cards, each playing the piece's own demo on a loop (still poster for reduced motion, loaded only near the screen). No titles, pills, captions or links, and no separate page per piece. Each piece's phone-only build lives in `public/experiments/media/<slug>/`.
+- `Experiments`: its own page at `/experiments/` (not on the homepage), linked from the nav and footer. The page title with filter pills beside it (All, Mobile apps, Brand campaigns, Posters), then one group per type with a small heading. White cards, each playing the piece's own demo on a loop (still poster for reduced motion, loaded only near the screen) with one grey pill under it for the field (Healthcare, AI, Retail). No titles, captions or links, and no separate page per piece. A filter can be linked, e.g. `/experiments/#campaigns`. Each piece's phone-only build lives in `public/experiments/media/<slug>/`.
 - `GoCursor`: round blue arrow cursor over anything with class `.go`. Fades out in place when it leaves.
 - `.pill`: gray, 28px tall, fully round. Used for categories.
 - `.btn`: 44px tall, fully round, 17px text.
@@ -141,3 +141,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-21: Experiment cards hide the still poster once the live demo loads, so two phones never overlap. Meter time wheel lines up at any zoom.
 - 2026-12-21: Embedded demos set text-size-adjust to 100% so phone browsers stop enlarging text inside the shrunken mockups.
 - 2026-12-21: Added the Speed climbing poster to Experiments. The 15 paints itself up the wall in 4.54 s, the men's record, then holds. An odd last card now takes the full row.
+- 2026-12-21: Added Nod (AI) and Downpour (retail) to Experiments: campaign pieces that play their own taps. Experiments are grouped by type with filter pills, and each card has one field pill. Cards go back to the still poster when scrolled away.

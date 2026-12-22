@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style>
+<title>Nod, an assistant that asks first</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1740f3;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1350px;margin:-675px 0 0 -540px;overflow:hidden;background:#1740f3;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:500}
+.top{position:absolute;left:64px;right:64px;top:48px;display:flex;justify-content:space-between;align-items:center;font-size:26px}
+.top b{font-size:44px;font-weight:800;letter-spacing:-2px}
+h1{position:absolute;left:56px;top:112px;margin:0;font-size:206px;line-height:166px;font-weight:800;letter-spacing:-8px;white-space:nowrap}
+#dog{position:absolute;inset:0;transform-origin:50% 100%}
+#dog img{position:absolute;left:0;top:-100px;width:1080px;height:1620px;opacity:0}
+#letter{position:absolute;left:320px;top:970px;width:572px;height:310px;opacity:0;will-change:transform}
+.card{position:absolute;left:64px;right:64px;bottom:56px;height:136px;padding:0 28px 0 36px;background:#fff;color:#0b1440;border-radius:32px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 24px 48px rgba(6,14,70,.28)}
+.msg{position:relative;flex:1;height:80px}
+.msg div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;opacity:0;transform:translateY(14px);transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+.msg div.past{transform:translateY(-14px)}
+.msg div.on{opacity:1;transform:none;transition-delay:.1s}
+.msg b{font-size:34px;line-height:40px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.msg span{font-size:26px;line-height:34px;color:#4a5278;white-space:nowrap}
+.acts{position:relative;display:flex;gap:12px}
+button{height:80px;border:0;border-radius:24px;font:inherit;font-size:28px;font-weight:800;color:#0b1440;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .24s ease,background-color .2s ease}
+button.down{transform:scale(.94)}
+#no{padding:0 28px;background:#e8ebfa}#no.down{background:#d3d9f7}
+#yes{padding:0 34px;background:#ff6a1a}#yes.down{background:#f25a08}
+#undo{position:absolute;right:0;top:0;padding:0 34px;background:#e8ebfa;opacity:0;transform:scale(.96)}
+.sent #no,.sent #yes{opacity:0;transform:scale(.96)}
+.sent #undo{opacity:1;transform:none;transition-delay:.12s}
+#tap{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.24),rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 72%);box-shadow:0 0 0 2.5px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.14)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><b>nod</b><span>The assistant that asks first</span></div>
+  <h1>Waits for<br>your yes.</h1>
+  <div id="dog">
+    <img id="wait" src="wait.webp" alt="Scruffy terrier holding an orange envelope in its mouth" style="opacity:1">
+    <img id="tilt" src="tilt.webp" alt="">
+    <img id="happy" src="happy.webp" alt="">
+  </div>
+  <img id="letter" src="letter.webp" alt="">
+  <div class="card" id="card">
+    <div class="msg" aria-live="off">
+      <div class="on" data-m="ask"><b>Your reply to Priya is ready.</b><span>It goes out when you say so.</span></div>
+      <div data-m="hold"><b>OK, holding it.</b><span>Nothing has been sent.</span></div>
+      <div data-m="sent"><b>Sent to Priya.</b><span>Just now</span></div>
+    </div>
+    <div class="acts"><button type="button" id="no">Not yet</button><button type="button" id="yes">Send it</button><button type="button" id="undo" tabindex="-1">Undo</button></div>
+  </div>
+  <div id="tap"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id), stage = $('stage'), dog = $('dog'), letter = $('letter'), tap = $('tap');
+const fit = () => { stage.style.transform = `scale(${Math.max(innerWidth / 1080, innerHeight / 1350)})`; };
+fit(); addEventListener('resize', fit);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const OUT = 'cubic-bezier(.2,.8,.2,1)', SOFT = 'cubic-bezier(.45,0,.2,1)';
+
+let pose = 'wait';
+// New pose fades in over the old one, then the old one leaves, so the dog never turns see-through.
+async function setPose(next, ms = 130) {
+  if (next === pose) return;
+  const a = $(next), b = $(pose); pose = next;
+  a.style.zIndex = 2; b.style.zIndex = 1;
+  await a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, fill: 'forwards' }).finished;
+  a.style.opacity = 1; a.getAnimations().forEach(x => x.cancel());
+  await b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).finished;
+  b.style.opacity = 0; b.getAnimations().forEach(x => x.cancel());
+}
+function say(name) {
+  const order = ['ask', 'hold', 'sent'];
+  document.querySelectorAll('.msg div').forEach(d => {
+    d.classList.toggle('past', order.indexOf(d.dataset.m) < order.indexOf(name));
+    d.classList.toggle('on', d.dataset.m === name);
+  });
+}
+const nudge = (from, ms = 620) => dog.animate(from, { duration: ms, easing: OUT });
+
+let fx = 900, fy = 1420;
+function spot(el) { let x = el.offsetWidth / 2, y = el.offsetHeight * .62, n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; }
+async function moveTo(el, ms) {
+  const [x, y] = spot(el);
+  await tap.animate([{ transform: `translate(${fx}px,${fy}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: ms, easing: SOFT, fill: 'forwards' }).finished;
+  fx = x; fy = y; tap.style.transform = `translate(${x}px,${y}px)`; tap.getAnimations().forEach(a => a.cancel()); }
+async function press(el, act) {
+  tap.animate([{ scale: 1 }, { scale: .8, offset: .4 }, { scale: 1 }], { duration: 300 });
+  await wait(90); el.classList.add('down'); await wait(130); el.classList.remove('down'); act();
+}
+const show = on => { tap.style.opacity = on ? 1 : 0; tap.animate([{ opacity: on ? 0 : 1 }, { opacity: on ? 1 : 0 }], { duration: 220 }); };
+
+function hold() {
+  say('hold'); setPose('tilt');
+  nudge([{ transform: 'rotate(-2.2deg) scale(.992,1.006)' }, { transform: 'rotate(.5deg)', offset: .55 }, { transform: 'none' }], 760);
+}
+async function send() {
+  $('card').classList.add('sent'); say('sent');
+  letter.style.opacity = 1; setPose('happy', 110);
+  nudge([{ transform: 'scale(1.004,.982)' }, { transform: 'scale(.996,1.02) translateY(-6px)', offset: .3 }, { transform: 'scale(1.002,.994)', offset: .62 }, { transform: 'none' }], 780);
+  await letter.animate([
+    { transform: 'none', easing: 'cubic-bezier(.3,0,.6,1)' },
+    { transform: 'translate(-14px,-4px) rotate(-3deg) scale(.98)', offset: .16, easing: 'cubic-bezier(.4,0,.75,.6)' },
+    { transform: 'translate(150px,-430px) rotate(13deg) scale(.8)', offset: .55, easing: 'cubic-bezier(.3,.3,.6,1)' },
+    { transform: 'translate(760px,-1250px) rotate(34deg) scale(.42)' }
+  ], { duration: 1050, fill: 'forwards' }).finished;
+  letter.style.opacity = 0; letter.getAnimations().forEach(a => a.cancel());
+}
+async function nextLetter() {
+  $('card').classList.remove('sent'); say('ask');
+  letter.style.opacity = 1;
+  await letter.animate([
+    { transform: 'translate(-620px,-1180px) rotate(-38deg) scale(.42)', easing: 'cubic-bezier(.3,.2,.5,1)' },
+    { transform: 'translate(-70px,-250px) rotate(-9deg) scale(.9)', offset: .62, easing: 'cubic-bezier(.5,0,.8,.6)' },
+    { transform: 'none' }
+  ], { duration: 780, fill: 'forwards' }).finished;
+  setPose('wait', 60);
+  nudge([{ transform: 'none' }, { transform: 'scale(1.006,.976)', offset: .22 }, { transform: 'scale(.998,1.008)', offset: .58 }, { transform: 'none' }], 620);
+  await wait(70); letter.style.opacity = 0; letter.getAnimations().forEach(a => a.cancel());
+}
+
+async function run() {
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  if (document.fonts) await document.fonts.ready;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  dog.style.willChange = 'transform';
+  for (;;) {
+    await wait(1300);
+    fx = 980; fy = 1440; tap.style.transform = `translate(${fx}px,${fy}px)`; show(true);
+    await moveTo($('no'), 800); await wait(160); await press($('no'), hold);
+    await wait(1900);
+    await moveTo($('yes'), 560); await wait(200); await press($('yes'), send);
+    await wait(260); show(false);
+    await wait(2700);
+    await nextLetter();
+    await wait(700);
+  }
+}
+run();
+</script>
+</body>
+</html>

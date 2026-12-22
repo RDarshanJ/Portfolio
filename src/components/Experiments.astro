@@ -1,31 +1,65 @@
 ---
-// Small interaction studies, shown as the mockup only: each plays its own demo on a loop. No text, no extra page.
-// To add one: put its phone-only build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line below.
-const items = [
-  { slug: 'refill', title: 'Refill', line: 'Scan a pill bottle, tilt off the glare, hold to reorder.', tag: 'Healthcare' },
-  { slug: 'meter', title: 'Meter', line: 'Scan the parking sign, pay only for paid hours, get reminded before time runs out.', tag: 'Parking' },
-  { slug: 'speed-climbing', title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15', line: 'The 15 paints itself up the wall in 4.54 s, the record time.', tag: 'Poster' },
+// Small interaction studies, grouped by the kind of work so people can jump to what they are hiring for.
+// Each card is the mockup playing its own demo on a loop, with one pill for its field. No other text, no extra page.
+// To add one: put its build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line to its group.
+const groups = [
+  { id: 'apps', name: 'Mobile apps', items: [
+    { slug: 'refill', field: 'Healthcare', title: 'Refill: scan a pill bottle, tilt off the glare, hold to reorder' },
+    { slug: 'meter', field: 'Transport', title: 'Meter: scan the parking sign and pay only for paid hours' },
+  ] },
+  { id: 'campaigns', name: 'Brand campaigns', items: [
+    { slug: 'nod', field: 'AI', title: 'Nod, an assistant that asks first: a terrier holds a letter until someone taps Send it' },
+    { slug: 'downpour', field: 'Retail', title: 'Downpour rain jackets: tapping a swatch runs a new colour down the coat in the rain' },
+  ] },
+  { id: 'posters', name: 'Posters', items: [
+    { slug: 'speed-climbing', field: 'Sport', title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15' },
+  ] },
 ];
 ---
 <section id="experiments" aria-labelledby="exp-h">
   <div class="wrap">
     <div class="head">
       <h1 id="exp-h">Experiments</h1>
+      <div class="filters" role="group" aria-label="Show experiments by type">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        {groups.map((g) => <button type="button" data-show={g.id} aria-pressed="false">{g.name}</button>)}
+      </div>
     </div>
-    <ul class:list={["grid", { solo: items.length === 1 }]}>
-      {items.map((x) => (
-        <li class="card">
-          <div class="stage">
-            <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
-            <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
-          </div>
-        </li>
-      ))}
-    </ul>
+    {groups.map((g) => (
+      <section class="group" data-group={g.id} aria-labelledby={`g-${g.id}`}>
+        <h2 id={`g-${g.id}`}>{g.name}</h2>
+        <ul class:list={["grid", { solo: g.items.length === 1 }]}>
+          {g.items.map((x) => (
+            <li class="card">
+              <div class="stage">
+                <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
+                <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+              </div>
+              <div class="tags"><span class="pill">{x.field}</span></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </section>
 
 <script>
+  // Filter pills: show one group or all of them. The choice sits in the address (#campaigns), so it can be shared.
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('#experiments .filters button')];
+  const groups = [...document.querySelectorAll<HTMLElement>('#experiments .group')];
+  const show = (id: string) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === id)));
+    groups.forEach((g) => { g.hidden = id !== 'all' && g.dataset.group !== id; });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.show!;
+    show(id);
+    history.replaceState(null, '', id === 'all' ? location.pathname + location.search : `#${id}`);
+  }));
+  const fromHash = () => { const id = location.hash.slice(1); show(btns.some((b) => b.dataset.show === id) ? id : 'all'); };
+  fromHash(); addEventListener('hashchange', fromHash);
+
   // Load a preview when it is near the screen, unload it when it is far away, so only visible demos run.
   // With reduced motion the still poster stays.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +68,7 @@ const items = [
       for (const e of entries) {
         const f = e.target as HTMLIFrameElement;
         if (e.isIntersecting) {
-          if (!f.src) { f.src = f.dataset.src!; f.onload = () => { f.classList.add('on'); f.parentElement!.classList.add('live'); }; }
+          if (!f.src) { f.src = f.dataset.src!; f.onload = () => { if (!f.hasAttribute('src')) return; f.classList.add('on'); f.parentElement!.classList.add('live'); }; }
         } else if (f.src) {
           f.classList.remove('on'); f.parentElement!.classList.remove('live'); f.removeAttribute('src');
         }
@@ -48,6 +82,14 @@ const items = [
   #experiments { background: #f5f5f7; padding: 140px 0 120px; min-height: 100vh; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 40px; }
   .head h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #e8e8ed; color: #1d1d1f; font: inherit; font-size: 17px; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .filters button:hover { background: #dcdce1; }
+  .filters button[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
+  .group + .group { margin-top: 72px; }
+  .group h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 20px; }
+  .tags { padding: 16px 20px 18px; display: flex; gap: 8px; }
+  .tags .pill { border: 0; background: #f5f5f7; color: #1d1d1f; }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .card { border-radius: 30px; background: #fff; overflow: hidden; }
   /* look only: nothing on the mockup reacts to clicks, taps, long-presses or drags */
