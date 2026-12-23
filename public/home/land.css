@@ -50,3 +50,5 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;pa
 h2,h3{letter-spacing:-.04em}@media(max-width:760px){.cta a{padding:0 17px}}
 
 .st{touch-action:pan-y}
+/* phones: the mockup fills the tile, so the label would sit behind it */
+@media(max-width:700px){.t-ph:not(.asu)>.pill{display:none}}
