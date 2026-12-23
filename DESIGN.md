@@ -52,6 +52,10 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 - Homepage bento layouts alternate sides from one case study to the next on desktop. On phones the work stacks above the words.
 - Stack to one column under `960px`.
 
+## Small labels
+
+No eyebrow text above headings. The heading does the work. Keep a small label only when it carries a fact the reader needs: the role and dates line at the top of a case study, a source, Before and After, or a step in a numbered set.
+
 ## Buttons
 
 All in `public/buttons.css`, loaded last on every page. Change them there only.
