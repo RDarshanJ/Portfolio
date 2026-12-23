@@ -2059,6 +2059,20 @@ button.ac-me .ac-av{width:60px;height:60px;border-radius:50%;background:var(--in
     <div class="toast" id="toast" role="status"></div>
   </div></div>
 </div>
+<script>/* inside another page, scroll only this screen, never the page around it */
+if (window.parent !== window) {
+  Element.prototype.scrollIntoView = function (o) {
+    const opt = typeof o === 'object' && o ? o : { block: o === false ? 'end' : 'start' }, axis = (a, b, s, e, how) => how === 'center' ? (a + b - s - e) / 2 : how === 'end' ? b - e : how === 'nearest' ? (a < s ? a - s : b > e ? b - e : 0) : a - s;
+    let p = this.parentElement;
+    while (p && p !== document.documentElement) {
+      const c = getComputedStyle(p), y = /auto|scroll/.test(c.overflowY) && p.scrollHeight > p.clientHeight + 1, x = /auto|scroll/.test(c.overflowX) && p.scrollWidth > p.clientWidth + 1;
+      if (y || x) { const r = this.getBoundingClientRect(), v = p.getBoundingClientRect(); p.scrollBy({ top: y ? axis(r.top, r.bottom, v.top, v.bottom, opt.block || 'start') : 0, left: x ? axis(r.left, r.right, v.left, v.right, opt.inline || 'nearest') : 0, behavior: opt.behavior || 'auto' }); if (y) return; }
+      p = p.parentElement;
+    }
+  };
+  const focus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (o) { focus.call(this, Object.assign({}, o, { preventScroll: true })); };
+}</script>
 <script>
 const SIDE = {
   welcome: { n: 1, t: 'Welcome', p: 'Full photo (option B) with an opening: the logo draws itself as one ribbon, then the photo opens out of the logo and the words rise. About 3 seconds. Tap Replay intro.',

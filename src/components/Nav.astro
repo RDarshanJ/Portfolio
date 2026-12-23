@@ -6,7 +6,7 @@ const here = path.startsWith('/experiments') ? 'experiments' : (path === '/' || 
 const links = [
   { id: 'work', label: 'Work', href: '/#work' },
   { id: 'experiments', label: 'Experiments', href: '/experiments/' },
-  { id: 'about', label: 'About', href: '#about' }, // the about block is in the footer on every page
+  { id: 'resume', label: 'Résumé', href: site.resume, blank: true },
 ];
 ---
 <!-- Clear bar that frosts on scroll.
@@ -19,7 +19,7 @@ const links = [
     </a>
     <ul class="links">
       {links.map((l) => (
-        <li><a href={l.href} class:list={{ on: here === l.id }} aria-current={here === l.id ? 'page' : undefined}>{l.label}</a></li>
+        <li><a href={l.href} target={l.blank ? '_blank' : undefined} rel={l.blank ? 'noopener' : undefined} class:list={{ on: here === l.id }} aria-current={here === l.id ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
     <a class="btn dark sm pill contact" href={`mailto:${site.email}`}>Get in touch</a>
@@ -34,7 +34,7 @@ const links = [
   <div class="mmenu" id="mmenu" hidden>
     <ul>
       {links.map((l, i) => (
-        <li style={`--i:${i}`}><a href={l.href} class:list={{ on: here === l.id }} aria-current={here === l.id ? 'page' : undefined}>{l.label}</a></li>
+        <li style={`--i:${i}`}><a href={l.href} target={l.blank ? '_blank' : undefined} rel={l.blank ? 'noopener' : undefined} class:list={{ on: here === l.id }} aria-current={here === l.id ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
     <div class="mfoot" style="--i:3">

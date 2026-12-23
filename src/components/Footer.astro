@@ -13,7 +13,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
   </div>
 </section>
 
-<footer id="about">
+<footer>
   <div class="grid">
     <div class="cell brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 5h-3a15 15 0 0 0 0 30h3z" fill="#1a1714" /><path d="M21 5h3a15 15 0 0 1 0 30h-3z" fill="#1c1d1b" fill-opacity=".45" /></svg>
@@ -21,7 +21,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
       <span>Product Designer</span>
     </div>
     <div class="cell"><p class="k">Work</p>{work.map((w) => <a href={w.data.caseStudyUrl ?? `/work/${w.id}`}>{w.data.client}</a>)}<a href="/experiments/">Experiments</a></div>
-    <div class="cell"><p class="k">Elsewhere</p><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${site.email}`}>Email</a></div>
+    <div class="cell"><p class="k">Elsewhere</p><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${site.email}`}>Email</a><a href={site.resume} target="_blank" rel="noopener">Résumé</a></div>
     <div class="cell"><p class="k">Based in</p><span>Phoenix, Arizona</span><span class="muted"><time class="clock">&nbsp;</time></span></div>
   </div>
   <p class="row"><span>© {year} {site.name}. Designed and built by me.</span><a href="#top">Back to top ↑</a></p>
