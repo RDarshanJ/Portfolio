@@ -2,6 +2,7 @@
 // One case study on the homepage.
 // Desktop and tablet: three tiles (the work, the overview, the impact).
 // Phones (760px and under): one card in two parts, the work on top and one strip of words under it.
+// The work plays by itself: no controls. A click anywhere opens the case study.
 // Every field comes from a file in src/content/work/.
 import type { CollectionEntry } from 'astro:content';
 import Phone from './Phone.astro';
@@ -25,13 +26,11 @@ const stat = d.impact ?? d.points?.[0];
     {d.prototype && (
       <div class="phone-top">
         <span class="pill"><span class="live" aria-hidden="true"></span>Live prototype</span>
-        <p class="status" aria-live="polite"><span class="status-text">Playing a demo. Tap the phone to try it.</span><button type="button" class="replay" hidden>Replay demo</button></p>
       </div>
     )}
     {!d.prototype && d.screens && (
       <div class="phone-top">
         <span class="pill">Concept site</span>
-        {d.live ? <a class="status golive" href={d.live.href} target="_blank" rel="noopener">{d.live.label} ›</a> : <p class="status"><span class="status-text">How a request moves through the site</span></p>}
       </div>
     )}
     {d.device === 'laptop' && d.screens
@@ -102,7 +101,8 @@ const stat = d.impact ?? d.points?.[0];
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px;
   }
   .tile { position: relative; border-radius: 30px; overflow: hidden; background: #fff; isolation: isolate; }
-  .tile-link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+  /* Sits above the phone or laptop, so a click anywhere on the tile opens the case study */
+  .tile-link { position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
   a.tile { transition: transform .4s var(--ease); }
   a.tile:hover { transform: scale(1.008); }
 
@@ -115,14 +115,9 @@ const stat = d.impact ?? d.points?.[0];
     filter: blur(16px) saturate(1.1);
   }
   .t-phone > *:not(.tile-link) { position: relative; z-index: 1; }
-  .t-phone .pill, .t-phone .status { background: rgba(255, 255, 255, .9); }
-  .t-phone .status { padding: 5px 12px; border-radius: 999px; color: var(--text); }
+  .t-phone .pill { background: rgba(255, 255, 255, .9); }
   .phone-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; pointer-events: none; }
   .live { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .25); }
-  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin: 0; }
-  .replay { all: unset; pointer-events: auto; cursor: pointer; color: var(--link); font-weight: 500; min-height: 32px; display: inline-flex; align-items: center; }
-  .replay[hidden] { display: none; }
-  .replay:hover { text-decoration: underline; }
 
   /* Overview tile */
   .t-over { grid-column: 8 / -1; grid-row: 1; padding: 30px 32px; display: flex; flex-direction: column; }
@@ -152,8 +147,6 @@ const stat = d.impact ?? d.points?.[0];
   .pts b { display: block; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
   .pts span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; color: #d2d2d7; }
   .t-points .note { margin-top: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .golive { pointer-events: auto; text-decoration: none; color: var(--link) !important; font-weight: 500; }
-  .golive:hover { text-decoration: underline; }
 
   /* Mirrored layout for every other case study */
   .flip .t-phone { grid-column: 6 / -1; }
@@ -195,25 +188,3 @@ const stat = d.impact ?? d.points?.[0];
     .info:hover .more { text-decoration: underline; }
   }
 </style>
-
-<script>
-  // Live prototype status line: "Playing a demo" until someone touches the phone.
-  addEventListener('message', (e) => {
-    const d = (e.data || {}) as { demo?: boolean };
-    if (typeof d.demo !== 'boolean') return;
-    document.querySelectorAll<HTMLIFrameElement>('iframe.proto').forEach((frame) => {
-      if (e.source !== frame.contentWindow) return;
-      const tile = frame.closest('.t-phone');
-      const text = tile?.querySelector('.status-text');
-      const replay = tile?.querySelector<HTMLButtonElement>('.replay');
-      if (!text || !replay) return;
-      text.textContent = d.demo ? 'Playing a demo. Tap the phone to try it.' : 'Your turn. Tap through it.';
-      replay.hidden = d.demo;
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>('.replay').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.closest('.t-phone')?.querySelector<HTMLIFrameElement>('iframe.proto')?.contentWindow?.location.reload();
-    });
-  });
-</script>

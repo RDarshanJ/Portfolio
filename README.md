@@ -82,5 +82,5 @@ The free Hobby plan is for personal, non-commercial sites, which a portfolio is.
 
 - The CareAsOne prototype in `public/prototypes/careasone-family/` is a copy of the Onboarding v2 prototype with
   a few additions for this site: it hides the project intro and design notes, fits the phone screen, and plays a
-  demo until a visitor taps it. To update it, replace the file and keep the block marked `Portfolio embed`.
+  demo on a loop. On the homepage it cannot be tapped; the whole tile opens the case study. To update it, replace the file and keep the block marked `Portfolio embed`.
 - Mockups never show the iOS status bar.

@@ -1,18 +1,19 @@
 ---
 // Silver iPhone frame. Shows either a live prototype (an HTML page in /public/prototypes)
-// or a still screen image. The prototype page is drawn at 368 x 795 and scaled to fit.
+// that plays by itself, or a still screen image. The prototype page is drawn at 368 x 795 and scaled to fit.
 interface Props {
   prototype?: { src: string; title: string };
   screen?: string;
   screens?: string[];
   alt?: string;
+  interactive?: boolean;  // let visitors tap through the prototype; off by default, so it only plays
 }
-const { prototype, screen, screens, alt = '' } = Astro.props;
+const { prototype, screen, screens, alt = '', interactive = false } = Astro.props;
 ---
 <div class="device">
   <div class="hole">
     {prototype && (
-      <iframe class="proto" src={prototype.src} title={prototype.title} loading="lazy"></iframe>
+      <iframe class="proto" src={prototype.src} title={prototype.title} loading="lazy" inert={!interactive}></iframe>
     )}
     {!prototype && !screens && screen && <img class="still" src={screen} alt={alt} loading="lazy" />}
     {!prototype && screens && screens.map((src, i) => (

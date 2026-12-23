@@ -28,7 +28,7 @@ const { Content } = await render(entry);
       </dl>
     </header>
     {(d.prototype || d.screen) && (
-      <div class="phone"><Phone prototype={d.prototype} screen={d.screen} alt={`${d.client} app screen`} /></div>
+      <div class="phone"><Phone interactive prototype={d.prototype} screen={d.screen} alt={`${d.client} app screen`} /></div>
     )}
     <div class="body"><Content /></div>
     <p class="back"><a href="/#work">← All work</a></p>

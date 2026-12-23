@@ -85,7 +85,8 @@ Reuse these before making anything new. A new component gets a line here.
 
 - Easing `cubic-bezier(.25, .1, .25, 1)`. Durations 200–600ms.
 - Motion explains something or brings a screen to life. No decorative bouncing.
-- The live prototype pauses when it is off screen and stops its demo when someone touches it.
+- On the homepage the live prototype only plays: no taps, no replay, no status text. It pauses when it is off screen. The hands-on version is on the case study page.
+- Every homepage case study tile, phone and laptop included, is one link to its case study.
 - Everything respects `prefers-reduced-motion`.
 
 ## Writing
@@ -150,3 +151,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-22: Added Plume (habits: a day-100 celebration) to Experiments, under Mobile apps. An egg cracks along the same lines it breaks on, the peacock bursts out, and his late feather rolls 99 to 100. All drawn in code on one canvas, no video. Four phones now sit two by two.
 - 2026-12-22: Speed climbing poster now uses the women's record, 5.99 s (Kraków, 4 July 2026), because the climber is a woman. It showed the men's 4.54 s by mistake. Text about a person in a picture must match that person.
 - 2026-12-22: Never fill text with a photo using background-clip on a demo: Safari dropped the giant 15 on iPhones. Use a transparent image, and check demos in Safari as well as Chrome.
+- 2026-12-22: Homepage case studies just play. Removed the tap-to-try text, replay button and live site link; a click anywhere on any tile opens the case study.
