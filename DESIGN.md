@@ -52,6 +52,15 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 - Homepage bento layouts alternate sides from one case study to the next on desktop. On phones the work stacks above the words.
 - Stack to one column under `960px`.
 
+## Buttons
+
+All in `public/buttons.css`, loaded last on every page. Change them there only.
+
+- Buttons: 12px corners, 48px tall, 16px semibold, flat. Black for the one main action, grey for the rest. The main action comes first. In the header: 42px tall, 10px corners.
+- Filters and tabs: pills, 40px tall, black when selected.
+- Icons (menu, arrows, back to top): 46px circles.
+- No green buttons, no raised edges, no outlines. Prototypes and ASU's own component samples keep their own styles.
+
 ## Components
 
 Reuse these before making anything new. A new component gets a line here.

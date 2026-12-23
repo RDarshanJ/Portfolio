@@ -7,9 +7,9 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
 <section class="talk wrap">
   <h2>Got a product people need to trust? <span class="soft">Let's talk.</span></h2>
   <div class="cta">
-    <a class="btn outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn fill" href={`mailto:${site.email}`}>Email me</a>
-    <button class="btn outline copy" type="button" data-email={site.email}><span>Copy email</span></button>
+    <a class="btn outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn outline" href={site.resume} target="_blank" rel="noopener">Résumé</a>
   </div>
 </section>
 
@@ -32,13 +32,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
     el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' }).format(new Date()) + ' local time';
   });
   tick(); setInterval(tick, 30000);
-  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => {
-    const l = b.querySelector('span')!;
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.email!); l.textContent = 'Copied'; } catch { l.textContent = b.dataset.email!; }
-      setTimeout(() => (l.textContent = 'Copy email'), 2000);
-    });
-  });
 </script>
 
 <style>

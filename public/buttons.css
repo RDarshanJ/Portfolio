@@ -1,0 +1,59 @@
+/* Every button on darshanrabadiya.com. Loaded last on every page, so change buttons here and nowhere else.
+   Three kinds: a button (rounded corners), a filter or tab (pill), an icon (circle).
+   Not covered on purpose: buttons inside prototypes and ASU's own design system samples. */
+
+/* 1. Buttons. Black for the main action, grey for the others. 48px tall, 42px in the header. */
+.btn, .sbtn, .cta a.b1, .cta a.b2, .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
+  min-height: 48px !important; padding: 0 22px !important; border: 0 !important; border-radius: 12px !important;
+  background: #1d1d1f !important; color: #fff !important; box-shadow: none !important; opacity: 1;
+  font-family: Geist, system-ui, sans-serif !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: -.01em !important;
+  text-decoration: none !important; white-space: nowrap; cursor: pointer;
+  transform: none !important; scale: 1; transition: background-color .18s ease, scale .18s ease !important;
+}
+.btn:hover, .sbtn:hover, .cta a.b1:hover, .act a.k:hover, #hd a.touch:hover, .pnav a.pbtn:hover { background: #3a3a3d !important; scale: 1; }
+
+.btn.outline, .btn.lt, .sbtn.outline, .cta a.b2, .act a.k + a.k, .pnav a.pback { background: #e8e8ed !important; color: #1d1d1f !important; }
+.btn.outline:hover, .btn.lt:hover, .sbtn.outline:hover, .cta a.b2:hover, .act a.k + a.k:hover, .pnav a.pback:hover { background: #dcdce2 !important; }
+
+.btn:active, .sbtn:active, .cta a:active, .act a.k:active, #hd a.touch:active, .pnav a.pbtn:active, .pnav a.pback:active { scale: .97; }
+
+/* header size */
+.btn.sm, #hd a.touch, .pnav a.pbtn, .pnav a.pback { min-height: 42px !important; padding: 0 18px !important; border-radius: 10px !important; font-size: 15px !important; }
+.pnav a.pback { padding: 0 16px 0 12px !important; gap: 6px; }
+
+/* the same gap between buttons in every row */
+.cta, .act { gap: 10px !important; }
+
+/* phones: the header button is hidden (it lives in the menu), and menu buttons fill the width */
+@media (max-width: 760px) {
+  #hd a.touch, .pnav a.pbtn { display: none; }
+  #menu p { display: grid !important; gap: 12px !important; }
+  #menu p a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #e8e8ed; color: #1d1d1f; font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+  #menu p a:first-child { background: #1d1d1f; color: #fff; }
+}
+
+/* 2. Filters and tabs. Pills, black when selected. */
+#experiments .filters button, .pchips-in a, [data-tabs] button {
+  display: inline-flex; align-items: center; box-sizing: border-box; height: auto !important; min-height: 40px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important;
+  background: #e8e8ed !important; color: #1d1d1f !important; box-shadow: none !important;
+  font-family: Geist, system-ui, sans-serif !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important; white-space: nowrap; cursor: pointer; transition: background-color .18s ease !important;
+}
+.pchips-in > li, .pchips-in a { flex: none; }
+#experiments .filters button:hover, .pchips-in a:hover, [data-tabs] button:hover { background: #dcdce2 !important; }
+#experiments .filters button[aria-pressed="true"], .pchips-in a[aria-current], [data-tabs] button.on, [data-tabs] button[aria-selected="true"], [data-tabs] button[aria-pressed="true"] { background: #1d1d1f !important; color: #fff !important; }
+/* on a coloured backdrop grey would look dirty, so the unselected ones are white */
+[data-tabs="light"] button:not(.on, [aria-selected="true"], [aria-pressed="true"]) { background: rgb(255 255 255 / .8) !important; }
+[data-tabs="light"] button:not(.on, [aria-selected="true"], [aria-pressed="true"]):hover { background: #fff !important; }
+
+/* 3. Icons. Circles: menu, arrows, back to top. */
+#hd #burger, .nav .burger { width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 50% !important; background: #e8e8ed !important; color: #1d1d1f; }
+.nav .burger span { left: 15px !important; }
+.nav .burger span:first-child { top: 19px !important; }
+.nav .burger span:last-child { top: 25.4px !important; }
+.gb, .ptop { width: 46px !important; height: 46px !important; background: #1d1d1f !important; color: #fff !important; box-shadow: none !important; }
+.gb:not(:disabled):hover, .ptop:hover { background: #3a3a3d !important; }
+
+/* keyboard focus looks the same everywhere */
+:is(.btn, .sbtn, .cta a, .act a.k, #hd a.touch, #hd #burger, .nav .burger, .pnav a.pbtn, .pnav a.pback, .filters button, .pchips-in a, [data-tabs] button, .gb, .ptop):focus-visible { outline: 3px solid #1d1d1f !important; outline-offset: 3px !important; }
+@media (prefers-reduced-motion: reduce) { .btn, .sbtn, .cta a, .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback { transition: none !important; scale: 1 !important; } }

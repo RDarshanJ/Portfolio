@@ -55,3 +55,5 @@ h2,h3{letter-spacing:-.04em}@media(max-width:760px){.cta a{padding:0 17px}}
 /* breathing room between the menu and the headline; less on short screens so the phone still shows */
 .fin .tag,.mess .tag{top:clamp(116px,17svh,176px)}
 @media(max-width:700px){.fin .tag,.mess .tag{top:clamp(96px,13.4svh,120px)}}
+/* the closing section follows the grey work section directly, so it needs its own room */
+.talk{padding-top:clamp(96px,11vw,160px)!important}
