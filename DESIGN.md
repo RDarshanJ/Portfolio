@@ -152,3 +152,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-22: Speed climbing poster now uses the women's record, 5.99 s (Kraków, 4 July 2026), because the climber is a woman. It showed the men's 4.54 s by mistake. Text about a person in a picture must match that person.
 - 2026-12-22: Never fill text with a photo using background-clip on a demo: Safari dropped the giant 15 on iPhones. Use a transparent image, and check demos in Safari as well as Chrome.
 - 2026-12-22: Homepage case studies just play. Removed the tap-to-try text, replay button and live site link; a click anywhere on any tile opens the case study.
+- 2026-12-22: Removed the round clock from the footer on every page (his call). The small local time line under Phoenix, Arizona stays.
