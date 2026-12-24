@@ -2071,7 +2071,8 @@ if (window.parent !== window) {
     }
   };
   const focus = HTMLElement.prototype.focus;
-  HTMLElement.prototype.focus = function (o) { focus.call(this, Object.assign({}, o, { preventScroll: true })); };
+  /* while the demo plays by itself, leave the keyboard to the page around it */
+  HTMLElement.prototype.focus = function (o) { if (document.hasFocus()) focus.call(this, Object.assign({}, o, { preventScroll: true })); };
 }</script>
 <script>
 const SIDE = {
