@@ -1,0 +1,16 @@
+/* Panels behind the mockups: one solid color per project, no gradients or blur.
+   CareAsOne is the green under the hero water. ASU is the blue of the footer. Gray panels stay as they are. */
+:root{--care:#2b6254;--asu:#2a628f}
+.t-ph::before{background:var(--care)!important;filter:none!important}
+.t-ph.asu::before{background:var(--asu)!important}
+.p-care .stage2,.p-care .ledger,.p-care .final{background:var(--care)!important}
+.p-asu .stage2,.p-asu .pair,.p-asu .prow,.p-asu .final{background:var(--asu)!important}
+/* a thin light edge, so a dark phone never sinks into the color */
+.p-care .stage2 .phone,.p-care .final .phone,.p-care .ledger .phone{filter:drop-shadow(0 0 1px rgb(255 255 255/.75)) drop-shadow(0 24px 34px rgb(8 28 22/.34))!important}
+/* words and buttons on the color */
+:root .final h2,:root .final p,:root .pair .pcap,:root .pair .pcap b{color:#fff!important}
+:root .final p{color:rgb(255 255 255/.88)!important}
+/* on a color, white leads and the second button is see-through, the same as in the footer */
+.final .btn:not(.lt){background:#fff!important;color:#1d1d1f!important}.final .btn:not(.lt):hover{background:#e8e8ed!important}
+.final .btn.lt{background:rgb(255 255 255/.16)!important;color:#fff!important}.final .btn.lt:hover{background:rgb(255 255 255/.26)!important}
+@media(min-width:861px){.p-asu .final h2{font-size:clamp(34px,3.9vw,54px)}}

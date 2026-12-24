@@ -52,6 +52,10 @@ System font stack (SF Pro on Apple devices, Inter as fallback). Letter spacing `
 - Homepage bento layouts alternate sides from one case study to the next on desktop. On phones the work stacks above the words.
 - Stack to one column under `960px`.
 
+## Panels behind mockups
+
+One solid color per project, set in `public/panels.css`: CareAsOne is the green under the hero water (#2b6254), ASU is the footer blue (#2a628f). No gradients, blur or patterns behind mockups. ASU is not maroon on purpose: it is a concept and should not look official. Words on a color are white, the main button is white, the second one see-through. Phones get a thin light edge. Plain gray panels stay gray. A new project gets its own solid color.
+
 ## Closing and footer
 
 One blue block on every page: "Let's make hard things easier", Email me and Résumé, links, then the logo and Darshan at full width. Styles in `public/footer.css`, markup in `src/home/footer.html`, with a copy in each case study page that adds its source or ASU note.
