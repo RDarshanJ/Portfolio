@@ -45,13 +45,25 @@ const pull=(L,x,y)=>{let v=0;for(const p of L){const X=x-p.x,Y=y-p.y;v+=p.R*p.R/
 const mold=(v,x,y)=>{for(const c of trail){const X=x-c.x,Y=y-c.y,d=X*X+Y*Y,q=c.r*c.r;if(d<q*4)v*=1-c.s*Math.exp(-d/q)}if(CUR.bulge>.01){const X=x-CUR.x,Y=y-CUR.y,q=R0*R0*.16,d=X*X+Y*Y;if(d<q*4)v+=CUR.bulge*Math.exp(-d/q)}return v};
 /* shape: drifts between a round puddle, a long bean and a three-cornered blob */
 const form=a=>1+MOOD.a*Math.cos(2*(a-MOOD.p))+MOOD.b*Math.cos(3*(a-MOOD.p*.7));
+/* it wanders everywhere: the area is a grid, and the next stop is a random spot it has not covered for a while */
+const GX=5,GY=4,been=new Float32Array(GX*GY).fill(-40),STOP={x:0,y:0,t:0};let kicked=0;
+const steer=(a,x,y,k)=>{const A=Math.atan2(y-cy,x-cx);return clamp(Math.atan2(Math.sin(A-a),Math.cos(A-a)),-1,1)*k};
+function roam(a){STOP.t-=.00833;for(let j=0;j<GY;j++)for(let i=0;i<GX;i++)if(Math.hypot((i+.5)/GX*W-cx,(j+.5)/GY*H-cy)<R0*.85)been[j*GX+i]=clock;
+if(STOP.t<=0||Math.hypot(STOP.x-cx,STOP.y-cy)<R0*.7){let n=0;const w=[...been].map(b=>{const q=Math.min(40,clock-b)**2.4;n+=q;return q});let k=Math.random()*n,i=0;while(i<w.length-1&&(k-=w[i])>0)i++;const m=R0*.6;STOP.x=clamp((i%GX+Math.random())/GX*W,m,W-m);STOP.y=clamp(((i/GX|0)+Math.random())/GY*H,m,H-m);STOP.t=rand(3.5,6.5)}
+return steer(a,STOP.x,STOP.y,.024)}
+/* touched: it squashes and springs away from the finger, fast */
+function kick(x,y,v){const go=(X,Y)=>{const a=Math.atan2(Y-y,X-x)+rand(-.35,.35);return[Math.cos(a)*v,Math.sin(a)*v]};kicked=.9;CUR.kc=.4;
+if(groups.length){let g=groups[0];for(const q of groups)if(Math.hypot(q.x-x,q.y-y)-q.R<Math.hypot(g.x-x,g.y-y)-g.R)g=q;[g.vx,g.vy]=go(g.x,g.y);g.u1-=.05*(g.vx*g.vx-g.vy*g.vy)/(v*v);g.u2-=.1*g.vx*g.vy/(v*v);return}
+if(bits.length){for(const b of bits)if(Math.hypot(b.x-x,b.y-y)<b.R+30)[b.vx,b.vy]=go(b.x,b.y);return}
+[vx,vy]=go(cx,cy);const c=(vx*vx-vy*vy)/(v*v),d=2*vx*vy/(v*v);u1-=c*.085;u2-=d*.085;for(const q of BODY){const X=q.x-x,Y=q.y-y,l=Math.hypot(X,Y)||1,f=Math.max(0,1-l/(R0*1.5));q.vx+=X/l*f*R0*.05;q.vy+=Y/l*f*R0*.05}
+for(let i=0;i<3&&spray.length<12;i++){const q=R0*rand(.04,.08);spray.push({x,y,vx:-vx*rand(.1,.35)+rand(-2,2),vy:-vy*rand(.1,.35)+rand(-2,2),r:q,R:q,t:0,life:rand(.45,.8)})}}
 function moods(){if(clock>MOOD.next){MOOD.next=clock+rand(2.6,5.2);MOOD.ta=rand(0,.46);MOOD.tb=rand(0,.3)*(MOOD.ta<.25?1:.4);MOOD.tp=MOOD.p+rand(-1.1,1.1)}MOOD.a+=(MOOD.ta-MOOD.a)*.007;MOOD.b+=(MOOD.tb-MOOD.b)*.007;MOOD.p+=(MOOD.tp-MOOD.p)*.006}
 function touchWater(dt){const L=groups.length?groups.flatMap(g=>g.l):bits.length?bits:BODY;for(let i=trail.length;i--;){const c=trail[i];c.t+=dt;c.s=c.m*Math.max(0,1-c.t/c.life);if(c.s<=.01)trail.splice(i,1)}
-const live_=CUR.on&&!held&&!full;let want=0;if(live_){const v=pull(L,CUR.x,CUR.y);if(v>1){const h=trail.find(c=>c.hold);if(h){h.x=CUR.x;h.y=CUR.y;h.t=0}else trail.push({x:CUR.x,y:CUR.y,r:R0*.19,m:.93,s:.1,t:0,life:.3,hold:1})}else{const i=trail.findIndex(c=>c.hold);if(i>=0)delete trail[i].hold;if(v>.34)want=Math.min(.62,(v-.3)*1.15)}}else trail.forEach(c=>delete c.hold);
+const live_=CUR.on&&!held&&!full;let want=0;if(live_){const v=pull(L,CUR.x,CUR.y);if(v>1){CUR.inn=(CUR.inn||0)+dt;if(CUR.inn>.05&&!(CUR.kc>0)&&(clock-(CUR.pt||0)>.05||(CUR.pv||0)<.6))kick(CUR.x,CUR.y,clamp(CR*3.1+CUR.sp*.35,W<700?4.6:8,13));const h=trail.find(c=>c.hold);if(h){h.x=CUR.x;h.y=CUR.y;h.t=0}else trail.push({x:CUR.x,y:CUR.y,r:R0*.19,m:.93,s:.1,t:0,life:.3,hold:1})}else{CUR.inn=0;const i=trail.findIndex(c=>c.hold);if(i>=0)delete trail[i].hold;if(v>.34)want=Math.min(.62,(v-.3)*1.15)}}else trail.forEach(c=>delete c.hold);
 CUR.bulge+=(want-CUR.bulge)*(want>CUR.bulge?.07:.12);
 /* the water is dragged a little by a moving cursor and squeezed out of its way */
 if(live_&&CUR.sp>.05)for(const d of L){const X=d.x-CUR.x,Y=d.y-CUR.y,l=Math.hypot(X,Y)||1,f=1-l/(d.R+R0*.32);if(f>0){d.vx+=CUR.vx*f*.045+X/l*f*CUR.sp*.035;d.vy+=CUR.vy*f*.045+Y/l*f*CUR.sp*.035}}
-CUR.vx*=.86;CUR.vy*=.86;CUR.sp*=.86;cool-=dt}
+CUR.vx*=.86;CUR.vy*=.86;CUR.sp*=.86;cool-=dt;kicked-=dt;CUR.kc=(CUR.kc||0)-dt}
 /* a cut: every part of the body goes to the side it is on, and each side becomes its own water */
 const LOBE=[.56,.52,.5,.47,.27];
 function cut(src,ax,ay,bx,by,speed){const L=src?src.l:BODY,R=src?src.R:R0,len=Math.hypot(bx-ax,by-ay)||1,tx=(bx-ax)/len,ty=(by-ay)/len,nx=-ty,ny=tx,mx=src?src.x:cx,my=src?src.y:cy,off=clamp(((ax-mx)*nx+(ay-my)*ny)/R,-.6,.6),share=clamp(.5-off*.62,.24,.76),push=clamp(1.6+speed*1.5,2,W<700?5.4:7.6),bvx=src?src.vx:vx,bvy=src?src.vy:vy,made=[];
@@ -69,10 +81,10 @@ if(p>0)for(let i=0;i<groups.length;i++)for(let j=groups.length-1;j>i;j--){let a=
 if(groups.length==1&&groups[0].t>.6&&gAge>1.5||gAge>7){const g=groups.sort((a,b)=>b.R-a.R)[0],F=groups.flatMap(g=>g.l);cx=g.x;cy=g.y;e1=g.e1;e2=g.e2;u1=g.u1;u2=g.u2;BODY.forEach((d,i)=>{const q=F[i%F.length];d.x=q.x;d.y=q.y;d.vx=q.vx;d.vy=q.vy;d.R=q.R*(i<F.length?1:.4)});const v=Math.hypot(g.vx,g.vy),q=v>.4?Math.atan2(g.vy,g.vx):Math.atan2(H/2-cy,W/2-cx)+rand(-1,1);vx=Math.cos(q)*Math.max(v,CR*1.4);vy=Math.sin(q)*Math.max(v,CR*1.4);groups=[];st.classList.remove('split')}}
 /* follow the path between two pointer events in small steps, so a very fast swipe still counts */
 let lx=0,ly=0,lt_=0,first=true;const entry=new Map();
-function sweep(x,y,now,quiet){const dt=Math.max(1,now-lt_);if(first||dt>160){lx=x;ly=y;lt_=now;first=false;entry.clear()}const L=Math.hypot(x-lx,y-ly),n=Math.max(1,Math.ceil(L/9)),sp=L/dt;CUR.vx+=clamp((x-lx)*.5,-14,14);CUR.vy+=clamp((y-ly)*.5,-14,14);CUR.sp=Math.min(16,CUR.sp+Math.min(8,L*.35));
+function sweep(x,y,now,quiet){const dt=Math.max(1,now-lt_);if(first||dt>160){lx=x;ly=y;lt_=now;first=false;entry.clear()}const L=Math.hypot(x-lx,y-ly),n=Math.max(1,Math.ceil(L/9)),sp=L/dt;CUR.pv=sp;CUR.pt=clock;CUR.vx+=clamp((x-lx)*.5,-14,14);CUR.vy+=clamp((y-ly)*.5,-14,14);CUR.sp=Math.min(16,CUR.sp+Math.min(8,L*.35));
 for(let i=1;i<=n;i++){const X=lx+(x-lx)*i/n,Y=ly+(y-ly)*i/n,T=lt_+dt*i/n,list=groups.length?groups:bits.length?[]:[null];for(const g of[...list]){const B=g?g.l:BODY,inn=pull(B,X,Y)>1.02,e=entry.get(g);if(inn){if(!e)entry.set(g,{x:X,y:Y,t:T});if(L>2&&(i%2==0||n<3)&&trail.length<34)trail.push({x:X,y:Y,r:R0*clamp(.085+sp*.028,.09,.17),m:clamp(.72+sp*.2,.72,1),s:.9,t:0,life:clamp(.2+sp*.16,.22,.5)})}
 else if(e){entry.delete(g);const R=g?g.R:R0,c=Math.hypot(X-e.x,Y-e.y),v=c/Math.max(8,T-e.t),mx=g?g.x:cx,my=g?g.y:cy,off=Math.abs((X-e.x)*(my-e.y)-(Y-e.y)*(mx-e.x))/(c||1);
-if(!quiet&&cool<=0&&v>.62&&c>R*.8&&off<R*.66&&(!g||g.R>R0*.44&&groups.length<5)){cut(g,e.x,e.y,X,Y,clamp(v,.6,4));entry.clear()}else if(!g&&c>20)jolt(.008+Math.min(.02,v*.012))}}}
+if(!quiet&&cool<=0&&v>.62&&c>R*.8&&off<R*.66&&(!g||g.R>R0*.44&&groups.length<5)){cut(g,e.x,e.y,X,Y,clamp(v,.6,4));entry.clear()}else if(c>14&&!(CUR.kc>0))kick(X,Y,W<700?5:8.5)}}}
 lx=x;ly=y;lt_=now}
 
 const jolt=p=>{for(const d of BODY){const X=d.x-cx,Y=d.y-cy,l=Math.hypot(X,Y)||1,q=R0*p*(1+.7*Math.sin(d.a*2+clock));d.vx+=X/l*q;d.vy+=Y/l*q}};
@@ -100,7 +112,7 @@ else if(bits.length){if(!paused)pieces(dt)}
 else if(held){vx=(held.x-cx)*.3;vy=(held.y-cy)*.3;cx+=vx;cy+=vy}
 else if(full||paused){vx*=.95;vy*=.95;cx+=vx;cy+=vy}
 else{const sp=Math.hypot(vx,vy)||.01;/* a throw slowly settles back to an easy, wandering pace */const to=CR*(1+.42*wave(5,t*.55)),q=sp+(to-sp)*(sp>to?.0052:.02);if(thrown&&sp<CR*1.35){thrown=false}
-let a=Math.atan2(vy,vx)+(thrown?0:wave(turn,t*.55)*.011);if(!thrown&&text&&cx>text[0]-R0*1.05&&cx<text[2]+R0&&cy<text[3]+R0*1.05&&cy>text[1]-R0*1.3){const X=cx-(text[0]+text[2])/2,Y=cy-(text[1]+text[3])/2,A=Math.atan2(Y,X*.6),D=Math.atan2(Math.sin(A-a),Math.cos(A-a));a+=clamp(D,-1,1)*.03}
+let a=Math.atan2(vy,vx)+(thrown?0:wave(turn,t*.55)*.011);if(!thrown&&kicked<=0)a+=roam(a);
 vx=Math.cos(a)*q;vy=Math.sin(a)*q;cx+=vx;cy+=vy;bounce()}
 /* the body stretches along its path and squashes on a wall */
 const sp=Math.hypot(vx,vy),g=Math.min(.34,sp*.021),c2=sp>.1?(vx*vx-vy*vy)/(sp*sp):0,s2=sp>.1?2*vx*vy/(sp*sp):0;u1=(u1+(g*c2-e1)*.017)*.955;u2=(u2+(g*s2-e2)*.017)*.955;e1=clamp(e1+u1,-.62,.62);e2=clamp(e2+u2,-.62,.62);
