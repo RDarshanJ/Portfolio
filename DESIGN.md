@@ -56,7 +56,7 @@ Buttons that open a prototype always say "Try prototype", on every page.
 
 ## Panels behind mockups
 
-One solid color per project, set in `public/panels.css`: CareAsOne is the green under the hero water (#2b6254), ASU is the footer blue (#2a628f). No gradients, blur or patterns behind mockups. ASU is not maroon on purpose: it is a concept and should not look official. Words on a color are white, the main button is white, the second one see-through. Phones get a thin light edge. Plain gray panels stay gray. A new project gets its own solid color.
+One solid color per project, set in `public/panels.css`: CareAsOne is the green under the hero water (#2b6254), ASU is the footer blue (#2a628f). No gradients, blur or patterns behind mockups. ASU is not maroon on purpose: it is a concept and should not look official. Words on a color are white, the main button is white, the second one see-through. Phones get a thin light edge. Plain gray panels stay gray. A new project gets its own solid color. On the homepage, `public/home/panel-water.js` adds slow light on water over that same color, tone on tone. It reacts to the phone landing and to the cursor, and stands still for reduced motion. Water lives in the hero, these panels and the footer, and nowhere else.
 
 ## Closing and footer
 
