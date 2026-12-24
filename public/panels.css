@@ -1,11 +1,10 @@
 /* Panels behind the mockups: one solid color per project, no gradients or blur.
-   CareAsOne is the green under the hero water. ASU is the blue of the footer. Foam, your way is coffee brown. Gray panels stay as they are. */
-:root{--care:#2b6254;--asu:#2a628f;--foam:#5b3826}
+   CareAsOne is the green under the hero water. ASU is the blue of the footer. Gray panels stay as they are. */
+:root{--care:#2b6254;--asu:#2a628f}
 .t-ph::before{background:var(--care)!important;filter:none!important}
 .t-ph.asu::before{background:var(--asu)!important}
 .p-care .stage2,.p-care .ledger,.p-care .final{background:var(--care)!important}
 .p-asu .stage2,.p-asu .pair,.p-asu .prow,.p-asu .final{background:var(--asu)!important}
-.p-foam .col{background:var(--foam)!important}
 /* a thin light edge, so a dark phone never sinks into the color */
 .p-care .stage2 .phone,.p-care .final .phone,.p-care .ledger .phone{filter:drop-shadow(0 0 1px rgb(255 255 255/.75)) drop-shadow(0 24px 34px rgb(8 28 22/.34))!important}
 /* words and buttons on the color */

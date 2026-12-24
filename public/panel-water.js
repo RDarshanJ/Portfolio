@@ -31,7 +31,7 @@ const again=()=>{o.size();o.draw(performance.now())};again();cv.style.opacity=1;
 let lx=-99,ly=-99,lt=0;if(!RM)tile.addEventListener('pointermove',e=>{const r=tile.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-lx,y-ly)<46||e.timeStamp-lt<170)return;lx=x;ly=y;lt=e.timeStamp;drops.push({x,y,t:performance.now()});if(drops.length>4)drops.shift()});all.push(o);return o}
 const start=()=>{const slot=document.querySelector('#slot');let care;
 if(slot){const bg=t=>getComputedStyle(t,'::before').backgroundColor,a=slot.closest('.t-ph'),b=document.querySelector('.t-ph.asu');care=panel(a,bg(a),slot);panel(b,bg(b),b.querySelector('.brow'),14)}
-else document.querySelectorAll('.p-care :is(.stage2,.ledger,.final),.p-asu :is(.stage2,.pair,.prow,.final),.p-foam .col').forEach(t=>panel(t,getComputedStyle(t).backgroundColor,null,0,t.querySelector(':scope > :is(.tx,.pcap,.lstats)')));
+else document.querySelectorAll('.p-care :is(.stage2,.ledger,.final),.p-asu :is(.stage2,.pair,.prow,.final)').forEach(t=>panel(t,getComputedStyle(t).backgroundColor,null,0,t.querySelector(':scope > :is(.tx,.pcap,.lstats)')));
 if(RM)return;
 /* when the phone arrives, the water gives way */
 const dev=()=>document.querySelector('#fly .dev');let near=true,last=0;const tick=t=>{if(dead)return;const dt=t-last;if(dt>30){last=t;for(const o of all)if(o.seen){o.t+=Math.min(.06,dt/1000);if(o==care&&dev()){const a=dev().getBoundingClientRect(),b=slot.getBoundingClientRect(),d=Math.abs(a.top-b.top)+Math.abs(a.left-b.left);if(d<7&&!near){near=true;o.land=t}else if(d>60)near=false}o.draw(t)}}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
