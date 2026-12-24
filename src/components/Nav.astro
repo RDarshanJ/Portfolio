@@ -22,7 +22,7 @@ const links = [
         <li><a href={l.href} target={l.blank ? '_blank' : undefined} rel={l.blank ? 'noopener' : undefined} class:list={{ on: here === l.id }} aria-current={here === l.id ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
-    <a class="btn dark sm pill contact" href={`mailto:${site.email}`}>Get in touch</a>
+    <a class="btn dark sm pill contact" href="#contact">Get in touch</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -38,7 +38,7 @@ const links = [
       ))}
     </ul>
     <div class="mfoot" style="--i:3">
-      <a class="btn dark" href={`mailto:${site.email}`}>Get in touch</a>
+      <a class="btn dark" href="#contact">Get in touch</a>
       <a class="btn outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>

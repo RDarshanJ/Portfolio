@@ -3,7 +3,7 @@
    Not covered on purpose: buttons inside prototypes and ASU's own design system samples. */
 
 /* 1. Buttons. Black for the main action, grey for the others. 48px tall, 42px in the header. */
-.btn, .sbtn, .cta a.b1, .cta a.b2, .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback {
+.btn, .sbtn, .cta .b1, .cta .b2, .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
   min-height: 48px !important; padding: 0 22px !important; border: 0 !important; border-radius: 12px !important;
   background: #1d1d1f !important; color: #fff !important; box-shadow: none !important; opacity: 1;
@@ -11,12 +11,12 @@
   text-decoration: none !important; white-space: nowrap; cursor: pointer;
   transform: none !important; scale: 1; transition: background-color .18s ease, scale .18s ease !important;
 }
-.btn:hover, .sbtn:hover, .cta a.b1:hover, .act a.k:hover, #hd a.touch:hover, .pnav a.pbtn:hover { background: #3a3a3d !important; scale: 1; }
+.btn:hover, .sbtn:hover, .cta .b1:hover, .act a.k:hover, #hd a.touch:hover, .pnav a.pbtn:hover { background: #3a3a3d !important; scale: 1; }
 
-.btn.outline, .btn.lt, .sbtn.outline, .cta a.b2, .act a.k + a.k, .pnav a.pback { background: #e8e8ed !important; color: #1d1d1f !important; }
-.btn.outline:hover, .btn.lt:hover, .sbtn.outline:hover, .cta a.b2:hover, .act a.k + a.k:hover, .pnav a.pback:hover { background: #dcdce2 !important; }
+.btn.outline, .btn.lt, .sbtn.outline, .cta .b2, .act a.k + a.k, .pnav a.pback { background: #e8e8ed !important; color: #1d1d1f !important; }
+.btn.outline:hover, .btn.lt:hover, .sbtn.outline:hover, .cta .b2:hover, .act a.k + a.k:hover, .pnav a.pback:hover { background: #dcdce2 !important; }
 
-.btn:active, .sbtn:active, .cta a:active, .act a.k:active, #hd a.touch:active, .pnav a.pbtn:active, .pnav a.pback:active { scale: .97; }
+.btn:active, .sbtn:active, .cta :is(a, button):active, .act a.k:active, #hd a.touch:active, .pnav a.pbtn:active, .pnav a.pback:active { scale: .97; }
 
 /* header size */
 .btn.sm, #hd a.touch, .pnav a.pbtn, .pnav a.pback { min-height: 42px !important; padding: 0 18px !important; border-radius: 10px !important; font-size: 15px !important; }
@@ -55,5 +55,5 @@
 .gb:not(:disabled):hover, .ptop:hover { background: #3a3a3d !important; }
 
 /* keyboard focus looks the same everywhere */
-:is(.btn, .sbtn, .cta a, .act a.k, #hd a.touch, #hd #burger, .nav .burger, .pnav a.pbtn, .pnav a.pback, .filters button, .pchips-in a, [data-tabs] button, .gb, .ptop):focus-visible { outline: 3px solid #1d1d1f !important; outline-offset: 3px !important; }
-@media (prefers-reduced-motion: reduce) { .btn, .sbtn, .cta a, .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback { transition: none !important; scale: 1 !important; } }
+:is(.btn, .sbtn, .cta :is(a, button), .act a.k, #hd a.touch, #hd #burger, .nav .burger, .pnav a.pbtn, .pnav a.pback, .filters button, .pchips-in a, [data-tabs] button, .gb, .ptop):focus-visible { outline: 3px solid #1d1d1f !important; outline-offset: 3px !important; }
+@media (prefers-reduced-motion: reduce) { .btn, .sbtn, .cta :is(a, button), .act a.k, #hd a.touch, .pnav a.pbtn, .pnav a.pback { transition: none !important; scale: 1 !important; } }

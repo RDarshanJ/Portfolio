@@ -6,10 +6,10 @@ body .dfoot{position:relative;overflow:hidden;isolation:isolate}
 @media(max-width:1000px){.df-under.on{background-image:url(footer/collage-tablet.webp)}}
 @media(max-width:760px){.df-under.on{background-image:url(footer/collage-phone.webp)}}
 /* small words stay readable where they cross a picture */
-.df-under :is(h3,nav a,.df-place span,.df-place time,.df-last>*,.df-note){text-shadow:0 0 2px rgb(12 10 8/.95),0 0 6px rgb(12 10 8/.85),0 0 14px rgb(12 10 8/.6)}.df-under h2{text-shadow:0 0 18px rgb(12 10 8/.35)}.df-under h3{color:#fff!important}
+.df-under :is(h3,.df-mail,nav a,.df-place span,.df-place time,.df-last>*,.df-note){text-shadow:0 0 2px rgb(12 10 8/.95),0 0 6px rgb(12 10 8/.85),0 0 14px rgb(12 10 8/.6)}.df-under h2{text-shadow:0 0 18px rgb(12 10 8/.35)}.df-under h3{color:#fff!important}
 /* the case study notes sit on a strip of the collage's own blue */
 .dfoot .df-under .df-note{background:#2a5cd3;box-shadow:0 0 0 10px #2a5cd3;border-radius:2px;text-shadow:none}
-.dfoot .df-under .cta a.b2{background:rgb(20 20 18/.82)!important}
+.dfoot .df-under .cta .b2{background:rgb(20 20 18/.82)!important}
 .df-rim,.df-rim svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:hidden}.df-rim path{fill:none;stroke-linejoin:round}
 @media(max-width:700px){.df-rim g path:nth-child(1){stroke-width:20}.df-rim g path:nth-child(2){stroke-width:11}.df-rim g path:nth-child(3){stroke-width:5}}
 @media print{.df-under,.df-rim{display:none}}
