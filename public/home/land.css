@@ -58,3 +58,17 @@ h2,h3{letter-spacing:-.04em}@media(max-width:760px){.cta a{padding:0 17px}}
 /* the closing section follows the grey work section directly, so it needs its own room */
 .talk{padding-top:clamp(96px,11vw,160px)!important}
 .t-ov h3{margin-top:0}
+/* phones: the desk is laid out again in the space the words, buttons and phone leave free. --l and --w are in vw; --t hangs from the headline (--hd), its last line (--tb) or the phone (--top) */
+@media(max-width:700px){.st{--hd:clamp(96px,13.4svh,120px);--sp:calc(var(--h0) - var(--top))}.mess .pz{margin:0;left:calc(var(--l)*1vw);top:var(--t);width:var(--px,calc(var(--mw)*1vw));rotate:var(--ma)}
+.pz[data-k=journey]{--px:min(26vw,(var(--hd) - 42px)*1.4);--l:-3;--ma:-4deg;--t:calc(var(--hd) + 3px - var(--px)*.684)}
+.pz[data-k=usability]{--px:min(25vw,(var(--hd) - 42px)*1.42);--l:25.5;--ma:3deg;--t:calc(var(--hd) + 3px - var(--px)*.654)}
+.pz[data-k=proto]{--l:52;--mw:31;--ma:-2deg;--t:calc(var(--hd) + 2px - 21vw)}
+.pz[data-k=affinity]{--l:-8;--mw:26;--ma:-5deg;--t:calc(var(--tb) - 14.5vw)}
+.pz[data-k=code]{--l:82;--mw:27;--ma:5deg;--t:calc(var(--tb) - 14.5vw)}
+.pz[data-k=paper]{--l:-13;--mw:29;--ma:-6deg;--t:calc(var(--top) - 22vw)}
+.pz[data-k=book]{--l:84;--mw:32;--ma:5deg;--t:calc(var(--top) - 22vw)}
+/* these three stay behind the phone, sized to the gap at its sides */
+.pz:is([data-k=interviews],[data-k=persona],[data-k=chart]){--px:clamp(17vw,50vw - var(--pw)/2 + 5vw,24vw)}
+.pz[data-k=interviews]{--l:-2.5;--ma:-4deg;--t:calc(var(--top) + var(--sp)*.08)}
+.pz[data-k=chart]{--ma:4deg;--t:calc(var(--top) + var(--sp)*.3)}.mess .pz[data-k=chart]{left:calc(102.5vw - var(--px))}
+.pz[data-k=persona]{--l:-2.5;--ma:4deg;--t:calc(var(--top) + var(--sp)*.56)}}
