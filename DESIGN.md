@@ -180,3 +180,4 @@ Add a dated line whenever a rule above changes.
 - 2026-12-22: Never fill text with a photo using background-clip on a demo: Safari dropped the giant 15 on iPhones. Use a transparent image, and check demos in Safari as well as Chrome.
 - 2026-12-22: Homepage case studies just play. Removed the tap-to-try text, replay button and live site link; a click anywhere on any tile opens the case study.
 - 2026-12-22: Removed the round clock from the footer on every page (his call). The small local time line under Phoenix, Arizona stays.
+- 2026-12-24: Added the Foam, your way ordering demo to Experiments (Mobile apps). Mockup only. Its full case study stays on its own Vercel site (starbucks-foam) and is not linked from here.
