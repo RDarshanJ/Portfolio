@@ -1552,6 +1552,54 @@ html.quick .content{gap:22px}.content::-webkit-scrollbar{display:none}
 .toast{position:absolute;left:16px;right:16px;bottom:120px;background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;line-height:20px;z-index:80;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 </style>
+<style>
+/* A phone that plays by itself inside a page: only the demo moves it, never the visitor */
+html.plays body,html.plays body *{pointer-events:none!important}
+/* Question screens fit the phone whole, with nothing to scroll. Shorter windows (small phones, open keyboard) keep the roomier scrolling layout. */
+@media (min-height:780px) and (max-width:760px){
+  .content{overscroll-behavior:none}
+  #who .content,#when .content,#pay .content,#help .content{gap:18px!important;padding-top:8px;padding-bottom:8px}
+  #who .q-sub,#when .q-sub,#pay .q-sub,#help .q-sub{font-size:15px;line-height:20px;text-wrap:wrap}
+  #who .q-head,#when .q-head,#pay .q-head,#help .q-head{gap:6px}
+  #who .cards{gap:10px}#who .card{min-height:60px;padding-block:9px}
+  #pay .cards{gap:8px}#pay .card{min-height:58px;padding-block:7px}
+  #pay #py-note .hh-note,#pay .mc-wrap.mc-old{margin-top:-8px}
+  #pay .hh-note{padding:10px 14px;font-size:14px;line-height:19px}
+  #pay .content:has(#mc-body:not([hidden])) #py-note{display:none}
+  #when .content{gap:16px!important}
+  #when .cards{gap:8px}#when .card{min-height:52px;padding-block:5px}
+  #when .card .c-t{gap:0}
+  #when .how h2{margin-bottom:8px}
+  #when .tiles{gap:8px}#when .how .tile{min-height:84px;padding:9px 12px;gap:5px}
+  #when .tile .ti svg{width:24px;height:24px}
+  #when .tile small{margin-top:0}
+  #hw-note .hh-note{margin-top:8px;padding:0;border:0;background:none;gap:8px;font-size:13px;line-height:18px;color:var(--ink-2)}
+  #hw-note .hh-note svg{width:18px;height:18px;flex-shrink:0}
+  /* needs: one list of eight. Opening one gives it the whole space; tap its name to go back to the list */
+  #help .content{gap:12px!important}
+  #help .nsearch{min-height:44px;margin-top:0}
+  #help .hdr-search{display:none}
+  #help .acc{gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  #help .grp,#help .grp.has{border:0;border-radius:0;box-shadow:none}
+  #help .grp+.grp{border-top:1px solid var(--line-soft)}
+  #help .grp-h{min-height:46px;padding:5px 14px 5px 10px;gap:12px}
+  #help .grp-h .gi{width:34px;height:34px;border-radius:10px}#help .grp-h .gi svg{width:21px;height:21px}
+  #help .grp-h .gt small,#help .gchips{display:none}
+  #help .grp-h .gc{transform:rotate(-90deg)}#help .grp.open .gc{transform:rotate(0)}
+  #help .acc:has(.grp.open) .grp:not(.open){display:none}
+  #help .acc:has(.grp.open){border-color:var(--ink)}
+  #help .grp.open{border-top:0!important;animation:none}#help .grp-p{transition:none}
+  #help .grp.open .grp-h{min-height:56px}
+  #help .content:has(.grp.open) .nsearch,#help .content:has(.grp.open) #hp-note{display:none}
+  #help .opts{padding:4px 0 6px}
+  #help .grp[data-g=cond] .opt2{min-height:40px;padding:4px 0}#help .grp[data-g=cond] .opt2 small{display:none}
+  #help .opts .hh-note{padding:10px 12px;font-size:14px;line-height:19px}
+  #help .note-add{margin-top:0;min-height:40px;border:0;padding:0 10px;font-size:15px;background:none}
+  #help .note-row{margin-top:0;padding:8px 12px}#help .note-row div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #help .content:has(#hp-results:not([hidden])) #hp-note{display:none}
+  #hp-results .opt2{min-height:50px;padding:5px 0}
+}
+</style>
 </head>
 <body>
 <div id="pintro" class="dark" role="dialog" aria-modal="true" aria-label="About this project">
@@ -2317,6 +2365,7 @@ document.addEventListener('click', (e) => {
   if (a === 'qnote') { const q = document.getElementById('hp-q').value.trim(); S.note = S.note ? S.note + '. ' + q : q; document.getElementById('hp-q').value = ''; runSearch(); renderHelp(false); const t = document.getElementById('toast'); t.textContent = 'Added to your note.'; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
   if (a === 'grp') {
     const g = b.dataset.g, c = document.getElementById('hp-content'), opening = !S.open[g];
+    document.getElementById('help').classList.remove('anim');   // the list is already in; do not replay its entrance
     const head = b, before = head.getBoundingClientRect().top;
     // one group open at a time: the one being left closes instantly, so the tapped header does not jump
     document.querySelectorAll('#hp-list .grp.open').forEach((el) => { if (el.dataset.g !== g) el.classList.add('snap'); });
@@ -2546,8 +2595,9 @@ function runSearch() {
   const words = q.split(/\s+/);
   const hits = ALL().filter((o) => { const hw = (o.t + ' ' + (o.h || '') + ' ' + o.g.t + ' ' + (SYN[o.k] || '')).toLowerCase().replace(/'/g, '').split(/[^a-z0-9]+/); return words.every((wd) => hw.some((x) => x.startsWith(wd))); });   // match the start of words, so 'hip' finds hip surgery, not companionship
   list.hidden = true; box.hidden = false;
+  const total = hits.length; if (innerHeight >= 780 && innerWidth <= 760) hits.length = Math.min(total, 7);   // only what fits the phone
   box.innerHTML = hits.length
-    ? `<p class="res-count">${hits.length} ${hits.length === 1 ? 'match' : 'matches'}</p><div class="res" role="group" aria-label="Search results">${hits.map((o) => `<button type="button" class="opt2" role="checkbox" aria-checked="${S.help.includes(o.k)}" data-a="task" data-k="${o.k}"><span class="ot">${hl(o.t, q)}<small class="grp-tag">${ph(o.g.icon, 13)}${o.g.t}</small></span><span class="check" aria-hidden="true">${CHECK}</span></button>`).join('')}</div>`
+    ? `<p class="res-count">${total > hits.length ? `Top ${hits.length} of ${total} matches` : `${total} ${total === 1 ? 'match' : 'matches'}`}</p><div class="res" role="group" aria-label="Search results">${hits.map((o) => `<button type="button" class="opt2" role="checkbox" aria-checked="${S.help.includes(o.k)}" data-a="task" data-k="${o.k}"><span class="ot">${hl(o.t, q)}<small class="grp-tag">${ph(o.g.icon, 13)}${o.g.t}</small></span><span class="check" aria-hidden="true">${CHECK}</span></button>`).join('')}</div>`
     : `<div class="res-none"><b>No match for "${esc(raw.trim())}"</b><span>Add it as a note and the agency will see it.</span><button type="button" class="btn outline" data-a="qnote">Add "${esc(raw.trim())}" as a note</button></div>`;
 }
 document.getElementById('hp-q').addEventListener('input', runSearch);
@@ -3432,7 +3482,7 @@ document.addEventListener('keydown', (ev) => {
     await tapOn('#who-next', 900);
     await typeIn('#wh-zip', '85142'); await hold(900);
     await tapOn('#wh-next', 900);
-    await tapOn('#help [data-a=grp]', 600); await tapOn('#help [data-k=bath]');
+    await hold(700); await tapOn('#help [data-a=grp]', 700); await tapOn('#help [data-k=bath]', 800); await tapOn('#help [data-a=grp]', 800);
     await tapOn('#hp-next', 900);
     await tapOn('#when [data-a=start]');
     await tapOn('#wn-next', 900);
@@ -3447,7 +3497,7 @@ document.addEventListener('keydown', (ev) => {
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash === '#nodemo';
   if (still) { stopped = true; tell({ demo: false }); }
-  else { tell({ demo: true }); run().catch(() => {}); }
+  else { if (self !== top) root.classList.add('plays'); tell({ demo: true }); run().catch(() => {}); }
   const takeOver = (e) => { if (e.isTrusted && !stopped) { stopped = true; dot.remove(); tell({ demo: false }); } };
   addEventListener('pointerdown', takeOver, true);
   addEventListener('keydown', takeOver, true);

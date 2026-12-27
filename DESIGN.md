@@ -112,6 +112,7 @@ Reuse these before making anything new. A new component gets a line here.
 
 - Easing `cubic-bezier(.25, .1, .25, 1)`. Durations 200–600ms.
 - Motion explains something or brings a screen to life. No decorative bouncing.
+- Question and selection screens inside a phone mockup must fit whole, with nothing cut off and nothing to scroll. In a phone that plays by itself, only the demo may scroll, never the visitor.
 - On the homepage the live prototype only plays: no taps, no replay, no status text. It pauses when it is off screen. The hands-on version is on the case study page.
 - Every homepage case study tile, phone and laptop included, is one link to its case study.
 - Everything respects `prefers-reduced-motion`.
