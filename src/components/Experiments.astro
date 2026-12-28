@@ -2,6 +2,7 @@
 // Small interaction studies, grouped by the kind of work so people can jump to what they are hiring for.
 // Each card is the mockup playing its own demo on a loop, with one pill for its field. No other text, no extra page.
 // A piece with a 16:9 layout too gets wide: true and a poster-wide.webp, used when it has the full row to itself.
+// A piece that talks gets sound: true. It is silent until someone is on that mockup, and silent again when they leave.
 // To add one: put its build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line to its group.
 const groups = [
   { id: 'apps', name: 'Mobile apps', items: [
@@ -10,6 +11,7 @@ const groups = [
     { slug: 'foam', field: 'Coffee', title: 'Foam, your way: say how you like your cappuccino, and the cup, the receipt and the label all match' },
     { slug: 'pith', field: 'Food', title: 'Pith: swipe up to lift a glass off an orange, then drag it over fruit to see inside' },
     { slug: 'plume', field: 'Habits', title: 'Plume: an egg cracks, a peacock bursts out, and his late tail feather rolls the count from 99 to 100' },
+    { slug: 'your-turn', field: 'Ride booking', sound: true, title: 'Your turn: a parent says where to go, a voice helper books the ride, and only a tap can pay' },
   ] },
   { id: 'campaigns', name: 'Brand campaigns', items: [
     { slug: 'nod', field: 'AI', title: 'Nod, an assistant that asks first: a terrier holds a letter until someone taps Send it' },
@@ -35,12 +37,17 @@ const groups = [
         <ul class:list={["grid", { solo: g.items.length === 1 }]}>
           {g.items.map((x) => (
             <li class="card">
-              <div class="stage">
+              <div class:list={["stage", { talks: x.sound }]}>
                 <picture>
                   {x.wide && g.items.length === 1 && <source media="(min-width: 761px)" srcset={`/experiments/media/${x.slug}/poster-wide.webp`} />}
                   <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
                 </picture>
                 <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+                {x.sound && (
+                  <button type="button" class="snd" aria-pressed="false" aria-label="Sound">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11.5 5 7 9H3v6h4l4.500 4z" /><path class="on" d="M15 8.800a4.500 4.500 0 0 1 0 6.400M18 5.800a8.800 8.800 0 0 1 0 12.400" /><path class="off" d="m15.500 9.500 5 5m0-5-5 5" /></svg>
+                  </button>
+                )}
               </div>
               <div class="tags"><span class="pill">{x.field}</span></div>
             </li>
@@ -82,6 +89,31 @@ const groups = [
       }
     }, { rootMargin: '200px 0px' });
     document.querySelectorAll<HTMLIFrameElement>('#experiments iframe[data-src]').forEach((f) => io.observe(f));
+
+    // Sound belongs to one mockup. Mouse: on while the pointer is over it. Touch: tap it on or off.
+    // It always stops when you leave, scroll it away, change filter or switch tab. Browsers only allow sound after
+    // a first click or tap on the site, so until then hovering stays silent and a click on the mockup starts it.
+    document.querySelectorAll<HTMLElement>('#experiments .talks').forEach((st) => {
+      const f = st.querySelector('iframe')!, b = st.querySelector<HTMLButtonElement>('.snd')!;
+      let want = false, muted = false;
+      const set = async (on: boolean) => {
+        want = on;
+        const w = f.contentWindow as (Window & { setSound?: (on: boolean) => Promise<boolean> }) | null;
+        const heard = !!(await w?.setSound?.(on).catch(() => false));
+        if (heard && !want) { w?.setSound?.(false); return; }
+        b.setAttribute('aria-pressed', String(heard && want));
+      };
+      const isOn = () => b.getAttribute('aria-pressed') === 'true';
+      st.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !muted && navigator.userActivation?.hasBeenActive !== false) set(true); });
+      st.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+      st.addEventListener('click', (e) => {
+        const onButton = b.contains(e.target as Node), touch = (e as PointerEvent).pointerType !== 'mouse';
+        if (isOn() && (onButton || touch)) { muted = true; set(false); } else if (!isOn()) { muted = false; set(true); }
+      });
+      b.addEventListener('blur', () => { if (!st.matches(':hover')) set(false); });
+      new IntersectionObserver(([e]) => { if (e.intersectionRatio < .5 && want) set(false); }, { threshold: [0, .5] }).observe(st);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) set(false); });
+    });
   }
 </script>
 
@@ -108,6 +140,14 @@ const groups = [
   .stage iframe { background: #fff; color-scheme: light; }
   .stage iframe { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .stage iframe:global(.on) { opacity: 1; }
+  /* the one exception: a piece that talks can be hovered or tapped for its sound. The demo inside still can't be touched */
+  .talks { pointer-events: auto; }
+  .snd { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; display: none; place-items: center; background: #f5f5f7; color: #1d1d1f; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .stage:global(.live) .snd { display: grid; }
+  .snd:hover { background: #e8e8ed; }
+  .snd .on, .snd[aria-pressed="true"] .off { display: none; }
+  .snd[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
+  .snd[aria-pressed="true"] .on { display: inline; }
   /* mockups only; a lone experiment gets the full width */
   .solo { grid-template-columns: 1fr; }
   .solo .stage { aspect-ratio: 16 / 9; }
