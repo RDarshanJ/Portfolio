@@ -1,25 +1,28 @@
 ---
-// Small interaction studies, grouped by the kind of work so people can jump to what they are hiring for.
-// Each card is the mockup playing its own demo on a loop, with one pill for its field. No other text, no extra page.
-// A piece with a 16:9 layout too gets wide: true and a poster-wide.webp, used when it has the full row to itself.
-// A piece that talks gets sound: true. It is silent until someone is on that mockup, and silent again when they leave.
-// To add one: put its build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line to its group.
-const groups = [
-  { id: 'apps', name: 'Mobile apps', items: [
-    { slug: 'refill', field: 'Healthcare', title: 'Refill: scan a pill bottle, tilt off the glare, hold to reorder' },
-    { slug: 'meter', field: 'Transport', title: 'Meter: scan the parking sign and pay only for paid hours' },
-    { slug: 'foam', field: 'Coffee', title: 'Foam, your way: say how you like your cappuccino, and the cup, the receipt and the label all match' },
-    { slug: 'pith', field: 'Food', title: 'Pith: swipe up to lift a glass off an orange, then drag it over fruit to see inside' },
-    { slug: 'plume', field: 'Habits', title: 'Plume: an egg cracks, a peacock bursts out, and his late tail feather rolls the count from 99 to 100' },
-    { slug: 'your-turn', field: 'Ride booking', sound: true, title: 'Your turn: a parent says where to go, a voice helper books the ride, and only a tap can pay' },
-  ] },
-  { id: 'campaigns', name: 'Brand campaigns', items: [
-    { slug: 'nod', field: 'AI', title: 'Nod, an assistant that asks first: a terrier holds a letter until someone taps Send it' },
-    { slug: 'downpour', field: 'Retail', title: 'Downpour rain jackets: tapping a swatch runs a new colour down the coat in the rain' },
-  ] },
-  { id: 'posters', name: 'Posters', items: [
-    { slug: 'speed-climbing', field: 'Sport', wide: true, title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15' },
-  ] },
+// Small interaction studies in one list, strongest first. The order below is the order on the page.
+// Ranking: 1) solves a real problem and shows judgement about AI, 2) depth of the interaction, 3) craft and motion.
+// Each card is the mockup playing its own demo on a loop, with 2 or 3 tags. No other text, no extra page.
+// tags: the field first (Transport, Healthcare, Food, Habits, Retail, Sport), then what it shows
+// (AI, Voice, Camera, Motion, Brand, Poster). Reuse these words, so a tag filter can be switched on later:
+// every card already carries its tags in data-tags.
+// type: which filter pill shows it. wide: true if it has a 16:9 layout and a poster-wide.webp for the full row.
+// sound: true if it talks. It is silent until someone is on that mockup, and silent again when they leave.
+// To add one: put its build in public/experiments/media/<slug>/ (index.html + poster.webp) and add a line where it ranks.
+const types = [
+  { id: 'apps', name: 'Mobile apps' },
+  { id: 'campaigns', name: 'Brand campaigns' },
+  { id: 'posters', name: 'Posters' },
+];
+const items = [
+  { slug: 'your-turn', type: 'apps', tags: ['Transport', 'AI', 'Voice'], sound: true, title: 'Your turn: a parent says where to go, a voice helper books the ride, and only a tap can pay' },
+  { slug: 'refill', type: 'apps', tags: ['Healthcare', 'AI', 'Camera'], title: 'Refill: scan a pill bottle, tilt off the glare, hold to reorder' },
+  { slug: 'foam', type: 'apps', tags: ['Food', 'AI', 'Voice'], title: 'Foam, your way: say how you like your cappuccino, and the cup, the receipt and the label all match' },
+  { slug: 'meter', type: 'apps', tags: ['Transport', 'AI', 'Camera'], title: 'Meter: scan the parking sign and pay only for paid hours' },
+  { slug: 'nod', type: 'campaigns', tags: ['AI', 'Brand', 'Motion'], title: 'Nod, an assistant that asks first: a terrier holds a letter until someone taps Send it' },
+  { slug: 'pith', type: 'apps', tags: ['Food', 'Motion'], title: 'Pith: swipe up to lift a glass off an orange, then drag it over fruit to see inside' },
+  { slug: 'plume', type: 'apps', tags: ['Habits', 'Motion'], title: 'Plume: an egg cracks, a peacock bursts out, and his late tail feather rolls the count from 99 to 100' },
+  { slug: 'downpour', type: 'campaigns', tags: ['Retail', 'Brand', 'Motion'], title: 'Downpour rain jackets: tapping a swatch runs a new colour down the coat in the rain' },
+  { slug: 'speed-climbing', type: 'posters', tags: ['Sport', 'Poster', 'Motion'], wide: true, title: 'Speed climbing poster: a climber leaping up a red wall over a giant painted 15' },
 ];
 ---
 <section id="experiments" aria-labelledby="exp-h">
@@ -28,18 +31,15 @@ const groups = [
       <h1 id="exp-h">Experiments</h1>
       <div class="filters" role="group" aria-label="Show experiments by type">
         <button type="button" data-show="all" aria-pressed="true">All</button>
-        {groups.map((g) => <button type="button" data-show={g.id} aria-pressed="false">{g.name}</button>)}
+        {types.map((t) => <button type="button" data-show={t.id} aria-pressed="false">{t.name}</button>)}
       </div>
     </div>
-    {groups.map((g) => (
-      <section class="group" data-group={g.id} aria-labelledby={`g-${g.id}`}>
-        <h2 id={`g-${g.id}`}>{g.name}</h2>
-        <ul class:list={["grid", { solo: g.items.length === 1 }]}>
-          {g.items.map((x) => (
-            <li class="card">
+        <ul class="grid">
+          {items.map((x, i) => (
+            <li class:list={["card", { full: i === items.length - 1 && items.length % 2 === 1 }]} data-type={x.type} data-tags={x.tags.join(' ').toLowerCase()}>
               <div class:list={["stage", { talks: x.sound }]}>
                 <picture>
-                  {x.wide && g.items.length === 1 && <source media="(min-width: 761px)" srcset={`/experiments/media/${x.slug}/poster-wide.webp`} />}
+                  {x.wide && <source media="(min-width: 761px)" srcset={`/experiments/media/${x.slug}/poster-wide.webp`} />}
                   <img src={`/experiments/media/${x.slug}/poster.webp`} alt={x.title} loading="lazy" width="760" height="950" draggable="false" />
                 </picture>
                 <iframe data-src={`/experiments/media/${x.slug}/`} title={`${x.title}, playing on its own`} tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
@@ -49,22 +49,23 @@ const groups = [
                   </button>
                 )}
               </div>
-              <div class="tags"><span class="pill">{x.field}</span></div>
+              <ul class="tags" aria-label="Tags">{x.tags.map((t) => <li class="pill">{t}</li>)}</ul>
             </li>
           ))}
         </ul>
-      </section>
-    ))}
   </div>
 </section>
 
 <script>
-  // Filter pills: show one group or all of them. The choice sits in the address (#campaigns), so it can be shared.
+  // Filter pills: show one type or all of them. The choice sits in the address (#campaigns), so it can be shared.
   const btns = [...document.querySelectorAll<HTMLButtonElement>('#experiments .filters button')];
-  const groups = [...document.querySelectorAll<HTMLElement>('#experiments .group')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#experiments .card')];
   const show = (id: string) => {
     btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === id)));
-    groups.forEach((g) => { g.hidden = id !== 'all' && g.dataset.group !== id; });
+    cards.forEach((c) => { c.hidden = id !== 'all' && c.dataset.type !== id; });
+    // an odd last piece takes the full row, so the grid never ends on a gap
+    const seen = cards.filter((c) => !c.hidden);
+    cards.forEach((c) => c.classList.toggle('full', c === seen[seen.length - 1] && seen.length % 2 === 1));
   };
   btns.forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.show!;
@@ -125,11 +126,10 @@ const groups = [
   .filters button { height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #e8e8ed; color: #1d1d1f; font: inherit; font-size: 17px; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
   .filters button:hover { background: #dcdce1; }
   .filters button[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
-  .group + .group { margin-top: 72px; }
-  .group h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 20px; }
-  .tags { padding: 16px 20px 18px; display: flex; gap: 8px; }
+  .tags { list-style: none; margin: 0; padding: 16px 20px 18px; display: flex; flex-wrap: wrap; gap: 8px; }
   .tags .pill { border: 0; background: #f5f5f7; color: #1d1d1f; }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card[hidden] { display: none; }
   .card { border-radius: 30px; background: #fff; overflow: hidden; }
   /* look only: nothing on the mockup reacts to clicks, taps, long-presses or drags */
   .stage { position: relative; aspect-ratio: 4 / 5; background: #fff; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -148,14 +148,10 @@ const groups = [
   .snd .on, .snd[aria-pressed="true"] .off { display: none; }
   .snd[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
   .snd[aria-pressed="true"] .on { display: inline; }
-  /* mockups only; a lone experiment gets the full width */
-  .solo { grid-template-columns: 1fr; }
-  .solo .stage { aspect-ratio: 16 / 9; }
   /* an odd last piece takes the full row, so the grid never ends on a gap */
   @media (min-width: 761px) {
-    .grid:not(.solo) .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .grid:not(.solo) .card:last-child:nth-child(odd) .stage { aspect-ratio: 16 / 9; }
+    .card:global(.full) { grid-column: 1 / -1; }
+    .card:global(.full) .stage { aspect-ratio: 16 / 9; }
   }
-  @media (max-width: 760px) { .solo .stage { aspect-ratio: 4 / 5; } }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>
