@@ -1,8 +1,9 @@
 /* Panels behind the mockups: one solid color per project, no gradients or blur.
    CareAsOne is the green under the hero water. ASU is the blue of the footer. Gray panels stay as they are. */
-:root{--care:#2b6254;--asu:#2a628f}
+:root{--care:#2b6254;--asu:#2a628f;--pausec:#4b4880}
 .t-ph::before{background:var(--care)!important;filter:none!important}
 .t-ph.asu::before{background:var(--asu)!important}
+.t-ph.pause::before{background:var(--pausec)!important}
 .p-care .stage2,.p-care .ledger,.p-care .final{background:var(--care)!important}
 .p-asu .stage2,.p-asu .pair,.p-asu .prow,.p-asu .final{background:var(--asu)!important}
 /* a thin light edge, so a dark phone never sinks into the color */

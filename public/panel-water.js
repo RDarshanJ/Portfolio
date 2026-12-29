@@ -30,7 +30,7 @@ const f=new Float32Array(12).fill(-1);drops.forEach((d,i)=>{const a=(now-d.t)/10
 const again=()=>{o.size();o.draw(performance.now())};again();cv.style.opacity=1;const ro=new ResizeObserver(again);ro.observe(tile);if(quiet)ro.observe(quiet);new IntersectionObserver(e=>o.seen=e[e.length-1].isIntersecting).observe(tile);
 let lx=-99,ly=-99,lt=0;if(!RM)tile.addEventListener('pointermove',e=>{const r=tile.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-lx,y-ly)<46||e.timeStamp-lt<170)return;lx=x;ly=y;lt=e.timeStamp;drops.push({x,y,t:performance.now()});if(drops.length>4)drops.shift()});all.push(o);return o}
 const start=()=>{const slot=document.querySelector('#slot');let care;
-if(slot){const bg=t=>getComputedStyle(t,'::before').backgroundColor,a=slot.closest('.t-ph'),b=document.querySelector('.t-ph.asu');care=panel(a,bg(a),slot);panel(b,bg(b),b.querySelector('.brow'),14)}
+if(slot){const bg=t=>getComputedStyle(t,'::before').backgroundColor,a=slot.closest('.t-ph'),b=document.querySelector('.t-ph.asu');care=panel(a,bg(a),slot);panel(b,bg(b),b.querySelector('.brow'),14);const c=document.querySelector('.t-ph.pause');if(c)panel(c,bg(c))}
 else document.querySelectorAll('.p-care :is(.stage2,.ledger,.final),.p-asu :is(.stage2,.pair,.prow,.final),.p-pause :is(.stage2,.ledger,.final)').forEach(t=>panel(t,getComputedStyle(t).backgroundColor,null,0,t.querySelector(':scope > :is(.tx,.pcap,.lstats)')));
 if(RM)return;
 /* when the phone arrives, the water gives way */
